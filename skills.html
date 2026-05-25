@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills · Lily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#F3EFE4; --bg-card:#FFFEFA; --ink:#1C1915; --ink-soft:#5A5244; --ink-dim:#8B8374; --rule:#DDD6C5; --rule-strong:#C9C0AB; --accent-skill:#3C5A75; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+a{color:inherit}
+.wrap{max-width:1380px;margin:0 auto;padding:36px 40px 80px;position:relative;z-index:1}
+@media (max-width:700px){.wrap{padding:24px 18px 60px}}
+header.site{display:grid;grid-template-columns:1fr auto;align-items:end;gap:24px;padding-bottom:18px;margin-bottom:24px;border-bottom:1.5px solid var(--rule-strong)}
+@media (max-width:700px){header.site{grid-template-columns:1fr;gap:16px;margin-bottom:28px;padding-bottom:20px} .meta{text-align:left;line-height:1.8;font-size:0.64rem} .tagline{font-size:0.88rem}}
+header.site h1{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-0.025em;line-height:1}
+header.site h1 em{font-style:italic;font-weight:300;color:var(--ink-soft)}
+.tagline{margin-top:10px;font-size:0.95rem;color:var(--ink-soft);max-width:560px}
+.meta{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--ink-dim);letter-spacing:0.06em;text-transform:uppercase;text-align:right;line-height:2}
+.meta a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+
+.filters{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.filter-chip{font-family:'JetBrains Mono',monospace;font-size:0.72rem;letter-spacing:0.06em;text-transform:uppercase;padding:6px 16px;border-radius:20px;border:1.5px solid var(--rule-strong);background:transparent;color:var(--ink-dim);cursor:pointer;transition:all 0.18s ease}
+.filter-chip:hover{border-color:var(--ink-dim);color:var(--ink-soft)}
+.filter-chip[data-active="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filter-count{opacity:0.6;margin-left:4px}
+
+.skills-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+@media (max-width:1000px){.skills-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){.skills-grid{grid-template-columns:1fr}}
+.skill-card{display:flex;flex-direction:column;align-items:stretch;padding:20px 22px 18px;background:var(--bg-card);border:1px solid var(--rule);border-top:3px solid var(--accent-skill);border-radius:6px;min-height:295px;transition:box-shadow 0.18s ease,transform 0.18s ease;background-image:radial-gradient(circle at 10% 20%,rgba(40,35,28,0.025) 1px,transparent 1.5px),radial-gradient(circle at 70% 80%,rgba(40,35,28,0.02) 1px,transparent 1.5px);background-size:24px 24px,32px 32px}
+.skill-card:hover{box-shadow:0 12px 32px rgba(28,25,21,0.08);transform:translateY(-3px)}
+.skill-card.hidden{display:none}
+.skill-label{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--ink-dim);letter-spacing:0.1em;text-transform:uppercase;display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+.skill-label .skill-rank{font-weight:600}
+.skill-label .skill-cat{color:var(--accent-skill);font-weight:600}
+.skill-name{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.1rem;line-height:1.2;letter-spacing:-0.01em;margin-bottom:4px}
+.skill-desc{font-family:'Fraunces',Georgia,serif;font-weight:300;font-style:italic;font-size:0.82rem;line-height:1.4;color:var(--ink-soft)}
+.skill-icon{width:100%;height:85px;display:flex;align-items:center;justify-content:center;color:var(--accent-skill);margin:8px 0 10px;flex-shrink:0}
+.skill-icon img{width:100px;height:100px;display:block;object-fit:contain}
+.skill-meta{font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:var(--ink-dim);letter-spacing:0.06em;margin-top:auto;padding-top:6px}
+
+.password-gate{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:1000;transition:opacity 0.4s ease,visibility 0.4s ease;gap:14px}
+.password-gate.unlocked{opacity:0;visibility:hidden;pointer-events:none}
+.password-gate h2{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:1.8rem;color:var(--ink)}
+.password-gate p{font-size:0.9rem;color:var(--ink-soft);margin-bottom:8px}
+.password-gate input{font-family:'JetBrains Mono',monospace;font-size:1.4rem;padding:12px 18px;border:1.5px solid var(--rule-strong);border-radius:6px;background:var(--bg-card);color:var(--ink);text-align:center;letter-spacing:0.4em;width:180px;outline:none;transition:border-color 0.2s ease}
+.password-gate input:focus{border-color:var(--ink)}
+.password-gate input.shake{animation:shake 0.4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+.loading{text-align:center;padding:60px 0;color:var(--ink-dim);font-size:0.9rem}
+</style>
+</head><body>
+<div class="password-gate" id="passwordGate"><h2>Lily's Skills</h2><p>Enter the code to continue</p><input type="password" id="passwordInput" maxlength="4" placeholder="••••" autofocus inputmode="numeric"></div>
+<div class="wrap">
+<header class="site">
+  <div>
+    <h1>Skills <em>by Lily</em></h1>
+    <p class="tagline">Claude Code skills, built one workflow at a time. Each one solves a real problem.</p>
+  </div>
+  <div class="meta">
+    <div id="skill-count">-- skills</div>
+    <div><a href="index.html">&larr; back to ideas</a></div>
+    <div><a href="sites.html">&rarr; all sites</a></div>
+  </div>
+</header>
+
+<div class="filters" id="filters"></div>
+<div class="skills-grid" id="grid"><div class="loading">Loading skills...</div></div>
+</div>
+
+<script>
+(function() {
+  var g = document.getElementById('passwordGate');
+  var i = document.getElementById('passwordInput');
+  var c = '3018', k = 'lilyideas_unlocked';
+  function u() { g.classList.add('unlocked'); document.body.style.overflow = ''; }
+  if (localStorage.getItem(k) === c) { u(); return; }
+  document.body.style.overflow = 'hidden';
+  i.addEventListener('input', function() {
+    if (i.value.length === 4) {
+      if (i.value === c) { localStorage.setItem(k, c); u(); }
+      else { i.classList.add('shake'); setTimeout(function() { i.classList.remove('shake'); i.value = ''; }, 400); }
+    }
+  });
+})();
+
+(function() {
+  var SUPA_URL = 'https://pocpfmzwybulxadirddl.supabase.co';
+  var SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InBvY3BmbXp3eWJ1bHhhZGlyZGRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjUyNTE3NjUsImV4cCI6MjA4MDgyNzc2NX0.9zcYNkPFTXWelahlOnSftzyCEHw-4vA5Bsl4ZGpHG28';
+
+  fetch(SUPA_URL + '/rest/v1/skill_usage?order=use_count.desc,created_at.desc', {
+    headers: { 'apikey': SUPA_KEY, 'Authorization': 'Bearer ' + SUPA_KEY }
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(skills) { render(skills); })
+  .catch(function(err) {
+    document.getElementById('grid').innerHTML = '<div class="loading">Failed to load skills.</div>';
+    console.error(err);
+  });
+
+  function render(skills) {
+    document.getElementById('skill-count').textContent = skills.length + ' skills';
+
+    var catCounts = {};
+    skills.forEach(function(s) {
+      var cat = s.category || 'other';
+      catCounts[cat] = (catCounts[cat] || 0) + 1;
+    });
+
+    var filtersEl = document.getElementById('filters');
+    var chipHtml = '<button class="filter-chip" data-filter="all" data-active="true">all<span class="filter-count">' + skills.length + '</span></button>';
+    var catOrder = ['engineering', 'ops', 'research', 'voice', 'personal', 'interview'];
+    catOrder.forEach(function(cat) {
+      if (catCounts[cat]) {
+        chipHtml += '<button class="filter-chip" data-filter="' + cat + '">'+cat+'<span class="filter-count">' + catCounts[cat] + '</span></button>';
+      }
+    });
+    filtersEl.innerHTML = chipHtml;
+
+    var gridEl = document.getElementById('grid');
+    gridEl.innerHTML = skills.map(function(s, idx) {
+      var rank = idx + 1;
+      var cat = s.category || 'other';
+      var lastUsed = s.last_used ? fmtDate(s.last_used) : '--';
+      var created = fmtDateFull(s.created_at);
+      var uses = s.use_count === 1 ? '1 use' : (s.use_count || 0) + ' uses';
+      var icon = s.icon || 'images/icons/cursor-spark.svg';
+
+      return '<div class="skill-card" data-cats="' + esc(cat) + '">' +
+        '<div class="skill-label"><span class="skill-rank">#' + rank + '</span> <span>·</span> <span class="skill-cat">' + esc(cat) + '</span></div>' +
+        '<div class="skill-name">/' + esc(s.skill_name) + '</div>' +
+        '<div class="skill-desc">' + esc(s.description || '') + '</div>' +
+        '<div class="skill-icon"><img src="' + esc(icon) + '" alt="" loading="lazy"></div>' +
+        '<div class="skill-meta">' + created + ' · last used: ' + lastUsed + ' · ' + uses + '</div>' +
+      '</div>';
+    }).join('');
+
+    var chips = filtersEl.querySelectorAll('.filter-chip');
+    var cards = gridEl.querySelectorAll('.skill-card');
+    chips.forEach(function(chip) {
+      chip.addEventListener('click', function() {
+        var filter = chip.dataset.filter;
+        chips.forEach(function(c) { c.dataset.active = 'false'; });
+        chip.dataset.active = 'true';
+        cards.forEach(function(card) {
+          if (filter === 'all') {
+            card.classList.remove('hidden');
+          } else {
+            var cats = (card.dataset.cats || '').split(',');
+            card.classList.toggle('hidden', cats.indexOf(filter) === -1);
+          }
+        });
+      });
+    });
+  }
+
+  function fmtDate(d) {
+    if (!d) return '--';
+    var dt = new Date(d);
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return months[dt.getMonth()] + ' ' + dt.getDate();
+  }
+
+  function fmtDateFull(d) {
+    if (!d) return '';
+    var dt = new Date(d);
+    var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return months[dt.getMonth()] + ' ' + dt.getDate() + ', ' + dt.getFullYear();
+  }
+
+  function esc(str) {
+    if (!str) return '';
+    var d = document.createElement('div');
+    d.textContent = str;
+    return d.innerHTML;
+  }
+})();
+</script>
+</body></html>

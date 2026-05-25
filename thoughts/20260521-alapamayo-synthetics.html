@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sensor Simulation: Past Lessons & Alpamayo Feasibility</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F9F8F6;
+  --card: #FFFFFF;
+  --ink: #1A1918;
+  --ink-soft: #5A5856;
+  --ink-dim: #9A9896;
+  --rule: #E8E5E0;
+  --gold: #CBA16E;
+  --gold-soft: #F5EFE5;
+  --red: #C44B3F;
+  --red-bg: #FDF2F1;
+  --green: #3D7A3D;
+  --green-bg: #EFF7EF;
+  --blue: #3B6FA0;
+  --blue-bg: #EFF5FB;
+  --dark: #2C2C2C;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Inter', -apple-system, sans-serif; color: var(--ink); background: var(--bg); font-size: 13px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
+.page { max-width: 860px; margin: 0 auto; padding: 40px 28px 80px; }
+
+.back { font-size: 11px; color: var(--ink-dim); text-decoration: none; letter-spacing: 0.03em; }
+.back:hover { color: var(--ink); }
+
+header { margin: 20px 0 32px; }
+header h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 26px; font-weight: 700; line-height: 1.3; }
+header .subtitle { font-size: 14px; color: var(--ink-soft); margin-top: 4px; }
+header .meta { font-size: 11px; color: var(--ink-dim); margin-top: 8px; }
+
+.tldr {
+  background: var(--dark); color: #F9F8F6; border-radius: 8px;
+  padding: 20px 24px; margin-bottom: 32px;
+}
+.tldr h2 { font-family: 'Playfair Display', serif; font-size: 16px; color: var(--gold); margin-bottom: 12px; }
+.tldr ul { padding-left: 18px; list-style: disc; }
+.tldr li { font-size: 12px; line-height: 1.7; margin-bottom: 4px; color: #D4D2D0; }
+.tldr li strong { color: #F9F8F6; font-weight: 600; }
+
+.section-label {
+  font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--gold); margin-bottom: 14px; padding-bottom: 6px; border-bottom: 1px solid var(--rule);
+  margin-top: 36px; cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+}
+.section-label .chevron { font-size: 10px; color: var(--ink-dim); transition: transform 0.2s; }
+.section-label .chevron.collapsed { transform: rotate(-90deg); }
+.collapsible-content { overflow: hidden; transition: max-height 0.3s ease, opacity 0.2s ease; }
+.collapsible-content.collapsed { max-height: 0 !important; opacity: 0; }
+
+.card {
+  background: var(--card); border: 1px solid var(--rule); border-radius: 8px;
+  padding: 16px 20px; margin-bottom: 12px;
+}
+.card-title { font-weight: 700; font-size: 13px; margin-bottom: 8px; }
+.card-body { font-size: 12px; color: var(--ink-soft); line-height: 1.7; }
+.card-body strong { color: var(--ink); font-weight: 600; }
+
+.tension-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px;
+}
+.tension-card {
+  background: var(--card); border: 1px solid var(--rule); border-radius: 8px;
+  padding: 16px 20px; position: relative;
+}
+.tension-card.recon { border-left: 3px solid var(--blue); }
+.tension-card.gen { border-left: 3px solid var(--gold); }
+.tension-card h3 { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.tension-card .pro { color: var(--green); font-size: 11px; font-weight: 600; margin-bottom: 2px; }
+.tension-card .con { color: var(--red); font-size: 11px; font-weight: 600; margin-bottom: 2px; }
+.tension-card .detail { font-size: 11px; color: var(--ink-soft); line-height: 1.6; margin-bottom: 6px; }
+.tension-card .tag { display: inline-block; font-size: 9px; font-weight: 700; padding: 2px 8px; border-radius: 3px; margin-top: 4px; }
+.tension-card.recon .tag { background: var(--blue-bg); color: var(--blue); }
+.tension-card.gen .tag { background: var(--gold-soft); color: var(--gold); }
+
+.lesson-card {
+  background: var(--card); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 12px 16px; margin-bottom: 8px; border-left: 3px solid var(--red);
+}
+.lesson-card .lesson-title { font-weight: 700; font-size: 12px; margin-bottom: 4px; }
+.lesson-card .lesson-body { font-size: 11px; color: var(--ink-soft); line-height: 1.6; }
+
+.solved-tag { display: inline-block; font-size: 9px; font-weight: 700; padding: 2px 8px; border-radius: 3px; background: var(--green-bg); color: var(--green); margin-left: 6px; }
+.unsolved-tag { display: inline-block; font-size: 9px; font-weight: 700; padding: 2px 8px; border-radius: 3px; background: var(--red-bg); color: var(--red); margin-left: 6px; }
+
+.component-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px;
+}
+.component-card {
+  background: var(--card); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 14px 16px; text-align: center;
+}
+.component-card.highlight { border: 1px solid var(--gold); background: var(--gold-soft); }
+.component-card .comp-icon { font-size: 20px; margin-bottom: 6px; }
+.component-card .comp-name { font-weight: 700; font-size: 12px; margin-bottom: 4px; }
+.component-card .comp-desc { font-size: 10px; color: var(--ink-soft); line-height: 1.5; }
+
+.use-case-row {
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 16px;
+}
+.use-case {
+  background: var(--card); border: 1px solid var(--rule); border-radius: 6px;
+  padding: 14px 16px;
+}
+.use-case .uc-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.use-case .uc-approach { font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+.use-case .uc-why { font-size: 11px; color: var(--ink-soft); line-height: 1.5; }
+.use-case.validation .uc-label { color: var(--blue); }
+.use-case.training .uc-label { color: var(--gold); }
+.use-case.both .uc-label { color: var(--green); }
+
+.question-card {
+  background: var(--gold-soft); border: 1px solid var(--gold); border-radius: 6px;
+  padding: 12px 16px; margin-bottom: 8px;
+}
+.question-card .q-text { font-size: 13px; font-weight: 600; color: var(--ink); }
+.question-card .q-why { font-size: 11px; color: var(--ink-soft); margin-top: 4px; }
+
+.verdict {
+  background: var(--dark); color: #F9F8F6; border-radius: 8px;
+  padding: 20px 24px; margin-top: 16px;
+}
+.verdict h3 { font-family: 'Playfair Display', serif; font-size: 15px; color: var(--gold); margin-bottom: 10px; }
+.verdict p { font-size: 12px; color: #D4D2D0; line-height: 1.7; }
+.verdict strong { color: #F9F8F6; }
+
+.footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--rule); font-size: 10px; color: var(--ink-dim); }
+
+@media (max-width: 640px) {
+  .tension-grid, .component-grid, .use-case-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="index.html">&larr; Thoughts</a>
+
+  <header>
+    <h1>Sensor Simulation Feasibility</h1>
+    <div class="subtitle">Past lessons, NVIDIA Alpamayo, and the reconstruction vs. generative decision</div>
+    <div class="meta">Meeting prep &middot; May 21, 2026 &middot; Org-wide discussion</div>
+  </header>
+
+  <!-- TL;DR -->
+  <div class="tldr">
+    <h2>Bottom Line</h2>
+    <ul>
+      <li><strong>Alpamayo is three things:</strong> a VLA driving model, a simulation framework (AlpaSim), and a dataset. Only AlpaSim is relevant to sensor simulation.</li>
+      <li><strong>AlpaSim is actually a hybrid pipeline:</strong> NuRec (3DGUT reconstruction) + Fixer (transformer inpainting) + Cosmos Transfer (diffusion-based scene variation). This is the GS + Diffusion combo we identified as ideal.</li>
+      <li><strong>The core tension still exists:</strong> the reconstruction layer gives sensor accuracy, the generative layer gives diversity. The question is how much to rely on each.</li>
+      <li><strong>Remaining gaps:</strong> Per-scene reconstruction still doesn't generalize across scenes. Object insertion capability via this pipeline is unclear. Large-view perturbation and sparse highway views remain unsolved.</li>
+    </ul>
+  </div>
+
+  <!-- Section 1: Past Lessons -->
+  <div class="section-label" onclick="toggleSection(this)">
+    What We Learned (Past Experience) <span class="chevron">&#9660;</span>
+  </div>
+  <div class="collapsible-content" style="max-height: 3000px; opacity: 1;">
+    <div class="lesson-card">
+      <div class="lesson-title">Large-view sensor perturbation is high-risk <span class="unsolved-tag">Still Unsolved</span></div>
+      <div class="lesson-body">Targeting very large view perturbation remains an unsolved problem even with SOTA models. 3DGUT improves projection math but doesn't fundamentally change this. Large sensor perturbation is still hard even with better splatting.</div>
+    </div>
+
+    <div class="lesson-card" style="border-left-color: var(--gold);">
+      <div class="lesson-title">Object insertion is more fruitful for class balancing <span class="unsolved-tag">Unclear if Cosmos Transfer Supports This</span></div>
+      <div class="lesson-body">Focusing on object insertion brings more diversity to the training set than view perturbation. This was our most productive approach. AlpaSim's Cosmos Transfer layer can generate scene variants (weather, lighting), but it's unclear if it supports controlled object insertion specifically. Key question for the meeting.</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-title">Per-slice training restricts generalization <span class="unsolved-tag">Still Unsolved</span></div>
+      <div class="lesson-body">Training on a per-slice level restricts the model's generalization capability. We need to train across multiple slices. 3DGUT is still per-scene reconstruction (each of AlpaSim's ~900 scenes is optimized individually). Does not generalize across scenes.</div>
+    </div>
+
+    <div class="lesson-card" style="border-left-color: var(--gold);">
+      <div class="lesson-title">Fisheye camera modeling was hard <span class="solved-tag">Solved by 3DGUT</span></div>
+      <div class="lesson-body">Custom fisheye modeling using vanilla 3DGS was difficult. 3DGUT replaces EWA splatting with the Unscented Transform, natively supporting fisheye lens distortion and rolling shutter effects.</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-title">Highway sparse views and occlusion are challenging <span class="unsolved-tag">Fundamental</span></div>
+      <div class="lesson-body">Reconstruction from highway sparse view and objects with heavy occlusion remain challenging. These are fundamental geometry problems that no splatting variant solves.</div>
+    </div>
+
+    <div class="lesson-card">
+      <div class="lesson-title">OmniRe (deformable 3DGS) degraded in our evaluation <span class="unsolved-tag">Not Viable</span></div>
+      <div class="lesson-body">SOTA deformable 3D Gaussian Splatting (OmniRe) showed degraded performance in our evaluation. Moving to deformable variants is not a guaranteed improvement.</div>
+    </div>
+  </div>
+
+  <!-- Section 2: What is Alpamayo -->
+  <div class="section-label" onclick="toggleSection(this)">
+    NVIDIA Alpamayo (CES 2026) <span class="chevron">&#9660;</span>
+  </div>
+  <div class="collapsible-content" style="max-height: 3000px; opacity: 1;">
+    <div class="component-grid">
+      <div class="component-card">
+        <div class="comp-name">Alpamayo 1 VLA</div>
+        <div class="comp-desc">10B param reasoning model for AV decision-making. Chain-of-thought trajectory prediction. Not related to sensor simulation.</div>
+      </div>
+      <div class="component-card highlight">
+        <div class="comp-name">AlpaSim</div>
+        <div class="comp-desc">Hybrid simulation framework: NuRec (reconstruction) + Fixer (inpainting) + Cosmos Transfer (generative). Microservice architecture.</div>
+      </div>
+      <div class="component-card">
+        <div class="comp-name">Physical AI Dataset</div>
+        <div class="comp-desc">1,727 hrs real driving data. 25 countries, 310K clips. 7 cameras + LiDAR + up to 10 radars. 100 TB.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">AlpaSim: A Hybrid Pipeline (Reconstruction + Generative)</div>
+      <div class="card-body">
+        AlpaSim is NOT pure reconstruction. It combines three layers:<br><br>
+        <strong>Layer 1: NuRec (Reconstruction)</strong><br>
+        Converts real fleet data into 3D Gaussian representations using 3DGUT (3D Gaussian Unscented Transform). Replaces EWA splatting with Unscented Transform for fisheye/rolling shutter support. Secondary ray effects via 3DGRT ray-tracing. ~900 reconstructed scenes, each 20 seconds.<br><br>
+        <strong>Layer 2: NuRec Fixer (Inpainting)</strong><br>
+        Transformer-based model post-trained on AV datasets. Inpaints and resolves reconstruction artifacts that appear when rendering novel viewpoints. Fills gaps that pure reconstruction leaves behind.<br><br>
+        <strong>Layer 3: Cosmos Transfer (Generative)</strong><br>
+        Diffusion-based generative model. Takes prompts + sensor data as input to generate scene variants: weather changes, lighting variations, different conditions. Adds diversity without manual 3D asset creation.<br><br>
+        <strong>Full pipeline:</strong> Real Fleet Data -> NuRec Reconstruction -> Fixer Artifact Resolution -> Cosmos Transfer Variants -> Simulation -> Synthetic Sensor Data<br><br>
+        <strong>Architecture:</strong> Microservice-based (Driver, Renderer, TrafficSim, Controller, Physics as separate gRPC services). Pipeline parallelism. Python-based, horizontally scalable.<br><br>
+        <strong>This is the GS + Diffusion hybrid we identified as ideal.</strong> NVIDIA already built it. The open question is whether Cosmos Transfer provides enough controllability for our specific needs (object insertion, class balancing, fine-grained scenario control).
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: Core Tension -->
+  <div class="section-label" onclick="toggleSection(this)">
+    The Core Tension <span class="chevron">&#9660;</span>
+  </div>
+  <div class="collapsible-content" style="max-height: 5000px; opacity: 1;">
+    <div class="tension-grid">
+      <div class="tension-card recon">
+        <h3>3D Reconstruction</h3>
+        <div class="detail" style="font-style: italic; margin-bottom: 10px;">AlpaSim, 3DGUT, NuRec, NeRF</div>
+        <div class="pro">+ Accurate sensor modeling</div>
+        <div class="detail">Fisheye, LiDAR, radar modeled with physical accuracy. Safe for validation.</div>
+        <div class="pro">+ Sensor-specific configuration</div>
+        <div class="detail">Can model your exact sensor rig: camera intrinsics, distortion, multi-modal fusion.</div>
+        <div class="con" style="margin-top: 10px;">- Per-scene, not generalizable</div>
+        <div class="detail">Each scene optimized individually. Can't transfer knowledge across scenes.</div>
+        <div class="con">- No object insertion</div>
+        <div class="detail">Can't add new vehicles/pedestrians. Only re-renders what was already captured.</div>
+        <div class="con">- Limited diversity</div>
+        <div class="detail">Bound to scenes you already drove. Can't generate novel scenarios.</div>
+        <div class="tag">Best for: Validation & Testing</div>
+      </div>
+
+      <div class="tension-card gen">
+        <h3>Diffusion / World Models</h3>
+        <div class="detail" style="font-style: italic; margin-bottom: 10px;">StreetCrafter, Cosmos, Omni, Odyssey</div>
+        <div class="pro">+ Learned, generalizable</div>
+        <div class="detail">Trained across many scenes. Generates novel scenarios the fleet never encountered.</div>
+        <div class="pro">+ Object insertion is natural</div>
+        <div class="detail">Generative models can compose scenes with new objects, weather, lighting.</div>
+        <div class="pro">+ Industry/academia direction</div>
+        <div class="detail">Interactive world models are where the field is heading. Growing ecosystem.</div>
+        <div class="con" style="margin-top: 10px;">- Imperfect sensor fidelity</div>
+        <div class="detail">Can't guarantee physically accurate sensor returns. May hallucinate plausible-looking but wrong data.</div>
+        <div class="con">- Hard to control fine-grained sensor config</div>
+        <div class="detail">Fisheye, specific LiDAR patterns, multi-modal consistency harder to guarantee.</div>
+        <div class="tag">Best for: Training Data Augmentation</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">AlpaSim Already Implements the GS + Diffusion Hybrid</div>
+      <div class="card-body">
+        Our earlier conclusion was that the ideal solution is a combination of 3D Gaussian Splatting + Diffusion. <strong>AlpaSim already does this.</strong> The pipeline is: NuRec (reconstruction for geometric accuracy) -> Fixer (inpainting for novel view artifacts) -> Cosmos Transfer (diffusion for scene diversity).<br><br>
+        The remaining question is <strong>how much control</strong> Cosmos Transfer provides. It can generate weather/lighting variants via prompts, but can it do fine-grained object insertion for class balancing? That's the gap to investigate.<br><br>
+        For comparison, standalone approaches like StreetCrafter or Omni/Odyssey world models may offer more controllability for specific scene manipulation, at the cost of losing the tight sensor-accurate reconstruction that NuRec provides.
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: Recommendation -->
+  <div class="section-label" onclick="toggleSection(this)">
+    Recommendation: Match Approach to Use Case <span class="chevron">&#9660;</span>
+  </div>
+  <div class="collapsible-content" style="max-height: 3000px; opacity: 1;">
+    <div class="use-case-row">
+      <div class="use-case validation">
+        <div class="uc-label">Validation & Testing</div>
+        <div class="uc-approach">Reconstruction (AlpaSim)</div>
+        <div class="uc-why">Sensor fidelity matters. Need physically accurate LiDAR/camera returns. Can't risk diffusion hallucinations for safety validation. Closed-loop replay of real scenarios.</div>
+      </div>
+      <div class="use-case training">
+        <div class="uc-label">Training Data</div>
+        <div class="uc-approach">Generative (Diffusion / Cosmos)</div>
+        <div class="uc-why">Diversity matters more than pixel-perfect fidelity. Object insertion, rare events, class balancing, novel scenarios. This is where our past work showed the most value.</div>
+      </div>
+      <div class="use-case both">
+        <div class="uc-label">VLA Fine-Tuning</div>
+        <div class="uc-approach">Real data + Generative augmentation</div>
+        <div class="uc-why">Base model on real fleet data. Augment with generative synthetic for long-tail scenarios. Reconstruction for validating the fine-tuned model's decisions.</div>
+      </div>
+    </div>
+
+    <div class="verdict">
+      <h3>The Question for the Org</h3>
+      <p>Don't frame this as "reconstruction vs. generative." Frame it as: <strong>what percentage of our synthetic data need is for training vs. validation?</strong> That ratio drives the investment split. AlpaSim is valuable for the validation side, but it doesn't address our most productive past approach (object insertion for training data diversity). For that, we need the generative layer.</p>
+    </div>
+  </div>
+
+  <!-- Section 5: Questions to Raise -->
+  <div class="section-label" onclick="toggleSection(this)">
+    Questions to Raise in the Meeting <span class="chevron">&#9660;</span>
+  </div>
+  <div class="collapsible-content" style="max-height: 3000px; opacity: 1;">
+    <div class="question-card">
+      <div class="q-text">What is our primary use case: training data augmentation or simulation-based validation?</div>
+      <div class="q-why">This determines whether AlpaSim alone is sufficient or if we need the generative stack (Cosmos / StreetCrafter) too.</div>
+    </div>
+    <div class="question-card">
+      <div class="q-text">Are we enabling the full pipeline (NuRec + Fixer + Cosmos Transfer), or just the reconstruction layer?</div>
+      <div class="q-why">AlpaSim already integrates Cosmos Transfer as a config option. Without it, you only get reconstruction. With it, you get the GS + Diffusion hybrid.</div>
+    </div>
+    <div class="question-card">
+      <div class="q-text">Does Cosmos Transfer support controlled object insertion, or only scene-level variations (weather, lighting)?</div>
+      <div class="q-why">Our most productive past approach was object insertion for class balancing. If Cosmos Transfer can't do this, we may still need a separate solution for training data diversity.</div>
+    </div>
+    <div class="question-card">
+      <div class="q-text">How do we handle the per-scene limitation at scale?</div>
+      <div class="q-why">AlpaSim's 900 scenes are each reconstructed individually. Our past lesson was that per-slice training restricts generalization. This is the same problem at a larger scale.</div>
+    </div>
+    <div class="question-card">
+      <div class="q-text">Is the org comfortable with "good enough" sensor fidelity from generative models for training data?</div>
+      <div class="q-why">If yes, diffusion-based approaches unlock object insertion, diversity, and novel scenarios. If not, we're limited to reconstruction's replay capabilities.</div>
+    </div>
+    <div class="question-card">
+      <div class="q-text">What's the resource commitment to integrate AlpaSim with our sensor rig?</div>
+      <div class="q-why">3DGUT supports fisheye natively, but integrating our specific multi-sensor configuration (camera array, LiDAR, radar) into AlpaSim's pipeline is non-trivial engineering work.</div>
+    </div>
+  </div>
+
+  <!-- Section 6: Alpamayo Scorecard -->
+  <div class="section-label" onclick="toggleSection(this)">
+    Alpamayo vs. Our Past Challenges (Scorecard) <span class="chevron">&#9660;</span>
+  </div>
+  <div class="collapsible-content" style="max-height: 3000px; opacity: 1;">
+    <table style="width: 100%; border-collapse: collapse; font-size: 12px; background: var(--card); border: 1px solid var(--rule); border-radius: 8px; overflow: hidden;">
+      <thead>
+        <tr style="background: var(--dark); color: #F9F8F6;">
+          <th style="padding: 10px 14px; text-align: left; font-weight: 600;">Challenge</th>
+          <th style="padding: 10px 14px; text-align: center; font-weight: 600;">AlpaSim</th>
+          <th style="padding: 10px 14px; text-align: center; font-weight: 600;">Generative</th>
+          <th style="padding: 10px 14px; text-align: left; font-weight: 600;">Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom: 1px solid var(--rule);">
+          <td style="padding: 10px 14px; font-weight: 500;">Fisheye camera modeling</td>
+          <td style="padding: 10px 14px; text-align: center; color: var(--green); font-weight: 700;">Solved</td>
+          <td style="padding: 10px 14px; text-align: center; color: var(--ink-dim);">N/A</td>
+          <td style="padding: 10px 14px; color: var(--ink-soft);">3DGUT natively supports distorted camera models</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--rule);">
+          <td style="padding: 10px 14px; font-weight: 500;">Object insertion</td>
+          <td style="padding: 10px 14px; text-align: center; color: var(--gold); font-weight: 700;">Unclear</td>
+          <td style="padding: 10px 14px; text-align: center; color: var(--green); font-weight: 700;">Yes</td>
+          <td style="padding: 10px 14px; color: var(--ink-soft);">Cosmos Transfer does scene variants (weather, lighting). Object insertion specifically is unclear.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--rule);">
+          <td style="padding: 10px 14px; font-weight: 500;">Per-slice generalization</td>
+          <td style="padding: 10px 14px; text-align: center; color: var(--red); font-weight: 700;">No</td>
+          <td style="padding: 10px 14px; text-align: center; color: var(--green); font-weight: 700;">Yes</td>
+          <td style="padding: 10px 14px; color: var(--ink-soft);">Still per-scene optimization. Diffusion models train across scenes.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--rule);">
+          <td style="padding: 10px 14px; font-weight: 500;">Large-view perturbation</td>
+          <td style="padding: 10px 14px; text-align: center; color: var(--red); font-weight: 700;">No</td>
+          <td style="padding: 10px 14px; text-align: center; color: var(--gold); font-weight: 700;">Partial</td>
+          <td style="padding: 10px 14px; color: var(--ink-soft);">Fundamental problem. Generative helps but not fully solved.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--rule);">
+          <td style="padding: 10px 14px; font-weight: 500;">Highway sparse views</td>
+          <td style="padding: 10px 14px; text-align: center; color: var(--red); font-weight: 700;">No</td>
+          <td style="padding: 10px 14px; text-align: center; color: var(--gold); font-weight: 700;">Partial</td>
+          <td style="padding: 10px 14px; color: var(--ink-soft);">Fundamental geometry problem for both approaches.</td>
+        </tr>
+        <tr style="border-bottom: 1px solid var(--rule);">
+          <td style="padding: 10px 14px; font-weight: 500;">Occlusion handling</td>
+          <td style="padding: 10px 14px; text-align: center; color: var(--red); font-weight: 700;">No</td>
+          <td style="padding: 10px 14px; text-align: center; color: var(--gold); font-weight: 700;">Better</td>
+          <td style="padding: 10px 14px; color: var(--ink-soft);">Diffusion can hallucinate behind occluders. Reconstruction cannot.</td>
+        </tr>
+        <tr>
+          <td style="padding: 10px 14px; font-weight: 500;">Sensor-accurate replay</td>
+          <td style="padding: 10px 14px; text-align: center; color: var(--green); font-weight: 700;">Yes</td>
+          <td style="padding: 10px 14px; text-align: center; color: var(--red); font-weight: 700;">No</td>
+          <td style="padding: 10px 14px; color: var(--ink-soft);">Only reconstruction guarantees physically correct sensor returns.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="footer">
+    Prepared May 21, 2026 &middot; Source: <a href="artifacts/20260521-alapamayo-synthetics.md" style="color: var(--gold);">WaveMind capture</a>
+  </div>
+</div>
+
+<script>
+function toggleSection(label) {
+  var content = label.nextElementSibling;
+  var chevron = label.querySelector('.chevron');
+  if (content.classList.contains('collapsed')) {
+    content.classList.remove('collapsed');
+    chevron.classList.remove('collapsed');
+  } else {
+    content.classList.add('collapsed');
+    chevron.classList.add('collapsed');
+  }
+}
+</script>
+</body>
+</html>

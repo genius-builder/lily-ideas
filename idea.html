@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Idea — Lily's Ideas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="js/debrief-panel.css">
+<link rel="stylesheet" href="js/idea-debrief.css">
+<style>
+:root {
+  --bg: #F3EFE4;
+  --bg-card: #FFFEFA;
+  --ink: #1C1915;
+  --ink-soft: #5A5244;
+  --ink-dim: #8B8374;
+  --rule: #DDD6C5;
+  --rule-strong: #C9C0AB;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0 0.07 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.page-wrap { position: relative; z-index: 1; }
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 40px 28px 100px;
+}
+
+.back {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--ink-dim);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.back:hover { color: var(--ink); }
+
+.idea-header {
+  margin: 20px 0 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.idea-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.idea-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--ink-dim);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+.idea-meta .cat { color: var(--accent, #A35C47); font-weight: 600; }
+.idea-meta .status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.idea-latest-notes {
+  margin-top: 14px;
+  padding: 14px 16px;
+  background: rgba(28, 25, 21, 0.04);
+  border-left: 3px solid var(--accent, #A35C47);
+  border-radius: 2px;
+}
+.idea-latest-notes-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: 6px;
+}
+.idea-latest-notes-text {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+.idea-meta svg.glyph { width: 11px; height: 11px; }
+
+h1.idea-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.idea-punchline {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 300;
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  margin-top: 14px;
+}
+
+#idea-header-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.idea-body {
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent, #A35C47);
+  border-radius: 4px;
+  padding: 28px 32px;
+}
+
+.idea-body .md-content {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  line-height: 1.65;
+}
+.idea-body .md-content h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: 1.35rem;
+  color: var(--ink);
+  margin: 28px 0 12px;
+  letter-spacing: -0.01em;
+}
+.idea-body .md-content h2:first-child { margin-top: 0; }
+.idea-body .md-content h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: 1.1rem;
+  color: var(--ink);
+  margin: 22px 0 10px;
+}
+.idea-body .md-content strong { color: var(--ink); font-weight: 600; }
+.idea-body .md-content a { color: var(--accent, #A35C47); }
+.idea-body .md-content ul {
+  margin: 10px 0 10px 1.2em;
+  padding: 0;
+}
+.idea-body .md-content li { margin-bottom: 6px; }
+.idea-body .md-content code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85em;
+  background: var(--bg);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+.idea-body .md-content pre {
+  background: var(--bg);
+  border-left: 2px solid var(--rule-strong);
+  padding: 14px 18px;
+  margin: 14px 0;
+  overflow-x: auto;
+  border-radius: 0 3px 3px 0;
+}
+.idea-body .md-content pre code {
+  background: none;
+  padding: 0;
+}
+
+.idea-body img {
+  max-width: 100%;
+  border-radius: 4px;
+  margin-top: 16px;
+  display: block;
+}
+
+.idea-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0 0;
+}
+.idea-links a {
+  display: inline-block;
+  padding: 8px 14px;
+  background: var(--accent, #A35C47);
+  color: var(--bg-card);
+  text-decoration: none;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.idea-links a.secondary {
+  background: var(--ink);
+}
+
+.file-hint {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--ink-dim);
+}
+
+.loading-state, .empty-state {
+  text-align: center;
+  padding: 80px 24px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--ink-dim);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.password-gate {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  gap: 14px;
+}
+.password-gate.unlocked { opacity: 0; visibility: hidden; pointer-events: none; }
+.password-gate .gate-icon { font-size: 2.4rem; }
+.password-gate h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: 1.8rem;
+}
+.password-gate p { font-size: 0.9rem; color: var(--ink-soft); }
+.password-gate input {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.4rem;
+  padding: 12px 18px;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--bg-card);
+  text-align: center;
+  letter-spacing: 0.4em;
+  width: 180px;
+  outline: none;
+}
+.password-gate input:focus { border-color: var(--ink); }
+.password-gate input.shake { animation: shake 0.4s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+@media (max-width: 700px) {
+  .page { padding: 28px 18px 80px; }
+  .idea-body { padding: 22px 20px; }
+  .idea-header-top { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<div class="password-gate" id="passwordGate">
+  <div class="gate-icon">🌱</div>
+  <h2>Lily's Ideas</h2>
+  <p>Enter the code to continue</p>
+  <input type="password" id="passwordInput" maxlength="4" placeholder="••••" autofocus inputmode="numeric">
+</div>
+
+<div id="page-wrap" class="page-wrap">
+  <div class="page" id="app">
+    <div class="loading-state" id="loading">Loading idea…</div>
+  </div>
+</div>
+
+<script src="js/supabase-client.js"></script>
+<script src="js/idea-stages.js"></script>
+<script src="js/markdown.js"></script>
+<script src="js/debrief-format.js"></script>
+<script src="js/debrief-attach.js"></script>
+<script src="js/debrief-resize.js"></script>
+<script src="js/idea-debrief.js"></script>
+<script>
+var SLUG = new URLSearchParams(window.location.search).get('slug');
+var KIND_COLORS = {
+  'product': '#A35C47',
+  'skill/tool': '#3C5A75',
+  'research': '#6B5470',
+  'conviction': '#B08254',
+  'thought': '#6B8E6E',
+  'inspiration': '#C4756E'
+};
+
+var STAGE_GLYPHS = IdeaStatus.STAGE_GLYPHS;
+
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) {
+    return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c];
+  });
+}
+
+function formatDate(dateStr) {
+  if (!dateStr) return '';
+  var d = new Date(dateStr + 'T00:00:00');
+  var months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return months[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+}
+
+function accentForIdea(idea) {
+  var kind = IdeaStatus.accentKind(idea);
+  if (kind) return KIND_COLORS[kind] || '#888';
+  return '#888';
+}
+
+function renderIdea(idea) {
+  document.documentElement.style.setProperty('--accent', accentForIdea(idea));
+  document.title = (idea.title || idea.slug) + ' — Lily\'s Ideas';
+
+  var statusKey = IdeaStatus.resolveStatus(idea);
+  var glyph = STAGE_GLYPHS[idea.stage] || '';
+  var html = '';
+  html += '<a href="index.html" class="back">← all ideas</a>';
+  html += '<header class="idea-header">';
+  html += '<div class="idea-meta">';
+  html += '<span class="cat">' + escapeHtml(IdeaStatus.kindsDisplay(idea)) + '</span>';
+  html += '<span class="status-badge" style="color:' + (IdeaStatus.STATUS_COLORS[statusKey] || 'var(--accent)') + '">' + glyph + ' ' + escapeHtml(IdeaStatus.statusLabel(statusKey)) + '</span>';
+  html += '<span>' + escapeHtml(formatDate(idea.date)) + '</span>';
+  html += '<span>' + (idea.public ? 'public' : 'draft') + '</span>';
+  html += '</div>';
+  html += '<div class="idea-header-top">';
+  html += '<h1 class="idea-title">' + escapeHtml(idea.title) + '</h1>';
+  html += '<div id="idea-header-actions"></div>';
+  html += '</div>';
+  if (idea.punchline) {
+    html += '<div class="idea-punchline">' + escapeHtml(idea.punchline) + '</div>';
+  }
+  if (idea.latest_notes && idea.latest_notes.trim()) {
+    html += '<div class="idea-latest-notes">';
+    html += '<div class="idea-latest-notes-label">Latest Notes</div>';
+    html += '<div class="idea-latest-notes-text">' + escapeHtml(idea.latest_notes.trim()) + '</div>';
+    html += '</div>';
+  }
+  html += '</header>';
+
+  html += '<article class="idea-body">';
+  if (idea.body) {
+    var md = Markdown.prepareIdeaBody(idea.body);
+    html += '<div class="md-content">' + Markdown.renderMarkdown(md) + '</div>';
+  }
+  if (idea.icon_svg) {
+    html += '<div style="margin-top:20px;text-align:center;color:var(--accent)">' + idea.icon_svg + '</div>';
+  }
+  var links = [];
+  if (idea.link) links.push('<a href="' + escapeHtml(idea.link) + '" target="_blank">→ visit project</a>');
+  if (idea.code) links.push('<a class="secondary" href="' + escapeHtml(idea.code) + '" target="_blank">→ code</a>');
+  if (links.length) html += '<div class="idea-links">' + links.join('') + '</div>';
+  html += '<div class="file-hint">source: ' + escapeHtml(idea.slug) + '</div>';
+  html += '</article>';
+
+  document.getElementById('app').innerHTML = html;
+
+  IdeaDebrief.init({
+    slug: idea.slug,
+    title: idea.title,
+    kinds: idea.kinds || [],
+    stage: idea.stage || ''
+  });
+}
+
+(function passwordGate() {
+  var gate = document.getElementById('passwordGate');
+  var input = document.getElementById('passwordInput');
+  var code = '3018';
+  var storageKey = 'lilyideas_unlocked';
+  function unlock() {
+    gate.classList.add('unlocked');
+    document.body.style.overflow = '';
+  }
+  if (localStorage.getItem(storageKey) === code) { unlock(); return; }
+  document.body.style.overflow = 'hidden';
+  input.addEventListener('input', function() {
+    if (input.value.length === 4) {
+      if (input.value === code) {
+        localStorage.setItem(storageKey, code);
+        unlock();
+      } else {
+        input.classList.add('shake');
+        setTimeout(function() { input.classList.remove('shake'); input.value = ''; }, 400);
+      }
+    }
+  });
+})();
+
+if (!SLUG) {
+  document.getElementById('loading').textContent = 'No idea specified.';
+} else {
+  fetch(SUPABASE_URL + '/rest/v1/ideas?slug=eq.' + encodeURIComponent(SLUG) + '&select=*', {
+    headers: {
+      'apikey': SUPABASE_ANON_KEY,
+      'Authorization': 'Bearer ' + SUPABASE_ANON_KEY
+    }
+  })
+  .then(function(res) {
+    if (!res.ok) throw new Error('Fetch failed');
+    return res.json();
+  })
+  .then(function(rows) {
+    if (!rows || !rows.length) {
+      document.getElementById('loading').textContent = 'Idea not found.';
+      return;
+    }
+    renderIdea(rows[0]);
+  })
+  .catch(function() {
+    document.getElementById('loading').textContent = 'Could not load idea.';
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building Immigration Angel: From Form-Filling to Product</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #F9F8F6;
+    color: #1A1918;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  header {
+    padding: 80px 0 48px;
+    border-bottom: 1px solid #E8E6E3;
+    margin-bottom: 48px;
+  }
+
+  .living-memory-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 600; letter-spacing: 1.5px;
+    text-transform: uppercase; color: #CBA16E; margin-bottom: 24px;
+  }
+
+  .living-memory-label::before {
+    content: ''; width: 8px; height: 8px; background: #CBA16E;
+    border-radius: 50%; display: inline-block;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 42px; font-weight: 700; line-height: 1.2;
+    margin-bottom: 16px; color: #1A1918;
+  }
+
+  .meta { font-size: 14px; color: #7A7874; }
+  .meta span + span::before { content: '\00b7'; margin: 0 10px; }
+
+  .actionables {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    padding: 40px 0; border-bottom: 1px solid #E8E6E3; margin-bottom: 64px;
+  }
+
+  .actionables h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px; font-weight: 700; margin-bottom: 16px;
+    color: #1A1918; grid-column: 1 / -1;
+  }
+
+  .actionables .why { font-size: 15px; line-height: 1.7; color: #4A4845; }
+
+  .actionables .items { list-style: none; padding: 0; }
+
+  .actionables .items li {
+    font-size: 14px; line-height: 1.6; color: #3D3B38;
+    padding: 8px 0 8px 20px; position: relative; border-bottom: 1px solid #F0EFED;
+  }
+
+  .actionables .items li:last-child { border-bottom: none; }
+
+  .actionables .items li::before {
+    content: ''; position: absolute; left: 0; top: 16px;
+    width: 6px; height: 6px; background: #CBA16E; border-radius: 50%;
+  }
+
+  .section {
+    display: grid; grid-template-columns: 260px 1fr; gap: 48px;
+    margin-bottom: 56px; position: relative; min-height: 120px;
+  }
+
+  .section::before {
+    content: ''; position: absolute; left: 260px; top: 0; bottom: -56px;
+    width: 2px; background: #E8E6E3;
+  }
+
+  .section:last-of-type::before { bottom: 0; }
+
+  .section::after {
+    content: ''; position: absolute; left: 254px; top: 6px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #F9F8F6; border: 2px solid #CBA16E; z-index: 1;
+  }
+
+  .section.pivot::after {
+    background: #CBA16E; box-shadow: 0 0 0 4px rgba(203, 161, 110, 0.15);
+  }
+
+  .left-col { text-align: right; padding-right: 24px; padding-top: 0; }
+
+  .round-label {
+    font-size: 11px; font-weight: 600; letter-spacing: 1.2px;
+    text-transform: uppercase; color: #B0ACA7; margin-bottom: 16px;
+  }
+
+  .pivot-badge {
+    display: inline-block; font-size: 10px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase; color: #CBA16E;
+    background: rgba(203, 161, 110, 0.1); border: 1px solid rgba(203, 161, 110, 0.3);
+    padding: 3px 10px; border-radius: 3px; margin-bottom: 16px;
+  }
+
+  .quote-callout { position: relative; padding-top: 8px; }
+
+  .quote-callout .quote-mark {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 64px; color: #CBA16E; line-height: 0.5;
+    display: block; margin-bottom: 8px; opacity: 0.6;
+  }
+
+  .quote-callout p {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 15px; font-weight: 700; font-style: italic;
+    line-height: 1.5; color: #3D3B38;
+  }
+
+  .right-col { padding-left: 32px; }
+
+  .section-header {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px; font-weight: 700; margin-bottom: 20px;
+    color: #1A1918; line-height: 1.3;
+  }
+
+  .dialogue { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+
+  .bubble {
+    max-width: 85%; padding: 14px 18px; border-radius: 16px;
+    font-size: 14px; line-height: 1.55;
+  }
+
+  .bubble .speaker {
+    font-weight: 600; font-size: 11px; letter-spacing: 0.5px;
+    text-transform: uppercase; margin-bottom: 4px; display: block;
+  }
+
+  .bubble.lily {
+    align-self: flex-start; background: #FFFFFF;
+    border: 1px solid #E8E6E3; border-bottom-left-radius: 4px;
+  }
+
+  .bubble.lily .speaker { color: #CBA16E; }
+
+  .bubble.jackie {
+    align-self: flex-end; background: #2C2C2C;
+    color: #E8E6E3; border-bottom-right-radius: 4px;
+  }
+
+  .bubble.jackie .speaker { color: #CBA16E; }
+
+  .toggle-btn {
+    background: none; border: none; font-size: 13px; color: #B0ACA7;
+    cursor: pointer; padding: 8px 0; font-family: 'Inter', sans-serif;
+    display: flex; align-items: center; gap: 6px; transition: color 0.2s;
+  }
+
+  .toggle-btn:hover { color: #7A7874; }
+  .toggle-btn .arrow { display: inline-block; transition: transform 0.2s; font-size: 10px; }
+  .toggle-btn.open .arrow { transform: rotate(90deg); }
+
+  .transcript {
+    display: none; padding: 20px; margin-top: 8px; background: #F4F3F0;
+    border-radius: 8px; font-size: 13px; line-height: 1.7; color: #4A4845;
+    max-height: 500px; overflow-y: auto;
+  }
+
+  .transcript.open { display: block; }
+  .transcript p { margin-bottom: 12px; }
+  .transcript p:last-child { margin-bottom: 0; }
+  .transcript strong { color: #1A1918; }
+
+  footer {
+    border-top: 1px solid #E8E6E3; padding: 32px 0 64px; margin-top: 32px;
+    text-align: center; font-size: 12px; color: #B0ACA7; letter-spacing: 0.5px;
+  }
+
+  @media (max-width: 768px) {
+    header { padding: 48px 0 32px; }
+    header h1 { font-size: 28px; }
+    .actionables { grid-template-columns: 1fr; gap: 24px; padding: 32px 0; }
+    .section { display: block; padding-left: 28px; margin-bottom: 40px; }
+    .section::before { left: 6px; }
+    .section::after { left: 0; top: 4px; }
+    .left-col { text-align: left; padding-right: 0; margin-bottom: 12px; }
+    .quote-callout { display: none; }
+    .right-col { padding-left: 0; }
+    .section-header { font-size: 18px; }
+    .bubble { max-width: 95%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="living-memory-label">Living Memory</div>
+    <h1>Building Immigration Angel: From Form-Filling to Product</h1>
+    <div class="meta">
+      <span>April 4, 2026</span>
+      <span>Lily + Jackie</span>
+      <span>11 rounds</span>
+    </div>
+  </header>
+
+  <div class="actionables">
+    <h2>What Came Out of This</h2>
+    <div class="why">
+      What started as a productive form-filling session became a product vision. Lily discovered that Claude Code's co-work mode is better than programmatic filling for complex forms, did 95% of her green card package herself, and realized the real value is last-mile bundling, not petition writing. The competitive gap is clear: nobody serves EB-1A self-petitioners. The open-source flywheel (collect pain points, encode domain knowledge, the skill gets smarter than any single lawyer) is the path from skill to product.
+    </div>
+    <ul class="items">
+      <li>Post-green-card: open source immigration-angel skill</li>
+      <li>Bundle direct PDF URLs (not forms) in a URL registry for frictionless download</li>
+      <li>Add <code>/immigration start</code> command for new users who don't know what forms to fill</li>
+      <li>Write a Twitter post: "I used Claude Code to prepare my entire green card package"</li>
+      <li>Consider this as Modal content piece</li>
+    </ul>
+  </div>
+
+  <!-- Round 1 -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Round 1</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>Co-work is actually very good at filling forms</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">Co-Work Mode Beats Programmatic Filling</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          The Claude Code co-work is actually very good at filling forms. It's much better than what we did in the terminal.
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          There's no way to invoke co-work from the terminal. But the handoff pattern works: terminal does research and prompt prep, user switches to co-work for visual execution.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily:</strong> I find something very interesting. The Claude Code co-work is actually very good at filling forms. When I prepared a prompt, it was able to fill most of the things very correctly. It's much better than what we did in the terminal. I wonder if there is any way we can invoke a task for co-work directly from the terminal?</p>
+        <p><strong>Jackie:</strong> There's no way to invoke co-work mode from the terminal currently. They're separate modes. But the handoff pattern works: terminal does the research, data collection, and prompt preparation (COWORK_PROMPT.md), then user switches to co-work mode to execute visually. Documented this as Learning #13 in the skill: "Terminal + Co-Work Mode is the Best Combo."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Round 2 -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Round 2</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>A lot of the work can be automated</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">The Productive Sprint</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          I spent yesterday afternoon and this morning finishing lots of form filling, printing them out, and contacting Alex. If you spend good time, a lot of the work can be automated and done by ourselves. Ask Alex for the final verification.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Round 3 -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Round 3</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>What would be the procedure for another person?</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">Thinking About New Users</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          If there's another person using this skill, what would be the procedure? Someone clueless about I-485. "What form should I fill? Where can I download them?"
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          The ideal flow: /immigration start, pick filing type, auto-download forms, guided interview, fill forms, checklist, package assembly, lawyer review.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily:</strong> I'm just thinking, if there's another person using this skill, what would be the procedure? For example, someone is clueless about what to do with the I-485 form. He would come and ask, "Okay, what form should I fill? Where can I download them?" I think at some point we realize that the website is blocking you from downloading these forms. Is there any way we can bypass them? If we want to automate as much for the clients, I think users, I think this is actually a good thing to think about to make it very frictionless and easy to use.</p>
+        <p><strong>Jackie:</strong> For a new user, the ideal flow would be: 1. /immigration start - pick filing type. 2. Auto-download all required forms. 3. Guided interview for personal info. 4. Fill forms (simple = programmatic, complex = co-work prompt). 5. Checklist for supporting documents. 6. Package assembly + cover letter. 7. Lawyer review checklist. For the download problem, USCIS blocks server-side fetches. Best solution: bundle blank forms in the skill repo.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Round 4 - Pivot -->
+  <div class="section pivot">
+    <div class="left-col">
+      <div class="round-label">Round 4</div>
+      <div class="pivot-badge">Pivoting Moment</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>We did 95% of the work ourselves</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">From Skill to Product</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          The immigration service got affected a lot by AI. We literally did 95% of the work ourselves and only need the lawyer for the final 5% verification pass.
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          That's the value prop for open-sourcing. "Do 95% yourself with AI, pay a lawyer $500 for the final 5% instead of $5,000 for the whole thing."
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          But don't build this now. Green card first, career transition first. This is a post-green-card project.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily:</strong> The immigration service got affected a lot by AI. Alex responded fast, maybe because he doesn't have as much business. We literally did 95% of the work ourselves and only need the lawyer for the final 5% verification pass.</p>
+        <p><strong>Jackie:</strong> That's the value proposition for open-sourcing. "Do 95% of the work yourself with AI, pay a lawyer $500 for the final 5% instead of $5,000 for the whole thing." EB-1A self-filers are a growing market. Many people in tech with strong profiles self-petition but pay $5K-$10K for paperwork they could mostly do themselves. But don't build this now. Green card first, career transition first. This is a post-green-card project. Could be a great Modal/Twitter content piece: "I used Claude Code to prepare my entire green card package."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Round 7 - Pivot -->
+  <div class="section pivot">
+    <div class="left-col">
+      <div class="round-label">Round 7</div>
+      <div class="pivot-badge">Pivoting Moment</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>Don't bundle forms. They change all the time.</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">Don't Bundle Forms. Use Direct URLs.</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          Bundle static assets is not a good idea. The government changes forms all the time. Using outdated forms is very risky and would lead to a case decline.
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          If you cannot download it, open up the form directly for the user. They only need to confirm if the download is okay.
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          You're right. No bundling. Instead: maintain a URL registry of direct PDF links. The landing page returns 403, but the direct PDF URL works.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily:</strong> Bundle static assets is not a good idea because the government website changes forms all the time. You don't want people to use outdated forms, that's very risky and would lead to a case decline. For the open command, a better way is: if you cannot download it, open up the form directly for the user, and they only need to confirm if the download is okay. Instead of asking the user to click where to find a form, just open the form directly and ask the user to download it.</p>
+        <p><strong>Jackie:</strong> You're right on both points. 1. No bundling. Immigration forms change and using an outdated version is a rejection. 2. Direct URL open. Instead of opening the landing page where the user has to find the download button, open the direct PDF URL. The landing page returns 403, but the direct PDF URL works.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Round 9 - Pivot -->
+  <div class="section pivot">
+    <div class="left-col">
+      <div class="round-label">Round 9</div>
+      <div class="pivot-badge">Pivoting Moment</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>The real value is last-mile bundling</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">You Wrote Your Petition with AI. Now Let AI Ship It.</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          The immigration angel is mainly for the last mile delivery. People already use ChatGPT and Claude to write their petition, but the final bundling stage is actually very tedious.
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          That's a sharp product insight. Nobody has solved the boring, error-prone last mile: which forms, correct versions, consistent info across 5+ forms, right checkboxes, package order, cover letter.
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          The positioning: "You wrote your petition with AI. Now let AI bundle and ship it." Pure logistics automation. No legal advice risk.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily:</strong> The immigration angel is mainly for the last mile delivery bundling all the files because people already started using ChatGPT, Claude, or Code to write their petition, but the final bundling stage is actually very tedious. It can be done by an agent to bundle the petitions. The petition itself is actually very important, people tend to make mistakes. If there's a one-step solution, that would be super helpful.</p>
+        <p><strong>Jackie:</strong> That's a sharp product insight. The market is already using AI for the creative/writing part (petition letters, evidence narratives). Nobody has solved the boring, error-prone last mile: Which forms do I need? Download the correct versions. Fill personal info consistently across 5+ forms. Which checkboxes for my specific category? What supporting documents? What order do they go in the package? Cover letter listing everything. Payment forms. Mailing address. The positioning for open source would be: "You wrote your petition with AI. Now let AI bundle and ship it." The skill doesn't touch the petition content. It handles everything after the petition is written. That's a clean scope. No legal advice risk. Pure logistics automation.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Round 10 -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Round 10</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>Nobody serves EB-1A self-petitioners</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">The Competitive Gap</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          There are some companies trying to replace the immigration lawyer's job. The only one I know is Harvey. Do they work very well?
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          Harvey is for lawyers, not end users. Consumer tools (Boundless, SimpleCitizen) focus on high-volume simple cases like marriage-based green cards. None of them do EB-1A well.
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          The gap: nobody serves the EB-1A self-petitioner who is technical enough to do their own petition but needs help with form-filling and bundling logistics.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Round 11 - Pivot -->
+  <div class="section pivot">
+    <div class="left-col">
+      <div class="round-label">Round 11</div>
+      <div class="pivot-badge">Pivoting Moment</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>The skill gets smarter than a single lawyer</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">The Open Source Flywheel</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          If more people use Immigration Angel, you don't have to pay the $500 for the lawyer to review. The main value for me to pay Alex is his domain knowledge in niche areas I don't have.
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          If it lands as a product, we can collect users' pain points and fix it using a data-driven approach.
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          That's the flywheel: open source, collect pain points, encode domain knowledge. Every lawyer review finding, every RFE reason becomes a rule. The skill aggregates knowledge from hundreds of filings, not just one lawyer's experience.
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          But again: after green card. Park this. The insight is documented.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily:</strong> In a very ideal case, if more people use Immigration Angel, you don't have to pay the $500 for the lawyer to review. Humans are not very good at reviewing things at all. The main value for me to pay Alex $500 is mainly for his domain knowledge and some niche area he has knowledge in but I don't. If Immigration Angel serves as an open-source project first but later lands as a product, then we can collect users' pain points and fix it using a data-driven approach.</p>
+        <p><strong>Jackie:</strong> That's the flywheel: 1. Open source - free, people use it, they report issues. 2. Collect pain points - which forms cause the most errors, which fields are confusing. 3. Encode domain knowledge - every lawyer review finding, every RFE reason becomes a rule in the skill. 4. The skill gets smarter than a single lawyer - because it aggregates knowledge from hundreds of filings, not just one lawyer's experience. 5. Product - charge for premium features. But again: after green card. Park this. The insight is documented.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    WaveMind &middot; Captured April 4, 2026 &middot; Visualized April 4, 2026
+  </footer>
+</div>
+
+<script>
+function toggleTranscript(btn) {
+  var transcript = btn.nextElementSibling;
+  btn.classList.toggle('open');
+  transcript.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>

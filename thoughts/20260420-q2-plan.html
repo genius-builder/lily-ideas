@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Q2 Plan: Research Depth, Product Heart</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #F9F8F6;
+    color: #1A1918;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Header */
+  header {
+    padding: 80px 0 48px;
+    border-bottom: 1px solid #E8E6E3;
+    margin-bottom: 48px;
+  }
+
+  .living-memory-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #CBA16E;
+    margin-bottom: 24px;
+  }
+
+  .living-memory-label::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #CBA16E;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    color: #1A1918;
+  }
+
+  .meta {
+    font-size: 14px;
+    color: #7A7874;
+  }
+
+  .meta span + span::before {
+    content: '\00b7';
+    margin: 0 10px;
+  }
+
+  /* Actionables */
+  .actionables {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    padding: 40px 0;
+    border-bottom: 1px solid #E8E6E3;
+    margin-bottom: 64px;
+  }
+
+  .actionables h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #1A1918;
+    grid-column: 1 / -1;
+  }
+
+  .actionables .why {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #4A4845;
+  }
+
+  .actionables .items {
+    list-style: none;
+    padding: 0;
+  }
+
+  .actionables .items li {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #3D3B38;
+    padding: 8px 0 8px 20px;
+    position: relative;
+    border-bottom: 1px solid #F0EFED;
+  }
+
+  .actionables .items li:last-child {
+    border-bottom: none;
+  }
+
+  .actionables .items li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 16px;
+    width: 6px;
+    height: 6px;
+    background: #CBA16E;
+    border-radius: 50%;
+  }
+
+  /* Timeline Section */
+  .section {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 48px;
+    margin-bottom: 56px;
+    position: relative;
+    min-height: 120px;
+  }
+
+  /* Timeline line */
+  .section::before {
+    content: '';
+    position: absolute;
+    left: 260px;
+    top: 0;
+    bottom: -56px;
+    width: 2px;
+    background: #E8E6E3;
+  }
+
+  .section:last-of-type::before {
+    bottom: 0;
+  }
+
+  /* Timeline dot */
+  .section::after {
+    content: '';
+    position: absolute;
+    left: 254px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #F9F8F6;
+    border: 2px solid #CBA16E;
+    z-index: 1;
+  }
+
+  .section.pivot::after {
+    background: #CBA16E;
+    box-shadow: 0 0 0 4px rgba(203, 161, 110, 0.15);
+  }
+
+  /* Left column */
+  .left-col {
+    text-align: right;
+    padding-right: 24px;
+    padding-top: 0;
+  }
+
+  .round-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #B0ACA7;
+    margin-bottom: 16px;
+  }
+
+  .pivot-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #CBA16E;
+    background: rgba(203, 161, 110, 0.1);
+    border: 1px solid rgba(203, 161, 110, 0.3);
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 16px;
+  }
+
+  .quote-callout {
+    position: relative;
+    padding-top: 8px;
+  }
+
+  .quote-callout .quote-mark {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 64px;
+    color: #CBA16E;
+    line-height: 0.5;
+    display: block;
+    margin-bottom: 8px;
+    opacity: 0.6;
+  }
+
+  .quote-callout p {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.5;
+    color: #3D3B38;
+  }
+
+  /* Right column */
+  .right-col {
+    padding-left: 32px;
+  }
+
+  .section-header {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #1A1918;
+    line-height: 1.3;
+  }
+
+  /* Dialogue bubbles */
+  .dialogue {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .bubble {
+    max-width: 85%;
+    padding: 14px 18px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .bubble .speaker {
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .bubble.lily {
+    align-self: flex-start;
+    background: #FFFFFF;
+    border: 1px solid #E8E6E3;
+    border-bottom-left-radius: 4px;
+  }
+
+  .bubble.lily .speaker { color: #CBA16E; }
+
+  .bubble.bill {
+    align-self: flex-end;
+    background: #2C2C2C;
+    color: #E8E6E3;
+    border-bottom-right-radius: 4px;
+  }
+
+  .bubble.bill .speaker { color: #CBA16E; }
+
+  .bubble a {
+    color: #CBA16E;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .bubble.bill a {
+    color: #CBA16E;
+  }
+
+  /* Read original toggle */
+  .toggle-btn {
+    background: none;
+    border: none;
+    font-size: 13px;
+    color: #B0ACA7;
+    cursor: pointer;
+    padding: 8px 0;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+
+  .toggle-btn:hover { color: #7A7874; }
+
+  .toggle-btn .arrow {
+    display: inline-block;
+    transition: transform 0.2s;
+    font-size: 10px;
+  }
+
+  .toggle-btn.open .arrow {
+    transform: rotate(90deg);
+  }
+
+  .transcript {
+    display: none;
+    padding: 20px;
+    margin-top: 8px;
+    background: #F4F3F0;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #4A4845;
+    max-height: 500px;
+    overflow-y: auto;
+  }
+
+  .transcript.open { display: block; }
+
+  .transcript p { margin-bottom: 12px; }
+  .transcript p:last-child { margin-bottom: 0; }
+  .transcript strong { color: #1A1918; }
+  .transcript a { color: #CBA16E; text-decoration: underline; text-underline-offset: 2px; }
+
+  /* Key decisions box */
+  .decisions {
+    padding: 40px 0;
+    border-top: 1px solid #E8E6E3;
+    margin-top: 32px;
+  }
+
+  .decisions h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: #1A1918;
+  }
+
+  .decisions ol {
+    list-style: none;
+    padding: 0;
+    counter-reset: decision;
+  }
+
+  .decisions ol li {
+    counter-increment: decision;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #3D3B38;
+    padding: 12px 0 12px 36px;
+    position: relative;
+    border-bottom: 1px solid #F0EFED;
+  }
+
+  .decisions ol li:last-child {
+    border-bottom: none;
+  }
+
+  .decisions ol li::before {
+    content: counter(decision);
+    position: absolute;
+    left: 0;
+    top: 12px;
+    width: 24px;
+    height: 24px;
+    background: #CBA16E;
+    color: #FFF;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .decisions ol li strong {
+    color: #1A1918;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid #E8E6E3;
+    padding: 32px 0 64px;
+    margin-top: 32px;
+    text-align: center;
+    font-size: 12px;
+    color: #B0ACA7;
+    letter-spacing: 0.5px;
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    header { padding: 48px 0 32px; }
+    header h1 { font-size: 28px; }
+
+    .actionables {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 32px 0;
+    }
+
+    .section {
+      display: block;
+      padding-left: 28px;
+      margin-bottom: 40px;
+    }
+
+    .section::before {
+      left: 6px;
+    }
+
+    .section::after {
+      left: 0;
+      top: 4px;
+    }
+
+    .left-col {
+      text-align: left;
+      padding-right: 0;
+      margin-bottom: 12px;
+    }
+
+    .quote-callout { display: none; }
+
+    .right-col {
+      padding-left: 0;
+    }
+
+    .section-header { font-size: 18px; }
+    .bubble { max-width: 95%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="living-memory-label">Living Memory</div>
+    <h1>Q2 Plan: Research Depth, Product Heart</h1>
+    <div class="meta">
+      <span>April 20, 2026</span>
+      <span>Lily + Bill</span>
+      <span>~2 hours, 26 rounds</span>
+    </div>
+  </header>
+
+  <!-- Actionables -->
+  <div class="actionables">
+    <h2>What Came Out of This</h2>
+    <div class="why">
+      In a 2-hour session, Lily crystallized her career positioning from a vague "I want to be closer to product" into a precise, defensible identity: research depth, product heart. She mapped 20+ target companies, identified Sierra's Ghostwriter PM as a standout role where her GeniusTeam harness engineering experience maps 1:1 to the JD, and committed to an "attract, don't apply" strategy for the 9-week window while her manager is on leave.
+    </div>
+    <ul class="items">
+      <li>Engage Bret Taylor + Sierra on Twitter, find event entry points</li>
+      <li>Prepare Anthropic HM call for Apr 27</li>
+      <li>Frame GeniusTeam as "agent development framework", not "I use Claude Code"</li>
+      <li>Target "AI solving real problems for enterprise" companies, not flashy coding agents</li>
+    </ul>
+  </div>
+
+  <!-- Section 1: The 9-Week Window (Rounds 1-3) -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Rounds 1 &ndash; 3</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>I want to change my job before my birthday</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">The 9-Week Window</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          Nikita is mostly gone for Q2 and Q3. She leaves April 27th, Akash is acting manager. Ideally within these two months I should get a new job. I want to change my job before my birthday, July 15th.
+        </div>
+        <div class="bubble bill">
+          <span class="speaker">Bill</span>
+          April 27 to June 26 is 9 weeks of low-oversight Latitude. Akash means less drama, more bandwidth to interview. This is structurally the best exit window you're going to get.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily (Round 1):</strong> First day of leave: 5/1. Birth Mother (8 weeks): 5/1-6/25. Return To Work Full Time (~3 weeks): 6/26-7/16. Child Bonding (8 weeks): 7/17-9/10. Post Parental Leave (4 weeks part time): 9/11-10/8. Return To Work Full Time: 10/9. Nikita is my manager. I just realized that she's mostly gone for Q2 and Q3.</p>
+        <p><strong>Bill:</strong> So Nikita is out from May 1 through mid-October, with only a 3-week full-time window in late June. That's effectively 5 months where your direct manager is either gone or part-time. This changes everything about your Q2 and Q3 planning.</p>
+        <p><strong>Lily (Round 2):</strong> She will be gone starting May 1st for two months. Ideally within these two months I should get a new job. I want to change my job before my birthday for sure, which is July 15th. When she's gone, Akash will be acting like a manager, but Akash is relatively stress-free, less dramatic than Nikita, so it's actually given me a very good opportunity here.</p>
+        <p><strong>Bill:</strong> May 1 to July 15 is your window. 10.5 weeks. Akash as acting manager means less oversight, less drama, more bandwidth to interview without juggling Nikita's energy. If you're still at Latitude when Nikita comes back, you're back to managing her management style on top of job searching.</p>
+        <p><strong>Lily (Round 3):</strong> In fact, Nikita was out last week, this week she is back, but she will take PTO from Apr 27th.</p>
+        <p><strong>Bill:</strong> So the window actually starts April 27, not May 1. That gives you an extra few days, and more importantly, this week is your last week with Nikita actively managing before she's gone for months. Key dates: Apr 27 Nikita leaves, Jun 26 Nikita maybe returns, Jul 15 birthday hard deadline.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Running Latitude at 60% (Rounds 4-6) -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Rounds 4 &ndash; 6</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>I designed PR review rotation with Dominic</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">Running Latitude at 60%</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          I reviewed like 10 PRs last week. I designed a rotation with Dominic. I do one week, he does the next. Nikita wants me to lead the weekly meetings for mapping.
+        </div>
+        <div class="bubble bill">
+          <span class="speaker">Bill</span>
+          Nikita is positioning you as the coordination layer for mapping while Dominik does the hands-on ML work. You're the tech lead, he's the IC. The infrastructure for running at 60% is mostly there.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily (Round 4):</strong> I was tired last week because I need to do lots of PR reviews for the satellite image ML mapping pipeline. I was requesting Dominic to support me because last week I at least reviewed like 10 PRs a week, or more than that. Key Contacts: Overall ownership: Akash Baskaran. Stronger camera backbone: Dominik Bauer. 3D lane line auto-labeling: Lily Zhang. ALFA: Lily Zhang. Pico Datasets: Lily Zhang. ML based mapping: Lily Zhang.</p>
+        <p><strong>Bill:</strong> You own 4 work streams plus PR reviews plus meeting hosting. The rotation idea with Dominic is necessary. Tell Nikita you want to formalize the Dominic rotation for weekly meetings. Frame it as "development opportunity for Dominic" and "bus factor reduction." Get Dominic explicitly named as co-reviewer on the mapping PRs.</p>
+        <p><strong>Lily (Round 5):</strong> I just noticed that in the offboard Q2 plan, Dominik actually owns four different work streams: HulkUMv2 training, Kamilata Fusion Improvement, detector config with improved metrics over v1, and exploration to distilling features. He actually has more hands-on work than I do.</p>
+        <p><strong>Bill:</strong> Nikita isn't asking you to lead the meeting because she thinks you have free time. She's positioning you as the coordination layer for mapping while Dominik does the hands-on ML work. You're the tech lead, he's the IC.</p>
+        <p><strong>Lily (Round 6):</strong> I have designed the PR review across me and Dominic. Basically, every week we will rotate. I will do one week; he will do another week.</p>
+        <p><strong>Bill:</strong> Good, you already solved it. Weekly rotation means your interview weeks automatically have lighter PR load every other week. The Latitude situation is actually more manageable than it felt at first.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: Two Directions, One Choice (Rounds 8-10) -->
+  <div class="section pivot">
+    <div class="left-col">
+      <div class="round-label">Rounds 8 &ndash; 10</div>
+      <div class="pivot-badge">Pivoting Moment</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>I don't care about doing research anymore</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">Two Directions, One Choice</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          My original idea was to work on the post-training side. I also thought about Turing, Mercor, Surge AI, Scale AI.
+        </div>
+        <div class="bubble bill">
+          <span class="speaker">Bill</span>
+          You have two career directions. Direction A: agent infra, developer tools, customer-facing. Direction B: post-training, data infrastructure. These don't share much prep surface. You need to pick one.
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          In the ideal case, I want to go to Anthropic or OpenAI. I don't care about doing research anymore. I want to work on something closer to the product side.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily (Round 8):</strong> Right now I have engagement with Anthropic. I think I can also initialize the interview with Modal. And there is another company called Hallucinate AI. The CEO Jerry reached out for a research engineer position. I don't know if I want to interview with them though.</p>
+        <p><strong>Bill:</strong> Three leads. Anthropic is your top target. Modal is smart. Hallucinate AI, I'd be cautious. Research engineer at a small startup means post-training, RLHF, data curation type work. That's a different skill profile from agent systems, developer tooling, customer-facing technical roles.</p>
+        <p><strong>Lily (Round 9):</strong> My original idea is actually to work on something more on the post-training side; that's why I was engaging with Prime Intellect or Hallucinate AI. I also thought about Turing, Mercor, Surge AI, Scale AI.</p>
+        <p><strong>Bill:</strong> You actually have two different career directions: Direction A (Agent infra / developer tools, customer-facing) and Direction B (Post-training / data infrastructure). These two directions don't share much prep surface area. You need to pick a primary direction and put 80% of your energy there.</p>
+        <p><strong>Lily (Round 10):</strong> In a very ideal case, I want to go to Anthropic or OpenAI. Also Snowflake Cortex Code. I went to their launch party.</p>
+        <p><strong>Bill:</strong> Cortex Code is essentially white-labeled Claude Code with a harness layer for data engineering. Your agent harness knowledge transfers directly. And you already have an insider connection. Your Direction A pipeline is stronger than it looked: Anthropic, Modal, Snowflake Cortex Code, OpenAI.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: Research Depth, Product Heart (Round 11) -->
+  <div class="section pivot">
+    <div class="left-col">
+      <div class="round-label">Round 11</div>
+      <div class="pivot-badge">Pivoting Moment</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>I'm the person having knowledge across both sides</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">Research Depth, Product Heart</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          If I speak my heart, I don't care about doing research anymore. I want to work on something closer to the product, to the customer. I'm the person having knowledge across both sides. I'm not a random product engineer who doesn't know anything about a model or agent harness. I just prefer to work on more customer-facing work.
+        </div>
+        <div class="bubble bill">
+          <span class="speaker">Bill</span>
+          This is the clearest you've ever articulated your positioning. Your edge is "I understand models deeply AND I'd rather build the product layer on top of them." That's rare. Most ML researchers want to stay in research. Most product engineers don't understand the model. You sit in the gap.
+        </div>
+        <div class="bubble bill">
+          <span class="speaker">Bill</span>
+          And stop framing FDE as a "downgrade." It's not a step down. It's a lateral move into a role that matches what you actually want. You're not settling. You're choosing the side of the stack you care about.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily:</strong> I think that's the more difficult part, because if you look at my resume, I am more like a research scientist, ML engineer role. I'm also debating if Direction A is a good direction for me. I can do that for Anthropic or OpenAI because they're exceptional. I want to really join them. I'm willing to lower my bar. But I don't know if this is reasonable for another company.</p>
+        <p>If I speak my heart, I don't care about doing research anymore. I want to work on something closer to the product side. The reason I'm willing to downgrade and work on FDE is because that's much closer to the product, to the customer. That's what I want. Which means Direction B is not a great fit, because I don't want to train models anymore.</p>
+        <p>The very ideal condition is I go to a research lab like Anthropic or OpenAI, but focus on product, because I'm the person having knowledge across both sides. I'm not a random product engineer who doesn't know anything about a model or agent harness. I actually know inside and out; I just prefer to work on more customer-facing work. You don't see that a lot for people who only have a deep learning background; they want to work on the model. I don't care about that. That's the gap I want to fill.</p>
+        <p><strong>Bill:</strong> This is the clearest you've ever articulated your positioning, and it's actually a very strong one. Your edge is not "I can train models" (lots of people can). Your edge is "I understand models deeply AND I'd rather build the product layer on top of them." That's rare. Most ML researchers want to stay in research. Most product engineers don't understand what's happening inside the model. You sit in the gap.</p>
+        <p>That changes the company filter completely. You're not looking for "any agent infra company." You're looking for companies where the product IS the model, and they need someone who can bridge research and customers.</p>
+        <p>But here's my pushback: you said "willing to downgrade" for FDE. Stop framing it as a downgrade. FDE at Anthropic is not a step down from ML researcher. It's a lateral move into a role that matches what you actually want to do. The "downgrade" framing will leak into your interviews if you don't kill it now. You're not settling. You're choosing the side of the stack you care about.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 5: The Pipeline Takes Shape (Rounds 12-15) -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Rounds 12 &ndash; 15</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>The very ideal team is Engineering and Design, Product</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">The Pipeline Takes Shape</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          The very ideal team is Engineering &amp; Design, Product. I want to create a visual with companies in different tiers. I need more interviews.
+        </div>
+        <div class="bubble bill">
+          <span class="speaker">Bill</span>
+          I pulled all 22 roles on that team. The "Agent Prompts &amp; Evals" roles are the sweet spot. P0: Anthropic + OpenAI. P1: Modal, Snowflake, Poolside. I researched specific open positions at 15+ companies with links and fit scores.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily (Round 12):</strong> Like an AI engineer. <a href="https://job-boards.greenhouse.io/anthropic/jobs/5073277008">Applied AI Engineer (Startups)</a>. The thing is I want to get closer to the product side. In the very ideal case, that would be the <a href="https://job-boards.greenhouse.io/anthropic/jobs/5140492008">Engineering Manager for Vertical AI Products</a>.</p>
+        <p><strong>Bill:</strong> You see three roles on a spectrum. FDE / Applied AI Engineer: hands-on, customer-facing. You qualify now. EM, Vertical AI Products: leading a team that builds domain-specific AI products for enterprise. This is your dream role. The honest assessment: EM is a stretch right now. But FDE is the entry point. You get into Anthropic at IC level, prove you can bridge research and product, and the EM Vertical role becomes an internal promotion in 12-18 months.</p>
+        <p><strong>Lily (Round 13):</strong> The very ideal team is Engineering &amp; Design, Product.</p>
+        <p><strong>Bill:</strong> I pulled all 22 roles on that team. Strong fit: EM Agent Prompts &amp; Evals (this is YOU), EM Vertical AI Products, Prompt Engineer Claude Code, Prompt Engineer Agent Prompts &amp; Evals, Model Quality SWE Claude Code.</p>
+        <p><strong>Lily (Round 14):</strong> I think we should create a visual with companies in different positions by category. The very ideal case is I come up with P1 companies to interview with right now to get warm, and then also interview with P0.</p>
+        <p><strong>Bill:</strong> P0 (Dream): Anthropic (FDE + EM Agent Prompts &amp; Evals + Applied AI Engineer), OpenAI. P1 (Strong fit): Modal, Snowflake Cortex Code. P2: Scale AI, Cohere. Skip: Hallucinate AI, Prime Intellect, Surge AI (Direction B).</p>
+        <p><strong>Lily (Round 15):</strong> I need more interviews. Here's a list to research: Turing, Reflection, Shopify, Qualcomm, Poolside, Ollama, Microsoft, Handshake, Google, Meta, ByteDance, Apple, Amazon.</p>
+        <p><strong>Bill:</strong> I researched actual open roles at each. Highlights: Poolside "Member of Engineering (Agent Harness)" is literally what you build. xAI "MTS Product" matches your positioning. Google "Staff Customer &amp; Partner Solutions Engineer, DeepMind GenAI" is Google's version of FDE. I mapped specific positions with links, fit scores, and reasoning for all 15+ companies.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 6: 面经 Reveal the Trend (Rounds 16-17) -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Rounds 16 &ndash; 17</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>PM和research的边界越来越模糊</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">&#38754;&#32463; Reveal the Trend</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          Did you see the trend? Frontier labs like Meta, GDM, TML require people to have more domain knowledge. PM和research的边界越来越模糊了。不要看title，看skill set。
+        </div>
+        <div class="bubble bill">
+          <span class="speaker">Bill</span>
+          Yes. xAI's role is titled "MTS Product" but it's an engineer doing PM work. Meta's MSL said PM and research boundaries are blurring. These roles don't care about the PM title on your resume. They care: can you talk to customers, do you understand the model deeply enough, can you still ship?
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily (Round 16):</strong> Did you see the trend here? For frontier labs like Meta, Google DeepMind, Thinking Machine, Anthropic, OpenAI, these companies actually sell their model or agent or harness as a business, as a product. They require people to have more domain knowledge. I think I can be a very good fit.</p>
+        <p><strong>Bill:</strong> The trend is clear. These frontier labs are blurring the line between PM, engineer, and researcher. The xAI role is literally titled "MTS Product" but it's an engineer doing PM work. Meta's MSL PAR said "PM and research boundaries are getting more blurred." TML wants someone who understands training recipes, data mix, AND product delivery. This is the best possible market for your profile.</p>
+        <p><strong>Interview references collected:</strong></p>
+        <p>xAI MTS Product (<a href="https://www.xiaohongshu.com/explore/69b7a83b000000001d01c353?xsec_token=ABFMAr_-d-yHOvw-sEe9b0eVoBLwKJ4SCrv3LDkZLW234=&xsec_source=pc_user">面经</a>): No formal PM role. Want an engineer who does product work, talks to customers, AND ships code.</p>
+        <p>Microsoft AI Copilot (<a href="https://www.xiaohongshu.com/explore/69c0462f000000001d019290?xsec_token=ABz0G1kbPJw9CCwrTsJLHSe7XhWCSV2S7asjWU9Tqo8Ag=&xsec_source=pc_user">面经</a>): Three teams. Third team does agent framework design, eval, search quality.</p>
+        <p>Meta MSL PAR (<a href="https://www.xiaohongshu.com/explore/69b65f82000000002200ccf1?xsec_token=ABy_BU3O2xS1aqTv_hd0vp_dw7E4pg5RTmqhNRVkxgn7A=&xsec_source=pc_user">面经</a>): PM和research的边界越来越模糊. Technical round covered on-policy distillation, diffusion models, Sora.</p>
+        <p>Google DeepMind Staff PM (<a href="https://www.xiaohongshu.com/explore/69be1f6f000000001d01bfa9?xsec_token=ABUrzXRINWMo6T8o_wpOEewVdWpMr7Ryxn0Wm6DiEhgnM=&xsec_source=pc_user">面经</a>): Three rounds total, engineering collaboration + design deep dive.</p>
+        <p>TML Research PM (<a href="https://www.xiaohongshu.com/explore/69db3b6e0000000023026cbe?xsec_token=AB1dakZc8WbYNYWPM7_e5SGZGHuHwixTsq2jIT_VMPmXY=&xsec_source=pc_user">面经</a>): Need unique insights the interviewer doesn't already know. Must have frontier lab model release experience.</p>
+        <p><strong>Lily (Round 17):</strong> 我觉得应该用中文来讲。每个人的边界越来越模糊了。不要看title，看他们需要什么skill set，看我有没有这些skill set。</p>
+        <p><strong>Bill:</strong> 你的skill set: ML/DL depth, agent harness, product/customer instinct, ship code, eval design, team coordination. 按公司匹配: Google Staff Customer Solutions Eng DeepMind (5/6), Google FDE GenAI Cloud (5/6), Meta Research Engineer MSL (5/6), Microsoft Applied AI Engineer Copilot (5/6). 核心发现：你的skill set最match的是"Applied / Solutions / FDE"类角色。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 7: Shipping Code Is Not a Differentiator (Rounds 18-19) -->
+  <div class="section pivot">
+    <div class="left-col">
+      <div class="round-label">Rounds 18 &ndash; 19</div>
+      <div class="pivot-badge">Pivoting Moment</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>&#25026;model&#30340;&#20154;&#19981;&#24819;&#20570;customer-facing, &#24895;&#24847;&#20570;customer-facing&#30340;&#20154;&#19981;&#25026;model</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">Shipping Code Is Not a Differentiator</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          ML depth + customer-facing is right. But shipping code is not important anymore. Everyone can ship code with coding agents now. It should be: I understand models, but I'm willing to do customer-facing work.
+        </div>
+        <div class="bubble bill">
+          <span class="speaker">Bill</span>
+          You cut three skills down to two, and you cut right. "I can write code" in 2026, the interviewer thinks "who can't?" The truly scarce combination: people who understand models don't want customer-facing. People who want customer-facing don't understand models. You're both.
+        </div>
+        <div class="bubble bill">
+          <span class="speaker">Bill</span>
+          So the positioning statement: "Research depth, product heart." It says willingness and choice, not just capability. That's what makes it land.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily (Round 18):</strong> 你说"懂model、能写code、会跟客户聊、能做eval"，你觉得这是FDE的role吗？因为我觉得FDE并不需要懂模型、能做eval。FDE只需要能写code、能跟客户聊天就行了。</p>
+        <p><strong>Bill:</strong> 你说得对，我把两个东西混在一起了。传统FDE确实就是"能写code + 能跟客户聊"。但frontier lab的FDE不一样。Anthropic的FDE需要prompt engineering、eval design、理解model capabilities and limitations。所以有两层：传统FDE (你overqualified) 和 Frontier FDE (用到你全部skill set)。更精确的说法：你适合的不是"FDE"这个title，而是frontier lab里那些需要ML depth + customer-facing + shipping code的角色。</p>
+        <p><strong>Lily (Round 19):</strong> ML depth + customer-facing我觉得是对的。但shipping code不是一个特别重要的事情，因为大家现在用coding agent都可以ship code。应该是：我懂模型，但是又愿意去做customer-facing的事情。</p>
+        <p><strong>Bill:</strong> 这个refinement很关键。你把三条砍成了两条，而且砍对了。"能写code"在2026年确实不是differentiator了。真正稀缺的组合是：懂model的人很多，但他们不想做customer-facing。愿意做customer-facing的人也很多，但他们不懂model。你是那个既懂又愿意的人。所以你的positioning statement应该是："Research depth, product heart." 我有ML research的深度，但我选择把这个深度用在product和customer-facing的方向上。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 8: Enterprise > Coding Agents (Rounds 20-22) -->
+  <div class="section pivot">
+    <div class="left-col">
+      <div class="round-label">Rounds 20 &ndash; 22</div>
+      <div class="pivot-badge">Pivoting Moment</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>AI solving real problems for enterprise</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">Enterprise &gt; Coding Agents</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          I should go to enterprise agent companies: Sierra, Harvey, Attio, Retool, Snowflake, Box. Not the flashy coding agent companies. AI solving real problems for enterprise.
+        </div>
+        <div class="bubble bill">
+          <span class="speaker">Bill</span>
+          Three structural reasons you're right. Enterprise companies need your profile more. Enterprise barriers are deeper, career is more stable. And it's continuous with your Latitude story. You've been doing "AI solving real problems for enterprise" since auto-labeling for car manufacturers.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily (Round 20):</strong> 如果我有别人没有的agent/model depth，但是我也有product heart，那我是不是应该去那种能够ship model的公司去做product？</p>
+        <p><strong>Bill:</strong> 区别在于：PM是从product端往model端看。你的强项是从model端往product端推。方向不一样。所以你应该去能ship model的公司，但不是去"做product"(PM方向)，而是去做"把model变成product"(Applied/FDE方向)。</p>
+        <p><strong>Lily:</strong> 也不是一定要去ship model的公司。如果能够ship agent的公司，我也可以去做product。</p>
+        <p><strong>Bill:</strong> 对，公司范围应该是：能ship model OR agent的公司。Ship model: Anthropic, OpenAI, GDM, Meta MSL, TML. Ship agent: Modal, Poolside, Microsoft Copilot, plus agent-native startups. Agent这条线上，你的GeniusTeam经验是真实的production multi-agent system.</p>
+        <p><strong>Lily (Round 21):</strong> 帮我找10个agent-native公司。</p>
+        <p><strong>Bill:</strong> Coding agents: Cursor ($9.9B), Lovable ($6.6B), Replit ($9B), Cognition. Enterprise agents: Sierra AI ($14B+, Bret Taylor), Harvey AI ($5B+), Attio, Retool. Perception/platform: Twelve Labs, Vapi. 总共20+家公司。</p>
+        <p><strong>Lily (Round 22):</strong> 我觉得应该从Agent-Native Enterprise开始：Sierra, Harvey, Attio, Retool, Snowflake, Box。其实我应该去的是这种公司，而不是build flashy coding agent的公司。在enterprise当中用AI/agent解决真实问题更重要。应该叫"AI solving real problems for enterprise"。</p>
+        <p><strong>Bill:</strong> 三个structural原因你是对的。1. Enterprise公司更需要你这个profile。Coding agent公司要的是engineering speed。Enterprise的核心问题是让AI在客户复杂环境里可靠工作，需要懂model + 懂客户。2. Enterprise壁垒更深，career更稳。Coding agent是红海。3. 跟你在Latitude的经验更连贯。你在Latitude做的本质就是"AI solving real problems for enterprise"。自动驾驶公司的客户是车厂，Sierra帮企业做customer service agent，Harvey帮律所做legal AI，narrative一脉相承。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 9: Sierra's Ghostwriter: The Standout (Rounds 23-25) -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Rounds 23 &ndash; 25</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>JD里写了harness engineering和harness design</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">Sierra's Ghostwriter: The Standout</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          Sierra AI is a good one. We're already doing something similar with Claude sub-agent system. Ghostwriter is doing the same thing: if I give Bill the chance to develop more agents. I think that's what Ghostwriter does.
+        </div>
+        <div class="bubble bill">
+          <span class="speaker">Bill</span>
+          <a href="https://jobs.ashbyhq.com/Sierra/22ba107d-de01-4aa3-98fc-838cccad760c">PM, Ghostwriter</a> ($230K-$390K). The JD says "harness engineering" and "harness design." That's not a coincidence. Your GeniusTeam work maps 1:1 to every line. Human-in-the-loop patterns, model selection, evaluation. This is your role.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily (Round 23):</strong> Sierra AI is a good one, because I don't really care about this company, it's good practice. 我看到他们在招 <a href="https://jobs.ashbyhq.com/Sierra/2dee25a0-a0c1-425e-b67a-9d49fc821369">Engineering Manager, Agent</a> 和 <a href="https://jobs.ashbyhq.com/Sierra/e9f5fdb6-91ee-4c55-9230-41ec8865650e">Software Engineer, Agent</a>。因为我本身对software engineer不太感冒。我不觉得自己是SWE。我不想用我的短处跟别人的长处比。</p>
+        <p><strong>Bill:</strong> Production-grade enterprise agent不是一个model call。Sierra需要大量SWE来build platform是合理的。但这不是你应该申请的角色。不要用短处跟别人的长处比。</p>
+        <p><strong>Lily (Round 24):</strong> 帮我去Sierra careers page看一下哪些职位适合我。</p>
+        <p><strong>Bill:</strong> #1最推荐: <a href="https://jobs.ashbyhq.com/Sierra/22ba107d-de01-4aa3-98fc-838cccad760c">PM, Ghostwriter</a> ($230K-$390K)。JD原文: "Define how humans interact with software in the agent era," "Balance autonomy and control: design the right human-in-the-loop patterns," "Partner deeply with AI/ML and platform engineering: collaborate on model selection, harness engineering, execution architecture, and evaluation/testing."</p>
+        <p>JD里写了"harness engineering"和"harness design"。你在GeniusTeam做的就是harness engineering。Ghostwriter要解决的问题（怎么让人类有效地build和control AI agent）就是你每天在做的事。</p>
+        <p>Also recommended: <a href="https://jobs.ashbyhq.com/Sierra/effd7cd2-8a28-4bae-a3b8-40720ba09717">PM, Agent Development</a> ($180K-$390K), <a href="https://jobs.ashbyhq.com/Sierra/c25ca18c-dbe6-439d-9a40-ce23b40c323c">Strategist, Agent Development</a> ($150K-$300K), <a href="https://jobs.ashbyhq.com/Sierra/10d2e2f1-6657-40c9-b6fb-6999c76df6cf">PM, Agent SDK</a> ($175K-$350K).</p>
+        <p><strong>Lily (Round 25):</strong> Sierra刚announce了 <a href="https://x.com/SierraPlatform/status/2036883349378314285">agents as a service, Ghostwriter team</a>。我们已经在做类似的事了。如果我给Bill机会让他去develop更多agent呢？我觉得Ghostwriter就是在做这个。</p>
+        <p><strong>Bill:</strong> 三层"agent building agent": Layer 1: Sub-agent orchestration (Claude Code style, runtime delegation). Layer 2: Agent development platform (Sierra Ghostwriter, a CX manager builds and refines a persistent agent). Layer 3: 你在GeniusTeam做的 (human designs the agent framework, agent operates within it to create more capability). Sierra的Ghostwriter主要在Layer 2。你的经验跨了Layer 2和Layer 3。</p>
+        <p>面试framing: "我在GeniusTeam做的事情，本质上就是agents as a service的early prototype。我design了一个multi-agent system，每个agent有自己的memory, skills, handoff protocol。更重要的是，我让这些agent能够extend自己。这跟Ghostwriter想解决的问题是同一个问题。" 这把你从"我用过Claude Code"升级到了"我design了一个agent development framework"。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 10: Attract, Don't Apply (Round 26) -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Round 26</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>不是我去apply他们，是我attract他们来recruit我</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">Attract, Don't Apply</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          Today's discussion was very effective. The immediate next step is to find an entry point to connect with Sierra's people or attend their events. Let them come recruit me. Same playbook as Anthropic and Modal.
+        </div>
+        <div class="bubble bill">
+          <span class="speaker">Bill</span>
+          That strategy is stronger than cold apply. You got into Anthropic through events and connections, not through ATS. Sierra should use the same playbook.
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily:</strong> 我觉得可以wrap up了。Today's discussion很有效。Immediate next step是找一个entry point去connect Sierra的人或者去参加他们的event，让他们来recruit我，就像我跟Anthropic和Modal做的那样。不是我去apply他们，是我attract他们来recruit我。</p>
+        <p><strong>Bill:</strong> 对，这个strategy比cold apply强太多。你跟Anthropic是怎么进去的？是通过event和connection，不是通过ATS。Sierra应该用同样的playbook。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Key Decisions -->
+  <div class="decisions">
+    <h2>Key Decisions Made Today</h2>
+    <ol>
+      <li><strong>Positioning confirmed:</strong> "Research depth, product heart." ML depth + willingness to do customer-facing. Not a skill list, a choice.</li>
+      <li><strong>Direction A confirmed:</strong> Agent infra/product direction, not post-training/research.</li>
+      <li><strong>Company type confirmed:</strong> "AI solving real problems for enterprise" over flashy coding agents. Enterprise barriers are deeper, career is more stable.</li>
+      <li><strong>Pipeline:</strong> P0 (Anthropic, OpenAI), P1 agent-native enterprise (Sierra, Harvey, Snowflake, Box), P2 (Google, Meta, Microsoft, others).</li>
+      <li><strong>Interview strategy:</strong> Anthropic as main line + parallel line (Sierra as practice). Attract, don't apply.</li>
+      <li><strong>Sierra target role:</strong> PM Ghostwriter (#1) + PM Agent Development (#2 backup).</li>
+    </ol>
+  </div>
+
+  <footer>
+    WaveMind &middot; Captured 2026-04-20 &middot; Visualized 2026-04-20
+  </footer>
+</div>
+
+<script>
+function toggleTranscript(btn) {
+  const transcript = btn.nextElementSibling;
+  btn.classList.toggle('open');
+  transcript.classList.toggle('open');
+  const isOpen = transcript.classList.contains('open');
+  const label = isOpen ? 'Hide original' : 'Read original';
+  btn.innerHTML = '<span class="arrow" style="transform:' + (isOpen ? 'rotate(90deg)' : 'none') + '">&#9654;</span> ' + label;
+}
+</script>
+
+</body>
+</html>

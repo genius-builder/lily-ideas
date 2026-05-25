@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your Own Tribe: Finding Conviction Through Elimination</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #F9F8F6;
+    color: #1A1918;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  header {
+    padding: 80px 0 48px;
+    border-bottom: 1px solid #E8E6E3;
+    margin-bottom: 48px;
+  }
+
+  .living-memory-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #CBA16E;
+    margin-bottom: 24px;
+  }
+
+  .living-memory-label::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #CBA16E;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    color: #1A1918;
+  }
+
+  .meta {
+    font-size: 14px;
+    color: #7A7874;
+  }
+
+  .meta span + span::before {
+    content: '\00b7';
+    margin: 0 10px;
+  }
+
+  .actionables {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    padding: 40px 0;
+    border-bottom: 1px solid #E8E6E3;
+    margin-bottom: 64px;
+  }
+
+  .actionables h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #1A1918;
+    grid-column: 1 / -1;
+  }
+
+  .actionables .why {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #4A4845;
+  }
+
+  .actionables .items {
+    list-style: none;
+    padding: 0;
+  }
+
+  .actionables .items li {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #3D3B38;
+    padding: 8px 0 8px 20px;
+    position: relative;
+    border-bottom: 1px solid #F0EFED;
+  }
+
+  .actionables .items li:last-child { border-bottom: none; }
+
+  .actionables .items li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 16px;
+    width: 6px;
+    height: 6px;
+    background: #CBA16E;
+    border-radius: 50%;
+  }
+
+  .section {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 48px;
+    margin-bottom: 56px;
+    position: relative;
+    min-height: 120px;
+  }
+
+  .section::before {
+    content: '';
+    position: absolute;
+    left: 260px;
+    top: 0;
+    bottom: -56px;
+    width: 2px;
+    background: #E8E6E3;
+  }
+
+  .section:last-of-type::before { bottom: 0; }
+
+  .section::after {
+    content: '';
+    position: absolute;
+    left: 254px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #F9F8F6;
+    border: 2px solid #CBA16E;
+    z-index: 1;
+  }
+
+  .section.pivot::after {
+    background: #CBA16E;
+    box-shadow: 0 0 0 4px rgba(203, 161, 110, 0.15);
+  }
+
+  .left-col {
+    text-align: right;
+    padding-right: 24px;
+    padding-top: 0;
+  }
+
+  .round-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #B0ACA7;
+    margin-bottom: 16px;
+  }
+
+  .pivot-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #CBA16E;
+    background: rgba(203, 161, 110, 0.1);
+    border: 1px solid rgba(203, 161, 110, 0.3);
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 16px;
+  }
+
+  .quote-callout {
+    position: relative;
+    padding-top: 8px;
+  }
+
+  .quote-callout .quote-mark {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 64px;
+    color: #CBA16E;
+    line-height: 0.5;
+    display: block;
+    margin-bottom: 8px;
+    opacity: 0.6;
+  }
+
+  .quote-callout p {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.5;
+    color: #3D3B38;
+  }
+
+  .right-col {
+    padding-left: 32px;
+  }
+
+  .section-header {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #1A1918;
+    line-height: 1.3;
+  }
+
+  .dialogue {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .bubble {
+    max-width: 85%;
+    padding: 14px 18px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .bubble .speaker {
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .bubble.lily {
+    align-self: flex-start;
+    background: #FFFFFF;
+    border: 1px solid #E8E6E3;
+    border-bottom-left-radius: 4px;
+  }
+
+  .bubble.lily .speaker { color: #CBA16E; }
+
+  .bubble.claude {
+    align-self: flex-end;
+    background: #2C2C2C;
+    color: #E8E6E3;
+    border-bottom-right-radius: 4px;
+  }
+
+  .bubble.claude .speaker { color: #CBA16E; }
+
+  .bubble a {
+    color: #CBA16E;
+    text-decoration: underline;
+  }
+
+  .toggle-btn {
+    background: none;
+    border: none;
+    font-size: 13px;
+    color: #B0ACA7;
+    cursor: pointer;
+    padding: 8px 0;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+
+  .toggle-btn:hover { color: #7A7874; }
+
+  .toggle-btn .arrow {
+    display: inline-block;
+    transition: transform 0.2s;
+    font-size: 10px;
+  }
+
+  .toggle-btn.open .arrow { transform: rotate(90deg); }
+
+  .transcript {
+    display: none;
+    padding: 20px;
+    margin-top: 8px;
+    background: #F4F3F0;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #4A4845;
+    max-height: 500px;
+    overflow-y: auto;
+  }
+
+  .transcript.open { display: block; }
+  .transcript p { margin-bottom: 12px; }
+  .transcript p:last-child { margin-bottom: 0; }
+  .transcript strong { color: #1A1918; }
+  .transcript a { color: #CBA16E; text-decoration: underline; }
+
+  .context-block {
+    background: #F4F3F0;
+    border-left: 3px solid #CBA16E;
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    border-radius: 0 6px 6px 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: #4A4845;
+  }
+
+  .context-block strong { color: #1A1918; }
+
+  .research-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #7A7874;
+    background: #F0EFED;
+    border: 1px solid #E8E6E3;
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 16px;
+  }
+
+  footer {
+    border-top: 1px solid #E8E6E3;
+    padding: 32px 0 64px;
+    margin-top: 32px;
+    text-align: center;
+    font-size: 12px;
+    color: #B0ACA7;
+    letter-spacing: 0.5px;
+  }
+
+  @media (max-width: 768px) {
+    header { padding: 48px 0 32px; }
+    header h1 { font-size: 28px; }
+
+    .actionables {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 32px 0;
+    }
+
+    .section {
+      display: block;
+      padding-left: 28px;
+      margin-bottom: 40px;
+    }
+
+    .section::before { left: 6px; }
+    .section::after { left: 0; top: 4px; }
+
+    .left-col {
+      text-align: left;
+      padding-right: 0;
+      margin-bottom: 12px;
+    }
+
+    .quote-callout { display: none; }
+
+    .right-col { padding-left: 0; }
+    .section-header { font-size: 18px; }
+    .bubble { max-width: 95%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="living-memory-label">Living Memory</div>
+    <h1>Build Your Own Tribe: Finding Conviction Through Elimination</h1>
+    <div class="meta">
+      <span>February 28, 2026</span>
+      <span>Lily + Claude</span>
+      <span>9 rounds</span>
+    </div>
+  </header>
+
+  <!-- Actionables -->
+  <div class="actionables">
+    <h2>What Came Out of This</h2>
+    <div class="why">
+      A week of career anxiety about where to stand crystallized into a framework for deciding. Lulu Cheng's Belief + Relevancy + Audience model became the lens. The key shift: stop trying to reach a position first and then build audience. Instead, build conviction through doing, let conviction generate narrative, and let narrative attract your tribe. "Be less wrong" isn't just a life philosophy, it's a method. Eliminate AV, eliminate Robotics, narrow to coding agents, narrow to agent harness, narrow to the gap nobody is filling. Each elimination is conviction forming.
+    </div>
+    <ul class="items">
+      <li>Distribution > position: start building audience on Twitter and Xiaohongshu now, not after "arriving"</li>
+      <li>Conviction comes from doing, not analyzing: build the next concrete thing within two weeks</li>
+      <li>Competitive advantage ≠ product starting point: lead with what users feel, not what's technically hard</li>
+      <li>Self-correct the dismissive bias: use things before judging them</li>
+    </ul>
+  </div>
+
+  <!-- Prelude: The fermenting anxiety -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Prelude</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>我应该站在哪个位置上，才不会走进一条无意义的道路？</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">A Week of Anxiety Fermenting</h2>
+      <div class="context-block">
+        <strong>The tension:</strong> Research path leads to post-training coding agents, but limited impact outside big labs. Product path holds no interest. My edge is the intersection of research + product sense, but I don't know the entry point.<br><br>
+        <strong>Zara's chain:</strong> Software cost drops → SaaS dies → software = self-expression → non-standardized software explodes. The real question: what's the second-order effect?<br><br>
+        <strong>Self-correction:</strong> 对 Prime Intellect 的"祛魅"可能带着 strong bias。批判性思维是好的，但不能变成 dismissive bias。先用了再说。
+      </div>
+    </div>
+  </div>
+
+  <!-- Round 1: Two kinds of leverage -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Round 1</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>我想做的是 power disruption, 破圈</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">Amplification vs Democratization: Which Leverage?</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          Prime Intellect 跟 SofaGenius 有类似愿景，只是受众不一样。我想做的是 power disruption, 把原先只存在于 ML researcher 手里的能力带给更多大众。Prime Intellect 是让有基础能力的人变得更强。
+        </div>
+        <div class="bubble claude">
+          <span class="speaker">Claude</span>
+          Amplification 的难点是技术护城河, verl/OpenRLHF 都能做。Democratization 的难点是产品设计, 怎么把复杂的东西变得不复杂。你说的"破圈"是更难的那条路，但也是 research depth + product sense 真正能发挥的地方。
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily:</strong> 验证 Prime Intellect 倒不是那么重要的事情。重要的是，它其实跟我想做的 SofaGenius 有类似的愿景，只是我们选择的受众不一样。我想做的是 power disruption——把原先只存在于 ML researcher、AI researcher 手里的能力带给更多大众，破圈。而 Prime Intellect 是想让普通的 AI engineer、普通的公司拥有自己的 research lab，更方便地训练模型。它是让有一部分有基础能力的人变得更强。所以我们两个的 value proposition 和 product market fit 是不一样的。</p>
+        <p><strong>Claude:</strong> 本质上是两种不同的杠杆方向：Prime Intellect = amplification——让已经会的人做得更快更好。市场明确，付费意愿高，但天花板是 researcher/AI engineer 这个群体的大小。SofaGenius = democratization——让不会的人能做到。市场巨大，但教育成本高，用户不知道自己需要什么，PMF 更难找。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Round 2: Yijie's warning -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Round 2</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>他放弃的时间点和你现在不一样</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">Timing Changes Everything</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          易捷以前有"让每个人都有 personalized trained model"的宏大愿景，但没走这条路, 因为教育成本很高、模型能力没到那个程度。
+        </div>
+        <div class="bubble claude">
+          <span class="speaker">Claude</span>
+          他放弃的时间点和你的不一样。模型能力已经跨过门槛。不过他的警告你不能忽略: 即使模型能力够了，你仍然需要回答"普通人为什么需要一个 personalized model"。
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          Personalization 不一定要通过微调实现, 也可以通过 agent harness 和 context engineering。这跟我一开始做 SofaGenius 的愿景不太一样了。
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily:</strong> 易捷觉得跟 SofaGenius 有竞品关系，是因为他之前考虑过这条路，但没有走。他可能以前有"让每个人都有 personalized trained model"的宏大愿景，但后来没走这条路，因为他认识到教育成本很高、很难 push 成功、模型能力也没到那个程度。</p>
+        <p><strong>Claude:</strong> 他放弃的原因你需要认真对待。但他放弃的时间点和你现在的时间点不一样。模型能力已经跨过门槛（Claude Code、Cursor 证明了普通人可以用自然语言驱动复杂软件生成），"训练"这个概念正在被重新定义（对大众来说可以是"这个工具越用越懂我"）。</p>
+        <p><strong>Lily:</strong> Personalization、customization 不一定要通过训练模型产生，也可以通过 agent、harness、context engineering 产生。这就跟我一开始做 SofaGenius 的愿景不太一样了——一开始我想做 fine-tuning service，但最终目标是做一个越来越懂客户的工具。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Round 3: PIVOT - Tesla analogy -->
+  <div class="section pivot">
+    <div class="left-col">
+      <div class="round-label">Round 3</div>
+      <div class="pivot-badge">Pivoting Moment</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>竞争优势不等于产品起点</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">My Moat Is Not My Starting Line</h2>
+      <div class="dialogue">
+        <div class="bubble claude">
+          <span class="speaker">Claude</span>
+          门槛高说明这是你的竞争优势，但竞争优势不等于产品起点。Tesla 的优势是电池技术和自动驾驶，但 day one 卖的是一辆很酷的电动车。技术壁垒是防御武器，不是获客武器。
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          你这点说得非常好。我有竞争优势不代表它一定是产品起点。也许一开始不要想那么多, 如果认定 agent harness 对用户有很大帮助，就开始做。有了 first viable product 之后，再去找 VC 拿 funding，继续 iterate。
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Claude:</strong> 门槛高说明这是你的竞争优势，但竞争优势不等于产品起点。类比：Tesla 的优势是电池技术和自动驾驶，但 day one 卖的是"一辆很酷的电动车"。技术壁垒是防御武器，不是获客武器。有没有可能 day one 用 context engineering 快速做出用户能感知价值的产品，同时在背后用 post-training 逐步替换？</p>
+        <p><strong>Lily:</strong> 你这点说得非常好。我的 personal moat 和门槛高，不代表它就是给用户良好体验的东西。我有竞争优势不代表它一定是产品起点。Day one 更应该做的可能是 agent harness。我可以先创建一个环境，收集自己的 context，做出产品，自己先用，不断根据自己的感受去优化，再部署到市场看大家是否买单。也许一开始不要想那么多——如果认定 context engineering 或 agent harness 对用户有很大帮助，就开始做。有了 first viable product 之后，再去找 VC 拿 funding，继续 iterate。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Round 4: PIVOT - Lulu Cheng framework -->
+  <div class="section pivot">
+    <div class="left-col">
+      <div class="round-label">Round 4</div>
+      <div class="pivot-badge">Pivoting Moment</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>Belief, Relevancy, Audience</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">Distribution > Position: The Lulu Cheng Revelation</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          像 Lulu Cheng 说的, 建立自己的部落有三点: Belief, Relevancy, Audience, 三者的 overlap 就是 sweet spot。我最近逐渐意识到 distribution 和 audience 可能比达到你想要的位置更重要。建立了 audience 和 relevancy 之后, 很多事情自然而然就会发生。
+        </div>
+        <div class="bubble claude">
+          <span class="speaker">Claude</span>
+          你说"audience 比 position 更重要", 这对已经有明确 belief 的人是对的。但你的 belief 还在成型中。你现在最稀缺的不是 audience, 是 conviction。正确的顺序: 做一个具体的东西 → 产生 conviction → conviction 产生 narrative → narrative 吸引 audience。
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          我不是在换焦点，而是在逐步缩小 conviction 的范围。我人生的逻辑是 you cannot be 100% right, but you can be less wrong。去除 AV 和 Robotics 之后决定 focus 在 coding agent，已经是在逐步建立 conviction。做 SofaGenius 是去试探市场, 把自己从很远的地方拉到更近的地方。
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily:</strong> 每个人的人生都有 reality distortion。很多时候我觉得我的人生是可以由我操控和扭转的。像 Lulu Cheng 说的，建立自己的部落（Build Your Own Tribe）有三点：Belief、Relevancy、Audience——三者的 overlap 就是 sweet spot，可以建立最大的 impact。</p>
+        <p>我一开始想的是先通过做事情达到我想要的 position，然后再建立 audience。但最近逐渐意识到：distribution 和 audience 可能比达到你想要的位置更重要。反而是你建立了 audience 和 relevancy 之后，很多事情自然而然就会发生。Belief、relevancy 和 audience 这三件事能够逐渐 shape 你的 reality。所以我最近开始在社交媒体上经营——以前主要用 LinkedIn，现在发现可以很轻易地在小红书和 Twitter 上建立受众群体。如果好好经营的话，这个世界是可以有我的一席之地的。</p>
+        <p><strong>Claude:</strong> 你这段话其实不是在回答"我每天被什么卡住"，而是在回答"我这两三年为什么没有到达我想去的地方"。我同意 Lulu Cheng 的 Belief + Relevancy + Audience 框架，但想 push back 你的结论——你说"audience 比 position 更重要"，这对已经有明确 belief 的人是对的，但你的 belief 还在成型中。从十二月到现在方向换了好几个焦点。你现在最稀缺的不是 audience，是 conviction。正确的顺序应该是：做一个具体的东西 → 产生 conviction → conviction 产生 narrative → narrative 吸引 audience。</p>
+        <p><strong>Lily:</strong> 我不是在换焦点，而是在逐步缩小 conviction 的范围。我人生的逻辑是 you cannot be 100% right, but you can be less wrong。去除 AV 和 Robotics 之后决定 focus 在 coding agent，已经是在逐步建立 conviction。做 SofaGenius 是去试探市场——因为一开始我在 post-training 方面没有任何 relevancy，本职工作跟 post-training 没太大关系，我需要通过做这个东西把自己从很远的地方拉到更近的地方。</p>
+        <p>做 SofaGenius 的想法是：一，通过做产品加深对 post-training 的知识（这做到了）；二，对市场有试探——从易捷和其他人的沟通中了解到产品形态应该是什么、面临的天花板是什么。做 post-training 的过程中我也认识到，做 thinking token 或 SFT 对 coding agent 的影响力很小，更应该做的是 tool calling。我在逐渐打开自己，认识到什么是真正重要的、应该 focus 的地方。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Round 5: Narrowing to the gap -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Round 5</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>用 failure mode 去定义, be less wrong</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">Narrowing Again: What Nobody Is Evaluating</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          做模型本身机会很少，更应该做的是模型周围的 operating system、agent harness。我最想做的是 evaluation for product sense and product consistency。没有任何 benchmark 在做这个。
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          与其定义 product sense 里最可量化的维度，不如定义最应该 avoid 的事情。像 Zara 做的 <a href="https://github.com/zarazhangrui/frontend-slides" target="_blank">Frontend Slides</a> 就有 Anti-AI-Slop 的理念。用 failure mode 去定义 RL environment。
+        </div>
+        <div class="bubble claude">
+          <span class="speaker">Claude</span>
+          "Be less wrong" 是你的人生哲学，不是产品定位。产品定位需要回答 less wrong in what? 先做窄。
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily:</strong> 我大概知道想做的方向——tool calling、multi-round、long-horizon task，这些都是做 agent harness、做模型周围的事情。我意识到做模型本身机会很少，更应该做的是模型周围的 operating system、agent harness。</p>
+        <p>我最想做的是——跟昨天 Zara 也说了——evaluation for product sense and product consistency。现在很多 eval benchmark 和 RL environment 做的都是 evaluate code execution completeness、functionality，但没有任何东西可以 evaluate product sense、product consistency。因为首先它是主观的，而且是难定义的事情。</p>
+        <p>与其定义 product sense 里最可量化的维度，不如去定义 product sense 里最应该 avoid 的事情。用 failure mode 去定义 RL environment。AntiSlopBench 符合我的人生哲理 "be less wrong"。它甚至可以用到 robotics。</p>
+        <p><strong>Claude:</strong> "Be less wrong" 是你的人生哲学，不是产品定位。产品定位需要回答 less wrong in what？你的答案应该是 less wrong in AI-generated product design。先做窄，做到有人用了再谈泛化。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Round 6: The deeper pattern -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Round 6</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>Inconsistency 最让我抓狂</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">The Deeper Pattern: Build-from-Scratch Bias</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          最让我抓狂的是 inconsistency。用户定了 theme, 但经过 context compression intent get lost。还有一个问题: agent inclined to build something completely new 而不是 evaluate existing tooling and leverage it。Integrate 比重新做更难。
+        </div>
+        <div class="bubble claude">
+          <span class="speaker">Claude</span>
+          表层: style inconsistency。深层: build-from-scratch bias, 训练数据里大部分任务都是 greenfield。现有 benchmark 没有一个测"完成任务的同时是否保持一致性"。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Round 7: Responsibility vacuum -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Round 7</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>两边都没做，问题就出现了</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">The Responsibility Vacuum</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          模型在 internalize 很多东西，但 agent harness 也在做很多东西，它们有相冲突的地方。Claude Code 跟 Cursor 用同样的 Opus, performance 差别在于 agent harness。很多 benchmark 只在 benchmark 模型, 我们可以做 benchmark for agent harness + model。
+        </div>
+        <div class="bubble claude">
+          <span class="speaker">Claude</span>
+          很多 failure mode 其实是模型和 harness 之间的责任真空。AntiSlopBench 可以同时测两个层面: bare model 测一次, model + harness 测一次, 差值就说明了 harness 的价值。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Round 8-9: Validation + framework -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Rounds 8–9</div>
+      <div class="research-badge">Research + Decision</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>This question is not on any leaderboard</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">Validating the Gap, Picking the Tool</h2>
+      <div class="dialogue">
+        <div class="bubble claude">
+          <span class="speaker">Claude</span>
+          Surveyed 10 papers + 9 benchmarks. HAL proved scaffold matters but only tests correctness. SWE-EVO proved brownfield is hard but only measures completion. No benchmark tests "good", only "correct". METR named the gap but built no evaluation.
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          HAL proved scaffolding matters but only benchmarks correctness. SWE-EVO confirmed brownfield is hard but only measures completion. No benchmark tests product sense, consistency, integration quality. This is the gap I want to fill.
+        </div>
+        <div class="bubble claude">
+          <span class="speaker">Claude</span>
+          Harbor: Ignacio (Anthropic) 排第一个推荐, 接口最简, 天然支持跑 Claude Code/Cursor 作为被测 agent。核心观点: framework 只是工具, 真正的价值在 eval tasks 和 graders 的质量。
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Key papers:</strong> HAL (Princeton, ICLR 2026) — scaffold choice has largest impact, same model +/- 11-15%. Confucius Code Agent (Meta + Harvard) — Sonnet + CCA scaffold beat Opus + proprietary scaffold. SWE-EVO — GPT-5 scores 65% on SWE-bench but only 21% on evolving codebases. FeatureBench (ICLR 2026) — Opus scores 74% on SWE-bench but only 11% on real brownfield features.</p>
+        <p><strong>Closest competitors:</strong> SlopCodeBench (code erosion, backend only), Design Arena (YC, greenfield only), UI-Bench (greenfield), FEA-Bench (Microsoft, brownfield but test-pass only), Terminal-Bench (CLI only).</p>
+        <p><strong>METR:</strong> "AI agents often implement functionally correct code that cannot be easily used as-is." They named the gap but built no evaluation.</p>
+        <p><strong>Framework choice:</strong> Harbor — simplest interface (folder + instruction.md + Dockerfile + test.sh), Docker-native, supports RL data collection, Anthropic-recommended.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="container">
+    WaveMind &middot; Captured February 28, 2026 &middot; Visualized April 22, 2026
+  </div>
+</footer>
+
+<script>
+function toggleTranscript(btn) {
+  const transcript = btn.nextElementSibling;
+  btn.classList.toggle('open');
+  transcript.classList.toggle('open');
+}
+</script>
+
+</body>
+</html>

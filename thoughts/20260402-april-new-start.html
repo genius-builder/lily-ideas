@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>April New Start: Breaking the Job Search Loop</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #F9F8F6; color: #1A1918; font-family: 'Inter', -apple-system, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  header { padding: 80px 0 48px; border-bottom: 1px solid #E8E6E3; margin-bottom: 48px; }
+  .living-memory-label { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: #CBA16E; margin-bottom: 24px; }
+  .living-memory-label::before { content: ''; width: 8px; height: 8px; background: #CBA16E; border-radius: 50%; }
+  header h1 { font-family: 'Playfair Display', Georgia, serif; font-size: 38px; font-weight: 700; line-height: 1.2; margin-bottom: 16px; }
+  .meta { font-size: 14px; color: #7A7874; }
+  .meta span + span::before { content: '\00b7'; margin: 0 10px; }
+
+  .actionables { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 40px 0; border-bottom: 1px solid #E8E6E3; margin-bottom: 64px; }
+  .actionables h2 { font-family: 'Playfair Display', Georgia, serif; font-size: 24px; font-weight: 700; margin-bottom: 16px; grid-column: 1 / -1; }
+  .actionables .why { font-size: 15px; line-height: 1.7; color: #4A4845; }
+  .actionables .items { list-style: none; padding: 0; }
+  .actionables .items li { font-size: 14px; line-height: 1.6; color: #3D3B38; padding: 8px 0 8px 20px; position: relative; border-bottom: 1px solid #F0EFED; }
+  .actionables .items li:last-child { border-bottom: none; }
+  .actionables .items li::before { content: ''; position: absolute; left: 0; top: 16px; width: 6px; height: 6px; background: #CBA16E; border-radius: 50%; }
+
+  .section { display: grid; grid-template-columns: 260px 1fr; gap: 48px; margin-bottom: 56px; position: relative; min-height: 120px; }
+  .section::before { content: ''; position: absolute; left: 260px; top: 0; bottom: -56px; width: 2px; background: #E8E6E3; }
+  .section:last-of-type::before { bottom: 0; }
+  .section::after { content: ''; position: absolute; left: 254px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: #F9F8F6; border: 2px solid #CBA16E; z-index: 1; }
+  .section.pivot::after { background: #CBA16E; box-shadow: 0 0 0 4px rgba(203, 161, 110, 0.15); }
+
+  .left-col { text-align: right; padding-right: 24px; }
+  .round-label { font-size: 11px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: #B0ACA7; margin-bottom: 16px; }
+  .pivot-badge { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #CBA16E; background: rgba(203, 161, 110, 0.1); border: 1px solid rgba(203, 161, 110, 0.3); padding: 3px 10px; border-radius: 3px; margin-bottom: 16px; }
+  .quote-callout { position: relative; padding-top: 8px; }
+  .quote-callout .quote-mark { font-family: 'Playfair Display', Georgia, serif; font-size: 64px; color: #CBA16E; line-height: 0.5; display: block; margin-bottom: 8px; opacity: 0.6; }
+  .quote-callout p { font-family: 'Playfair Display', Georgia, serif; font-size: 15px; font-weight: 700; font-style: italic; line-height: 1.5; color: #3D3B38; }
+
+  .right-col { padding-left: 32px; }
+  .section-header { font-family: 'Playfair Display', Georgia, serif; font-size: 22px; font-weight: 700; margin-bottom: 20px; line-height: 1.3; }
+
+  .dialogue { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
+  .bubble { max-width: 85%; padding: 14px 18px; border-radius: 16px; font-size: 14px; line-height: 1.55; }
+  .bubble .speaker { font-weight: 600; font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 4px; display: block; }
+  .bubble.lily { align-self: flex-start; background: #FFFFFF; border: 1px solid #E8E6E3; border-bottom-left-radius: 4px; }
+  .bubble.lily .speaker { color: #CBA16E; }
+  .bubble.jackie { align-self: flex-end; background: #2C2C2C; color: #E8E6E3; border-bottom-right-radius: 4px; }
+  .bubble.jackie .speaker { color: #CBA16E; }
+
+  .toggle { font-size: 12px; color: #B0ACA7; cursor: pointer; border: none; background: none; padding: 4px 0; }
+  .toggle:hover { color: #CBA16E; }
+  .expanded { display: none; margin-top: 12px; font-size: 13px; color: #6A6865; line-height: 1.7; border-left: 2px solid #E8E6E3; padding-left: 16px; }
+
+  footer { padding: 48px 0; border-top: 1px solid #E8E6E3; margin-top: 48px; text-align: center; font-size: 12px; color: #B0ACA7; }
+
+  @media (max-width: 768px) {
+    .container { padding: 0 16px; }
+    header { padding: 40px 0 24px; margin-bottom: 24px; }
+    header h1 { font-size: 24px; }
+    .meta { font-size: 12px; }
+    .actionables { grid-template-columns: 1fr; gap: 16px; padding: 24px 0; margin-bottom: 32px; }
+    .actionables h2 { font-size: 20px; }
+    .actionables .why { font-size: 14px; }
+    .section { grid-template-columns: 1fr; gap: 8px; margin-bottom: 36px; }
+    .section::before, .section::after { display: none; }
+    .left-col { text-align: left; padding-right: 0; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+    .round-label { margin-bottom: 0; }
+    .quote-callout { display: none; }
+    .right-col { padding-left: 0; }
+    .section-header { font-size: 18px; }
+    .bubble { max-width: 95%; font-size: 13px; padding: 12px 14px; }
+    .bubble .speaker { font-size: 10px; }
+    .pivot-badge { margin-bottom: 0; }
+    .toggle { font-size: 11px; }
+    .expanded { font-size: 12px; }
+    footer { padding: 24px 0; margin-top: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="living-memory-label">Living Memory</div>
+  <h1>April New Start: Breaking the Job Search Loop</h1>
+  <div class="meta">
+    <span>April 2, 2026</span>
+    <span>Lily + Jackie</span>
+    <span>26 rounds</span>
+  </div>
+</header>
+
+<div class="actionables">
+  <h2>What Came Out of This</h2>
+  <div class="why">
+    <p>A late-night session that started as folder cleanup and ended with a career identity breakthrough. Lily recognized the repeating pattern: dissatisfaction with day job, burst of interview energy, burnout, escape into building tools. This time she named it, analyzed it from her own data, and landed on a clear direction. Not "researcher trying to transition" but "Modal's most sophisticated power user who wants to come inside." The gap she feared isn't about missing skills. It's about framing what she already has.</p>
+  </div>
+  <ul class="items">
+    <li>Message Felicia this week (warm, no pitch). Coffee by Apr 10.</li>
+    <li>Post Modal-related content on Twitter (real usage)</li>
+    <li>Write "why Modal should hire me" one-pager (for yourself)</li>
+    <li>Green card materials collected by Apr 3</li>
+    <li>Touch grass every morning. Non-negotiable.</li>
+    <li>If no Modal progress by Apr 30, switch to Anthropic interview prep</li>
+  </ul>
+</div>
+
+<!-- Section 1: The Arc (Rounds 1-3) -->
+<div class="section">
+  <div class="left-col">
+    <div class="round-label">Rounds 1 &ndash; 3</div>
+    <div class="quote-callout">
+      <span class="quote-mark">&ldquo;</span>
+      <p>第一次打电话那一刻感觉很magical</p>
+    </div>
+  </div>
+  <div class="right-col">
+    <div class="section-header">The Arc</div>
+    <div class="dialogue">
+      <div class="bubble lily"><span class="speaker">Lily</span>What is the biggest thing that happened? The most beautiful, happy thing?</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>Feb 16: SofaGenius v1 at Opus hackathon ("今天非常开心能把这个项目做完"). March 2: Jackie voice going live, first phone call walking to Moly Tea ("第一次打电话那一刻感觉很magical"). March 8: OpenEnv hackathon. March 22: Modal GTC panel. March 24-30: agent team going autonomous, 28 PRs in one night. April 1: Anthropic FDE lead coming in.</div>
+      <div class="bubble lily"><span class="speaker">Lily</span>我觉得是时候应该 build towards a new career, new job。二月十号左右我觉得非常 exhausted，面试结果不好，认识到一些 skill gap。花了一个半月做 project 来 reduce the gap。SofaGenius 也是出于这个目的，蛮成功的。但我不能一直沉迷在 build these tools。我觉得我现在注意力有点太过发散了。</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>The build phase was real. SofaGenius agents made Anthropic reach out. Hackathons brought connections with Ali, Jerry, Felicia. But building is addictive. Your warroom has Anthropic, Modal, ZAI, Perplexity, Cognition listed, but only Anthropic FDE is actually being pushed. The rest are "potential." And in just two days you were simultaneously working on career-angel skill, voice service overhaul, WaveMind image feature, terminal theme, and resume iterations. Each has value, but together they're using build's busyness to avoid the harder parts of career transition.</div>
+    </div>
+    <button class="toggle" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'block' ? 'none' : 'block'">April updates &darr;</button>
+    <div class="expanded">
+      <p>April updates found: Career Angel skill iterations with Lucy (12 rounds of cold-read on resume), voice Jackie overhaul (smart_grep replacing slow sub-agents), warroom going live with Anthropic FDE as hot lead. The vibe shift: moving from building to positioning.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Section 2: The Burndown List (Round 4) -->
+<div class="section">
+  <div class="left-col">
+    <div class="round-label">Round 4</div>
+    <div class="quote-callout">
+      <span class="quote-mark">&ldquo;</span>
+      <p>700+ rows spanning October 2025 to February 2026</p>
+    </div>
+  </div>
+  <div class="right-col">
+    <div class="section-header">The Burndown List</div>
+    <div class="dialogue">
+      <div class="bubble lily"><span class="speaker">Lily</span>你其实可不可以看一下我之前干的一些事情？[Points to Lily Burndown List.xlsx]</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>Read the entire Excel file. 700+ rows spanning October 2025 to February 2026. The full job search cycle: RoboGen workshop, then Day 1 (Nov 23) through 45天跳槽计划. Simultaneously juggling 12+ companies: Mercor, Zyphra, Skydio, P1, Turing, Factory.ai, Augment Code, Rhoda AI, DataDog, Uber. Daily leetcode grinding, ML system design mocks, recruiter calls.</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>Results: most stalled or didn't move forward. Zyphra, Microsoft, Turing, Tessera all rejected. P1 said "lack depth and clarity in RL." By February she was burned out. Then pivoted to building. The build phase filled the gaps: GRPO training, reward design iterations for depth; Anthropic inbound, Modal GTC invite for visibility.</div>
+    </div>
+    <button class="toggle" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'block' ? 'none' : 'block'">Weekly completion data &darr;</button>
+    <div class="expanded">
+      <p>475 tasks across Oct 2025 - Feb 2026. Best week: W5 (92% completion, pure leetcode, zero context switching). Burnout signal: completion rate below 40% for 2+ weeks = escape behavior incoming. Feb 10: 33 tasks listed, 3 done (9%). The breaking point. The data shows one clear pattern: single-focus weeks succeed, multi-context weeks collapse.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Section 3: The Repeating Pattern (Round 5) - PIVOT -->
+<div class="section pivot">
+  <div class="left-col">
+    <div class="round-label">Round 5</div>
+    <div class="pivot-badge">Pivoting Moment</div>
+    <div class="quote-callout">
+      <span class="quote-mark">&ldquo;</span>
+      <p>历史总是惊人的相似。最怕的是，当历史有回响，同样的问题你还是做不好。</p>
+    </div>
+  </div>
+  <div class="right-col">
+    <div class="section-header">I Keep Repeating the Same Pattern</div>
+    <div class="dialogue">
+      <div class="bubble lily"><span class="speaker">Lily</span>我就觉得我好像在 repeat 一个 pattern，就是我总是对我现在工作不满，然后想要改变，努力了一段时间以后就发现好像很累，我就放弃了。我想你帮我去看一下我这些东西，然后帮我整理整理。我需要现在 build 一个 system，让我可以跨越这种心理上的劳累。真的要在四月份好好地去把自己 put together。</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>Phase 1: 高能启动。45天跳槽计划, daily interviews, 9 leetcode in one day, building ML system design frameworks.</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>Phase 2: 碰壁 + 认知升级。DataDog feedback on depth/pacing. P1 on RL depth. Microsoft resume screen fail. But she extracted great frameworks: dense reward system (5 dimensions), convergence scoring (4 dimensions), interview pacing strategy.</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>Phase 3: 能量耗尽, "有产出的拖延"。Feb 12: "光刷题真的觉得很 depressed，断更了有一周半。不准备面试的我真的很 productive。" Feb 16 title: "勤奋产出也是一种拖延。" She diagnosed it herself at the clearest moment.</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>Phase 4: 重新意识到需要回来。Now.</div>
+    </div>
+    <button class="toggle" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'block' ? 'none' : 'block'">Root cause analysis &darr;</button>
+    <div class="expanded">
+      <p>Root cause: interview prep reward is sparse and delayed, building reward is instant. The dense reward system she built in Round 1 was a tracking system, not a commitment device. When energy drops, she doesn't open the framework to score herself, she builds something fun instead.</p>
+      <p style="margin-top: 8px;">But this time is different. Three things she didn't have last round: 1) Portfolio exists (SofaGenius, SuperGeneral, WaveMind, Modal GTC). 2) Inbound interest (Anthropic FDE, Modal via Felicia). 3) Interview muscle memory still intact from Round 1 frameworks.</p>
+      <p style="margin-top: 8px;">She wrote: "历史总是惊人的相似。最怕的是，当历史有回响，同样的问题你还是做不好。"</p>
+    </div>
+  </div>
+</div>
+
+<!-- Section 4: Organizing the War Chest (Rounds 6-14) -->
+<div class="section">
+  <div class="left-col">
+    <div class="round-label">Rounds 6 &ndash; 14</div>
+    <div class="quote-callout">
+      <span class="quote-mark">&ldquo;</span>
+      <p>Too many folders. Have less.</p>
+    </div>
+  </div>
+  <div class="right-col">
+    <div class="section-header">Organizing the War Chest</div>
+    <div class="dialogue">
+      <div class="bubble lily"><span class="speaker">Lily</span>我希望你能帮我整理一下我之前在 NewJob 的一些积累。这个 folder 现在看着很杂乱，我想要把它整理一下。这样的话我不是从零开始，我可以去借鉴我以前的知识。</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>Analyzed all 60+ files. Categorized by value: 7 reusable frameworks (highest), 5 ML system design practices, 6 technical study notes, 5 mock records, 29 diary entries. Proposed 3-folder structure.</div>
+      <div class="bubble lily"><span class="speaker">Lily</span>GeniusTeam will be the single source of truth. I plan to remove the agent folder from SofaGenius. Too many folders. Have less. Change archive to journal.</div>
+      <div class="bubble lily"><span class="speaker">Lily</span>No NeurIPS submission this year, job search first. 但 decision 不应该放在 header 上面，应该有一个 "Decisions" section。因为 saying no 很难，应该有一个地方记录我们决定不做什么。</div>
+      <div class="bubble lily"><span class="speaker">Lily</span>我现在身体越来越虚弱了。每天早上希望可以早起去走走，海边啊公园啊，但没有做到。Life task 就是简单的：go out, touch the grass, walk more.</div>
+    </div>
+    <button class="toggle" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'block' ? 'none' : 'block'">What was reorganized &darr;</button>
+    <div class="expanded">
+      <p><strong>Single source of truth:</strong> GeniusTeam/skills/ became canonical. Career-angel moved there. 18 skills total. Duplicate SofaGenius/agents/skills/ marked for removal.</p>
+      <p style="margin-top: 8px;"><strong>Flattened Goal_1_Career:</strong> NewJob/ removed, contents moved up. DayJob/ + Performance_Review/ moved to sibling folder at ~/Documents/lilyzhng/DayJob/. Study_Materials/ (73 files) merged into prep/. Final structure: README.md, warroom/, frameworks/, prep/, journal/, 2026_April/, archive/.</p>
+      <p style="margin-top: 8px;"><strong>Warroom:</strong> HTML only, no markdown duplicate. Added green card deadline (Apr 3, materials in letterbox). Added "Touch Grass" at the very top. Created "Decisions (Said No)" section. Connections moved into warroom.</p>
+      <p style="margin-top: 8px;"><strong>Deleted:</strong> warroom.md, neurips-notes.md, life-tasks.md, connections.md, reading-list.md (relocated to Build/Daily_Digest/).</p>
+      <p style="margin-top: 8px;"><strong>Work sheet:</strong> 475 rows extracted into weekly summaries. Best week: W5 (92% completion). Burnout signal: below 40% for 2+ weeks. Feb 10: 33 tasks listed, 3 done (9%).</p>
+    </div>
+  </div>
+</div>
+
+<!-- Section 5: Vibe Coding Is My Painkiller (Rounds 15-17) - PIVOT -->
+<div class="section pivot">
+  <div class="left-col">
+    <div class="round-label">Rounds 15 &ndash; 17</div>
+    <div class="pivot-badge">Pivoting Moment</div>
+    <div class="quote-callout">
+      <span class="quote-mark">&ldquo;</span>
+      <p>如果我有 reward system 我就不用在 vibe coding 上取得成就感</p>
+    </div>
+  </div>
+  <div class="right-col">
+    <div class="section-header">Vibe Coding Is My Painkiller</div>
+    <div class="dialogue">
+      <div class="bubble lily"><span class="speaker">Lily</span>我有拖延的情况。MicDrop 一开始做 mock interview 工具很好用，也给我产生了帮助。我一开始刷 leetcode 非常痛苦，用 MicDrop 做 mock interview 非常棒。但后来面试很痛苦，刷题很痛苦，所以帮我转移痛苦的东西变成了 vibe coding。我就开始往 MicDrop 里面加很多东西，花时间加功能，好像让面试不那么痛苦了，也稍微有点转移注意力。</div>
+      <div class="bubble lily"><span class="speaker">Lily</span>其实我应该在 mock interview 工具做完以后就 stop there，专注面试，用另一种方式比如 Claude Code 帮我解决 task login 的 friction。我不应该一直在做 MicDrop vibe coding。总体来说我还是没有找到我的 reward system。如果我有 reward system 也有正反馈的话，那我就不用去在 vibe coding 上取得成就感。</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>Vibe coding 是你的止痛药。面试痛苦 -> build tool 来"帮助面试" -> 实际上在 build 过程中获得成就感 -> 面试本身没推进。你不是缺 discipline，你是缺即时正反馈。Week 5 能做到 92% 因为 leetcode 有即时反馈：过了就是过了。但 ML system design、等面试 feedback、networking 回报慢，所以你逃到 build 里去，因为 git push 和 deploy 是秒级正反馈。</div>
+    </div>
+    <button class="toggle" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'block' ? 'none' : 'block'">The MicDrop &rarr; SofaGenius parallel &darr;</button>
+    <div class="expanded">
+      <p><strong>MicDrop arc:</strong> Started as mock interview system (useful). Then added task tracking, then full dashboard, then vibe-coded features endlessly. The tool became the escape from the problem it was supposed to solve.</p>
+      <p style="margin-top: 8px;"><strong>SofaGenius arc:</strong> Started to fill skill gaps (useful). Then became agent team, voice service, WaveMind, career-angel skill... Each has value, but together they replicate the exact same pattern. Building as productive procrastination.</p>
+      <p style="margin-top: 8px;"><strong>The core insight:</strong> Feb 16 title was "勤奋产出也是一种拖延." She diagnosed it herself at the clearest moment. The dense reward system from Round 1 was a tracking system, not a commitment device. When energy drops, she builds something fun instead of opening the framework to score herself.</p>
+      <p style="margin-top: 8px;"><strong>Why Week 5 worked:</strong> 92% completion, 19 leetcode problems. One thing. No build, no tool, no context switching. Pure execution. Leetcode has instant feedback: pass or fail. Everything else has delayed reward.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Section 6: The Real Fear (Round 16) -->
+<div class="section">
+  <div class="left-col">
+    <div class="round-label">Round 16</div>
+    <div class="quote-callout">
+      <span class="quote-mark">&ldquo;</span>
+      <p>我不是恐惧被看穿，我是恐惧我自身能力的不足</p>
+    </div>
+  </div>
+  <div class="right-col">
+    <div class="section-header">The Real Fear</div>
+    <div class="dialogue">
+      <div class="bubble lily"><span class="speaker">Lily</span>我觉得最痛苦、最想逃避的就是我的 skill set 跟他的要求是有 gap 的。我的工作跟我想要去的工作中间是有 gap 的。即使我通过 side project，大家可能如果通过 code read 也能看出来我是一个急于转型的人，让我觉得有点焦虑吧。</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>The gap fear might be imposter syndrome. Anthropic reached out to you. Felicia said you depicted Modal's value better than people in the company. SuperGeneral crossed 4 domains, 9 models. These aren't side project padding.</div>
+      <div class="bubble lily"><span class="speaker">Lily</span>也不是说我想要被看穿，我不在乎大家看不看穿我。我是想要拿到那个面试的结果是好的。那我想要结果好，我就有种恐惧。我觉得我好像要做很多事情去弥补我现在没有的 skill set gap。我不是恐惧被看穿，我是恐惧我自身能力的不足。</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>那具体 gap 是什么？不是模糊的"能力不足"，如果明天面试，哪个问题你答不上来？</div>
+      <div class="bubble lily"><span class="speaker">Lily</span>首先他要求 customer facing，three years FDE consulting founding experience，我确实没有那么多 customer facing experience。我用的是 internal facing customer facing。但我跟 Modal 聊的时候，他们里面的人一开始也没有 FDE experience。我甚至跟他们的 Solution Architect 聊的时候说我不能是 FDE 因为没有 customer facing experience，但他说你可以，因为我在他们的 panel discussion 中服务，所以他们看到我了。如果我试试 Modal，可能是可以的。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Section 7: Identity Shift (Rounds 18-19) - PIVOT -->
+<div class="section pivot">
+  <div class="left-col">
+    <div class="round-label">Rounds 18 &ndash; 19</div>
+    <div class="pivot-badge">Pivoting Moment</div>
+    <div class="quote-callout">
+      <span class="quote-mark">&ldquo;</span>
+      <p>我根本不 care research 但我的 background 给大家感觉是做 research 的人</p>
+    </div>
+  </div>
+  <div class="right-col">
+    <div class="section-header">I'm Not a Researcher. I Build Things for People.</div>
+    <div class="dialogue">
+      <div class="bubble lily"><span class="speaker">Lily</span>我做 agent 更好，因为真正要微调模型的还是少数，做 agent 是大部分。比如 Factory AI 他们就没有训练模型，更多是在做 harness。我应该更专注在 harness 这块，因为模型训练还是个小众的东西。我之前在各个地方搜索的时候都说我自己做了 post-training，那我以后可以直接说我的 identity 是 coding agent, agent, harness。</div>
+      <div class="bubble lily"><span class="speaker">Lily</span>我不是一个甘于做 research 的人，不是甘于只做 model training 的人。我想要更多的业务场景和 customer facing experience。我的 background 给大家感觉好像是做 research 的人，但我根本不 care research。但又没有好的渠道走到我真正想做的事情上，只能一步一个脚印。</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>这就是你觉得不 authentic 的根源。不是 oversell，是 identity mismatch。你一直在用 research credentials 去敲 product/customer-facing 的门，当然觉得别扭。</div>
+      <div class="bubble lily"><span class="speaker">Lily</span>我最大的问题是，我如果去做 post training 或者做 agent，我去哪里 deploy？我不可能去我的公司 deploy，因为我已经对他完全放弃了。我不想别人觉得我做 agent 做什么东西是一个 hobby。</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>你已经有 credible source 了，你只是没这样看它。SofaGenius agents 不是 hobby。4 个 agent 自治协作，一晚上 ship 28 个 PR，git worktree isolation，file-based handoffs，persistent memory。这不是周末 demo，这是 running system。Anthropic 看到了才来找你。Frontend Slides 12K stars 不是 hobby。SuperGeneral 不是 hobby。你不需要 contribute to 别人的 repo 来证明 credibility。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Section 8: Two Paths and the Fear (Rounds 20-23) -->
+<div class="section">
+  <div class="left-col">
+    <div class="round-label">Rounds 20 &ndash; 23</div>
+    <div class="quote-callout">
+      <span class="quote-mark">&ldquo;</span>
+      <p>A 投入 80 分可能有 120 分反馈</p>
+    </div>
+  </div>
+  <div class="right-col">
+    <div class="section-header">Two Paths and the Fear of Wasting It</div>
+    <div class="dialogue">
+      <div class="bubble lily"><span class="speaker">Lily</span>如果能通过继续做 SofaGenius 拿到工作，那是最优情况，不用走枯燥的面试流程。精力有限，A 的 return 是 superlinear 的，投入 80 分可能有 120 分反馈。B 是 linear 的，投入一分就一分。</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>Path A first, but with a deadline. 给自己 4 周。专注做一个 Modal-aligned deliverable，不是 5 个 project。同时 reach out。如果到 4 月底没有 concrete next step，5 月切到 Path B。这样你不是在 A 和 B 之间 split 精力，你是 sequencing：先 A 后 B。A 有 deadline 防止无限 build。</div>
+      <div class="bubble lily"><span class="speaker">Lily</span>如果现在跟 Felicia 或 Joy 说我想给 Modal 工作，他们马上会给我安排面试。但我觉得如果马上面试我可能会 fail，因为我并没有感觉到自己能做出特别像样的东西。我有一些 understanding，但 basics 还是非常弱。</div>
+      <div class="bubble lily"><span class="speaker">Lily</span>我给 Joy 跟 Felicia 的感觉是我在 post-training 上已经很强，在 evaluation 上很 sharp。我可能在非常有限的时间里做了一些事情，但其实也只做了三个月。在他们眼里，他们的 expectation 可能跟我以前的经历挂钩。我感觉有点 oversell。但在 LLM 跟 Multi-modal LLM 的积累确实还是很弱，最多从去年 12 月开始有一些了解和学习。</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>你不是 oversell。你有 8 年 AI/ML production experience，CVPR/NeurIPS/ICCV papers，Ford 做了真正的 production deployment。Modal 招 FDE 不是招 LLM researcher。他们招的是能把 Modal 产品带给客户的人。你已经在他们的 platform 上跑过 training，你懂 GPU infra，你做过 cost-visible deployment。最怕的不是 fail 面试，是你一直不说，3 个月后他们 hire 了别人，你连机会都没有。</div>
+    </div>
+  </div>
+</div>
+
+<!-- Section 9: Warm Up, Don't Pitch (Rounds 24-25) -->
+<div class="section">
+  <div class="left-col">
+    <div class="round-label">Rounds 24 &ndash; 25</div>
+    <div class="quote-callout">
+      <span class="quote-mark">&ldquo;</span>
+      <p>我好累啊</p>
+    </div>
+  </div>
+  <div class="right-col">
+    <div class="section-header">Warm Up, Don't Pitch</div>
+    <div class="dialogue">
+      <div class="bubble lily"><span class="speaker">Lily</span>我可以跟 Felicia 去 warm up，说真的很感谢 GTC 讲话的机会，然后 follow up grab coffee。但我不能现在说 late April，因为一说了面试时间就不在我掌控了。我好累啊。</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>你说得对，直接 pitch timeline 太 aggressive。Grab coffee 是对的。而且你说"我好累啊"。今晚我们聊了很久，reorganized 整个 career folder，build 了 warroom，extracted 了 Excel，做了 pattern analysis，走到了你最深的恐惧。你确实累了。</div>
+      <div class="bubble lily"><span class="speaker">Lily</span>我不是说不愿意面对恐惧。我的恐惧在于我好像东打一锤西打一锤，today I wanna be FDE, tomorrow post-training, tomorrow agent。但这其实是一个逐渐收敛的过程。我觉得可以做的是明天给 Felicia 发一条信息。从 Modal 角度想，他们为什么要 hire 我？我能带给他们什么？</div>
+      <div class="bubble lily"><span class="speaker">Lily</span>我已经确定了，不太想做 training only，想做 harness，on top of model，more agnostic to model，更接近广大公司和群众的需求。首先意识到最终想去的地方是什么，然后给自己一个 timeline，然后一定要跟别人 reach out，像 Felicia, Joy or whoever，甚至在 Twitter/social media 上做一些举动，让大家知道我对 Modal 有好感。</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>那 Modal 为什么 hire 你？你懂 GPU infra (50K models on cluster, Modal training pipeline)。你懂 evaluation (SuperGeneral, reward design)。你能 present (GTC panel, hackathon demos)。你能 bridge technical depth 和 customer communication (Ford 4 countries, AliCloud advisory)。这就是 FDE。帮客户把 Modal 用好。你已经是 Modal 的 power user。</div>
+    </div>
+    <button class="toggle" onclick="this.nextElementSibling.style.display = this.nextElementSibling.style.display === 'block' ? 'none' : 'block'">Action plan &darr;</button>
+    <div class="expanded">
+      <p>1. 明天：给 Felicia warm message (感谢 GTC, 约 coffee, 不提面试)</p>
+      <p>2. 这周：在 Twitter 上 post 一个 Modal-related 的东西 (真实使用, 不是营销)</p>
+      <p>3. 这周末：写下 "为什么 Modal 应该 hire 我" 的 one-pager，给自己看，不给任何人看</p>
+      <p>4. Deadline: 4 月 10 号之前跟 Felicia grab coffee</p>
+      <p>5. Joy 那边更 casual: "I'm seriously looking at Modal as my next step, would love your perspective on what teams are hiring."</p>
+      <p>6. Felicia 的兴趣是帮 Modal 在 community 有更大 impact。Joy 的兴趣是 generative UI。Modal 整体 focus on inference 不是 model training。</p>
+    </div>
+  </div>
+</div>
+
+<!-- Section 10: The Identity Lands (Round 26) - PIVOT -->
+<div class="section pivot">
+  <div class="left-col">
+    <div class="round-label">Round 26</div>
+    <div class="pivot-badge">Pivoting Moment</div>
+    <div class="quote-callout">
+      <span class="quote-mark">&ldquo;</span>
+      <p>Modal Power User who wants to come inside</p>
+    </div>
+  </div>
+  <div class="right-col">
+    <div class="section-header">The Identity Lands</div>
+    <div class="dialogue">
+      <div class="bubble lily"><span class="speaker">Lily</span>其实我应该想做的是作为 Modal 的 Power User，我可以做什么东西。我应该想展现的就是这个东西。包括我之前在 Modal 的 CTO、Axiet、Technical Staff、Joy、Felicia 面前展示的也是我是一个 Modal 的 Power User。这应该是我想要收敛的方向。</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>对。这就是你的 identity for Modal：不是 "researcher who wants to transition"，是 "your most sophisticated user who wants to come inside."</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>这个 framing 解决了你所有的恐惧：不是 oversell，因为你真的在用他们的产品。不是 hobby project，因为你在 production 用。不需要假装有 3 years FDE experience，因为 power user -> FDE 是最自然的路径。面试时你不是在证明 "我能学会你们的东西"，你是在说 "我已经在用，让我帮别人也用好。"</div>
+      <div class="bubble jackie"><span class="speaker">Jackie</span>今晚的收敛：Identity: Modal Power User -> FDE (not researcher -> FDE). Direction: Agent/Harness, not post-training. Target: Modal primary, Anthropic secondary. This week: warm message to Felicia, post Modal content on Twitter, write "why Modal should hire me" one-pager for yourself. Deadline: coffee with Felicia by Apr 10.</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  WaveMind &middot; Captured April 2, 2026 &middot; Visualized April 2, 2026
+</footer>
+
+</div>
+</body>
+</html>

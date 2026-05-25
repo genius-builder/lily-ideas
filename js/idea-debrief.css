@@ -1,0 +1,47 @@
+/* Idea detail page — debrief trigger (panel styles in debrief-panel.css) */
+.idea-debrief-trigger {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid #7c3aed;
+  color: #7c3aed;
+  background: transparent;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.idea-debrief-trigger:hover { background: #f5f3ff; }
+
+.debrief-date-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  font-size: 11px;
+  color: #6b7280;
+}
+.debrief-date-label {
+  min-width: 110px;
+  text-align: center;
+  font-weight: 500;
+}
+.debrief-date-btn {
+  border: none;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10px;
+  line-height: 1;
+}
+.debrief-date-btn:hover:not(:disabled) { background: #f3f4f6; color: #374151; }
+.debrief-date-btn:disabled { opacity: 0.35; cursor: default; }
+
+.debrief-header-left {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}

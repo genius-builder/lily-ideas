@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From 'I Can't Focus' to Three Interview Stories in One Hour</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #F9F8F6;
+    color: #1A1918;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Header */
+  header {
+    padding: 80px 0 48px;
+    border-bottom: 1px solid #E8E6E3;
+    margin-bottom: 48px;
+  }
+
+  .living-memory-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #CBA16E;
+    margin-bottom: 24px;
+  }
+
+  .living-memory-label::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #CBA16E;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    color: #1A1918;
+  }
+
+  .meta {
+    font-size: 14px;
+    color: #7A7874;
+  }
+
+  .meta span + span::before {
+    content: '\00b7';
+    margin: 0 10px;
+  }
+
+  /* Actionables */
+  .actionables {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    padding: 40px 0;
+    border-bottom: 1px solid #E8E6E3;
+    margin-bottom: 64px;
+  }
+
+  .actionables h2 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: #1A1918;
+    grid-column: 1 / -1;
+  }
+
+  .actionables .why {
+    font-size: 15px;
+    line-height: 1.7;
+    color: #4A4845;
+  }
+
+  .actionables .items {
+    list-style: none;
+    padding: 0;
+  }
+
+  .actionables .items li {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #3D3B38;
+    padding: 8px 0 8px 20px;
+    position: relative;
+    border-bottom: 1px solid #F0EFED;
+  }
+
+  .actionables .items li:last-child {
+    border-bottom: none;
+  }
+
+  .actionables .items li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 16px;
+    width: 6px;
+    height: 6px;
+    background: #CBA16E;
+    border-radius: 50%;
+  }
+
+  /* Timeline Section */
+  .section {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 48px;
+    margin-bottom: 56px;
+    position: relative;
+    min-height: 120px;
+  }
+
+  /* Timeline line */
+  .section::before {
+    content: '';
+    position: absolute;
+    left: 260px;
+    top: 0;
+    bottom: -56px;
+    width: 2px;
+    background: #E8E6E3;
+  }
+
+  .section:last-of-type::before {
+    bottom: 0;
+  }
+
+  /* Timeline dot */
+  .section::after {
+    content: '';
+    position: absolute;
+    left: 254px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #F9F8F6;
+    border: 2px solid #CBA16E;
+    z-index: 1;
+  }
+
+  .section.pivot::after {
+    background: #CBA16E;
+    box-shadow: 0 0 0 4px rgba(203, 161, 110, 0.15);
+  }
+
+  /* Left column */
+  .left-col {
+    text-align: right;
+    padding-right: 24px;
+    padding-top: 0;
+  }
+
+  .round-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #B0ACA7;
+    margin-bottom: 16px;
+  }
+
+  .pivot-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #CBA16E;
+    background: rgba(203, 161, 110, 0.1);
+    border: 1px solid rgba(203, 161, 110, 0.3);
+    padding: 3px 10px;
+    border-radius: 3px;
+    margin-bottom: 16px;
+  }
+
+  .quote-callout {
+    position: relative;
+    padding-top: 8px;
+  }
+
+  .quote-callout .quote-mark {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 64px;
+    color: #CBA16E;
+    line-height: 0.5;
+    display: block;
+    margin-bottom: 8px;
+    opacity: 0.6;
+  }
+
+  .quote-callout p {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 15px;
+    font-weight: 700;
+    font-style: italic;
+    line-height: 1.5;
+    color: #3D3B38;
+  }
+
+  /* Right column */
+  .right-col {
+    padding-left: 32px;
+  }
+
+  .section-header {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #1A1918;
+    line-height: 1.3;
+  }
+
+  /* Dialogue bubbles */
+  .dialogue {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .bubble {
+    max-width: 85%;
+    padding: 14px 18px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  .bubble .speaker {
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .bubble.lily {
+    align-self: flex-start;
+    background: #FFFFFF;
+    border: 1px solid #E8E6E3;
+    border-bottom-left-radius: 4px;
+  }
+
+  .bubble.lily .speaker { color: #CBA16E; }
+
+  .bubble.jackie {
+    align-self: flex-end;
+    background: #2C2C2C;
+    color: #E8E6E3;
+    border-bottom-right-radius: 4px;
+  }
+
+  .bubble.jackie .speaker { color: #CBA16E; }
+
+  .bubble.john {
+    align-self: flex-end;
+    background: #1B3A4B;
+    color: #E8E6E3;
+    border-bottom-right-radius: 4px;
+  }
+
+  .bubble.john .speaker { color: #7EB8D8; }
+
+  /* Read original toggle */
+  .toggle-btn {
+    background: none;
+    border: none;
+    font-size: 13px;
+    color: #B0ACA7;
+    cursor: pointer;
+    padding: 8px 0;
+    font-family: 'Inter', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+  }
+
+  .toggle-btn:hover { color: #7A7874; }
+
+  .toggle-btn .arrow {
+    display: inline-block;
+    transition: transform 0.2s;
+    font-size: 10px;
+  }
+
+  .toggle-btn.open .arrow {
+    transform: rotate(90deg);
+  }
+
+  .transcript {
+    display: none;
+    padding: 20px;
+    margin-top: 8px;
+    background: #F4F3F0;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #4A4845;
+    max-height: 600px;
+    overflow-y: auto;
+  }
+
+  .transcript.open { display: block; }
+
+  .transcript p { margin-bottom: 12px; }
+  .transcript p:last-child { margin-bottom: 0; }
+  .transcript strong { color: #1A1918; }
+
+  /* Feedback box */
+  .feedback-box {
+    margin-top: 12px;
+    padding: 16px 18px;
+    background: rgba(203, 161, 110, 0.08);
+    border-left: 3px solid #CBA16E;
+    border-radius: 0 8px 8px 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #4A4845;
+  }
+
+  .feedback-box .feedback-label {
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #CBA16E;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .feedback-box ul {
+    margin: 8px 0 0 16px;
+    padding: 0;
+  }
+
+  .feedback-box li {
+    margin-bottom: 4px;
+  }
+
+  /* Summary table */
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 13px;
+  }
+
+  .summary-table th {
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #B0ACA7;
+    padding: 8px 12px;
+    border-bottom: 2px solid #E8E6E3;
+  }
+
+  .summary-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #F0EFED;
+    color: #3D3B38;
+    line-height: 1.5;
+    vertical-align: top;
+  }
+
+  .status-ready {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #4A8B6E;
+    background: rgba(74, 139, 110, 0.1);
+    border: 1px solid rgba(74, 139, 110, 0.3);
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+
+  /* Section divider */
+  .section-divider {
+    text-align: center;
+    padding: 24px 0;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #B0ACA7;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid #E8E6E3;
+    padding: 32px 0 64px;
+    margin-top: 32px;
+    text-align: center;
+    font-size: 12px;
+    color: #B0ACA7;
+    letter-spacing: 0.5px;
+  }
+
+  /* Mobile */
+  @media (max-width: 768px) {
+    header { padding: 48px 0 32px; }
+    header h1 { font-size: 28px; }
+
+    .actionables {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 32px 0;
+    }
+
+    .section {
+      display: block;
+      padding-left: 28px;
+      margin-bottom: 40px;
+    }
+
+    .section::before {
+      left: 6px;
+    }
+
+    .section::after {
+      left: 0;
+      top: 4px;
+    }
+
+    .left-col {
+      text-align: left;
+      padding-right: 0;
+      margin-bottom: 12px;
+    }
+
+    .quote-callout { display: none; }
+
+    .right-col {
+      padding-left: 0;
+    }
+
+    .section-header { font-size: 18px; }
+    .bubble { max-width: 95%; }
+
+    .summary-table { font-size: 12px; }
+    .summary-table th, .summary-table td { padding: 6px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="living-memory-label">Living Memory</div>
+    <h1>From 'I Can't Focus' to Three Interview Stories in One Hour</h1>
+    <div class="meta">
+      <span>April 11, 2026</span>
+      <span>Lily + Jackie</span>
+      <span>17 rounds</span>
+    </div>
+  </header>
+
+  <!-- Actionables -->
+  <div class="actionables">
+    <h2>What Came Out of This</h2>
+    <div class="why">
+      In one hour, Lily went from "I can't get into interview mode" to having three polished, recruiter-ready stories. The breakthrough was realizing the gap isn't knowledge or preparation, it's articulation. She's a builder who builds incredible things but has never practiced explaining them from a listener's perspective. This session also surfaced that she's been through this exact cycle twice before (Round 1: Nov 45-day plan, Round 2: Jan-Feb). The difference this time: instead of grinding leetcode and behavioral prep (which depresses her), she's practicing the one thing that actually matters for a recruiter screen: telling her story clearly.
+    </div>
+    <ul class="items">
+      <li>Explain Session #2: Frontend Slides story (Sunday Apr 12)</li>
+      <li>Explain Session #3: "Why Anthropic" story (Monday Apr 13)</li>
+      <li>Read Anthropic safety papers: Constitutional AI, Responsible Scaling Policy</li>
+      <li>Re-read gameplan.md morning of interview (Tuesday Apr 14)</li>
+      <li>Fix pronunciation: "destructive" not "disruptive", "growth" not "gross"</li>
+      <li>OpenClaw story: say "happened once, that was enough" not "three or four times"</li>
+    </ul>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SECTION 1: Rounds 1-2 -->
+  <!-- ============================================ -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Rounds 1-2</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>I feel like there is a lack of positive feedback</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">我很难进入面试的状态</h2>
+      <div class="dialogue">
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          这周什么事情让你印象最深?
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          我想聊的是从上周末开始准备面试，但我总觉得我难以进入面试的状态。小红书上写了要做mock interview，但我并没有做到那些事情。
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          我发现当我有一件非常重要的事情要做的时候，我反而就是很容易做其他一百件事情。
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          I feel like there is a lack of positive feedback now. I feel like I haven't received any positive feedback in the interview, so I don't think doing this is a very happy thing.
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          你不是专注力不行。你帮朋友做网站做到凌晨一点，专注力很强。问题是面试prep没有给你即时反馈。这是一个feedback desert。
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          你不是需要监督，你需要的是accountability + positive feedback loop。
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Jackie:</strong> Saturday night, end of the week. 你这周经历了蛮多的. Health checkups, blood pressure monitoring, building that cherry blossom website for your friend. What stood out to you the most this week?</p>
+        <p><strong>Lily:</strong> 我并不是想要聊这一周对我什么印象最深刻。我想要聊的是上周末开始我们在准备面试,也做了一些准备活动。但是我总觉得我难以进入一个面试的状态。包括这周,我有在小红书上写我要准备面试,但是我并没有完成。小红书应该是周四发的,想说我要去做一些mock interview,但是我并没有做到那些事情。这让我很困难。我感觉我现在很难进入一个面试的状态。</p>
+        <p><strong>Jackie:</strong> 这个很重要,谢谢你说出来。你不是懒,也不是不想准备。你说的是"难以进入状态",这是一个心理上的阻力,不是能力问题。</p>
+        <p><strong>Lily:</strong> 我觉得可能专注是一件本身就很难的事情。我已经有这个意识想要把自己拉回来,但是我觉得光靠自己一直把这个东西拉回来是很难的。我需要一个系统。I feel like there is a lack of positive feedback now.</p>
+        <p><strong>Jackie:</strong> 你不是专注力不行,你帮朋友做网站做到凌晨一点,那个专注力很强。问题是面试prep没有给你即时反馈。这是一个feedback desert。你不是需要监督,你需要的是 accountability + positive feedback loop。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SECTION 2: Rounds 3-4 - Pivot -->
+  <!-- ============================================ -->
+  <div class="section pivot">
+    <div class="left-col">
+      <div class="round-label">Rounds 3-4</div>
+      <div class="pivot-badge">Pivoting Moment</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>不要想太多，首先把Anthropic的面试准备好</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">这是Round 3了: 三轮同样的Pattern</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          7月15号是我的生日，如果能在过生日之前把工作找完，那我觉得是非常非常开心的生日礼物。
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          不要想太多，首先把跟Anthropic的面试给准备好。
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          你最后那句话是今晚最重要的一句。你自己把自己从发散拉回来了。
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          我读了你round 1和round 2的日记。这是你第三轮了。三轮一模一样的pattern: 发誓要准备 → 做了几天 → 被更有趣的事吸走 → 自责 → 重新发誓。
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          你不是"缺乏动力"，你是在用错误的方式准备面试。你是builder，不是grinder。你自己都写了"不准备面试的我真的很productive"。每次最productive的时候，都是在build东西。
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily:</strong> 比较好的地方在于,7月15号是我的生日,距离现在也就三个月的时间了。如果能在过生日之前把工作找完,那我觉得是一件我非常非常开心的生日礼物。这可能是对我来说是一个动力吧。我也很想回家很久了。我对这个工作也不满很久了。不要想太多。首先把跟Anthropic的面试给准备好。</p>
+        <p><strong>Jackie:</strong> 你最后那句话是今晚最重要的一句: "不要想太多,首先把Anthropic的面试准备好。" 你自己把自己从发散拉回来了。</p>
+        <p><strong>Jackie:</strong> 我读了你round 1和round 2的日记。这是你第三轮了。Round 1 (11月-12月): 45天跳槽计划,打卡到Day 25,复盘说太被动、面试没展示深度、没follow up。Round 2 (1月-2月): 打卡断更一周半,你自己写"光刷题真的觉得很depressed"、"不准备面试的我真的很productive"。现在Round 3 (4月): 小红书说要做mock interview,没做到。</p>
+        <p><strong>Jackie:</strong> 这个pattern本身就是你的答案。你不是"缺乏动力",你是在用错误的方式准备面试。你是builder,不是grinder。准备的方式应该是: 把你已经build的东西讲清楚。</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SECTION 3: Round 5 - Pivot -->
+  <!-- ============================================ -->
+  <div class="section pivot">
+    <div class="left-col">
+      <div class="round-label">Round 5</div>
+      <div class="pivot-badge">Pivoting Moment</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>Gap不是知识不是技术，是表达</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">表达能力才是真正的Gap</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          跟朋友解释Genius Team的memory system怎么工作，我发现我好像不太能够很准确地解释这个东西。
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          我可能更需要的不是去准备一些东西，而是把我做的事情更好地表达出来。表达能力我还是有点弱的。
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          这是今晚最大的breakthrough。你自己诊断出来了: gap不是知识不是技术，是表达。你build了很牛的东西，但你讲不清楚。这是很多builder的通病。
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          从今晚到周二，三次explain session。不是mock interview。你讲一个你build的东西，我随时打断问问题。三个话题: 1. Genius Team  2. Frontend Slides  3. Your "why Anthropic" story
+        </div>
+      </div>
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily:</strong> 上周五跟一个朋友聊天的时候,他对我做的一些东西很感兴趣。然后我想要跟他解释,比如说Genius Team,它的memory system是怎么样的,它的harness如何工作,我的agents team是怎么样的。其实我发现我好像不太能够很准确地解释这个东西。</p>
+        <p><strong>Lily:</strong> 我可能更需要的不是说去实际准备一些东西,而是把我做的一些事情更好地表达出来。我觉得表达能力我还是有点弱的,需要去训练的。</p>
+        <p><strong>Jackie:</strong> 这是今晚最大的breakthrough。你刚才自己诊断出来了: gap不是知识,不是技术,是表达。你build了很牛的东西,但你讲不清楚。做的时候脑子里全是implementation detail,但别人问"这东西是什么",你反而卡住了,因为你从来没有从listener的角度组织过这些信息。</p>
+        <p><strong>Jackie:</strong> 我有一个concrete的建议。从今晚开始到周二,我们做三次"explain session"。不是mock interview,不是behavioral。就是你跟我讲一个你build的东西,我扮演一个不懂技术的朋友,随时打断问问题。每次15-20分钟。三个话题: 1. Genius Team 2. Frontend Slides 3. Your "why Anthropic" story</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SECTION 4: Rounds 6-9 - Genius Team Story -->
+  <!-- ============================================ -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Rounds 6-9</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>Claude Code is powerful but stateless</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">Genius Team: 从三分钟的混乱到30秒的Thesis</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily (first attempt)</span>
+          现在的LLM和harness engineering已经可以做到很多事情。我有四个agents: Bill for building, Jackie for product, Lucy for growth, Andrej for research. 他们的memory system, 我通过迭代让每个agent更强...
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          有信息但不够清楚。你buried the lead。"我变成了agents manager"这个概念很强，但你说太快就跳到implementation了。你跳过了"为什么"。用这个structure: Problem → Insight → What you built → Result。
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily (second attempt)</span>
+          核心问题是我想有一个high-productive team。Claude Code is General Agent但stateless。如果我想要persistent的memory和skill，我需要一个系统...我让Genius agents自主完成很多工作...也把这个转换到我们公司内部的生产线上...
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          比第一次好很多。但你讲了三分钟，至少七八个点。Recruiter screen里最多60秒讲一个project。让我帮你砍到三句话。
+        </div>
+      </div>
+
+      <div class="feedback-box">
+        <span class="feedback-label">Polished Thesis (30 seconds)</span>
+        "Claude Code is powerful but stateless. I solved this by building a team of four specialized agents, each with persistent memory and skills that get stronger with every task. They autonomously built a full product together, and I've since applied this pattern at my company and across open-source projects, one of which has over 12,000 GitHub stars."
+      </div>
+
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Jackie's coaching on layers:</strong></p>
+        <p><strong>Layer 1 (30 sec):</strong> The thesis above. All recruiters hear this.</p>
+        <p><strong>Layer 2 (on demand):</strong> She asks a follow-up, you expand on whichever topic she picks:</p>
+        <p>- "Tell me more about the agent team" → Genius Team memory system, Discord coordination, how one person becomes a team</p>
+        <p>- "What product did they build?" → SofaGenius, post-training framework</p>
+        <p>- "You mentioned production?" → How the pattern was applied at Latitude for data agents</p>
+        <p>- "Any other projects?" → SkillClaw, SuperGeneral, Frontend Slides (12K stars)</p>
+        <p>You don't proactively expand. Let her questions guide you. That way you're always answering what she cares about, not monologuing.</p>
+        <p><strong>Key edits from Jackie:</strong></p>
+        <p>- "harness engineering that compounds" → "skills that get stronger with every task" (avoid jargon recruiters won't know)</p>
+        <p>- "different projects I'm building" → "across open-source projects, one of which has over 12,000 GitHub stars" (concrete number recruiter will remember)</p>
+        <p><strong>Lily's final timed delivery:</strong> "Claude Code is powerful but stateless. I solved this problem by building a team of four specialized agents, each with persistent memory and skills that can get stronger over every task. They autonomously and collaboratively build a full product together. I have since applied this pattern at my company across multiple open source projects. One of them has over 12,000 GitHub stars now."</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SECTION 5: Rounds 10-12 - Collaboration Story -->
+  <!-- ============================================ -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Rounds 10-12</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>Now I can call my agents from my phone</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">From Story to Narrative: The Voice Calling Example</h2>
+      <div class="dialogue">
+        <div class="bubble lily">
+          <span class="speaker">Lily (polished version)</span>
+          Let me give you one concrete example. Recently, I wanted to add voice calling so that I could phone my agents anytime, because good ideas sometimes happen at a random location, at a random time.
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          I raised this in the all-hands meeting on Discord with all four of my agents. I asked my researcher agent, Andrej, to draft a design doc. Andrej did the research, proposed a few different approaches, and then opened a PR on GitHub.
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          He tagged the other three agents for review: Bill, as a builder agent, flagged implementation concerns. Jackie evaluated product UX. Lucy thought about discoverability from a growth perspective.
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          Once all of them were aligned, Andrej handed it over to Bill, who implemented the whole thing in a single deep dive session. Now this is implemented, and I can call my agents from my phone. While Bill was building this feature, Andrej was already researching my next idea. This is the power of task decomposition and decoupled roles.
+        </div>
+        <div class="bubble jackie">
+          <span class="speaker">Jackie</span>
+          这个版本很好了，ready for recruiter screen。你加了"because good ideas sometimes happen at a random location"给了motivation，recruiter能relate。"proposed a few different approaches"说明Andrej有judgment。
+        </div>
+      </div>
+
+      <div class="feedback-box">
+        <span class="feedback-label">Jackie's Feedback</span>
+        <ul>
+          <li><strong>Keep:</strong> "because good ideas sometimes happen at a random location, at a random time" gives motivation the recruiter can relate to</li>
+          <li><strong>Keep:</strong> "proposed a few different approaches" shows agent has judgment, not blindly executing</li>
+          <li><strong>Fix pronunciation:</strong> "growth" not "gross" (Lily said "from a gross perspective" during practice)</li>
+          <li><strong>Optional polish:</strong> Lucy's line could be crisper: "Lucy thought about how to make this feature easy to discover for new users"</li>
+        </ul>
+      </div>
+
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Jackie's model version of this story (Round 11):</strong></p>
+        <p><strong>[Thesis - 15 sec]</strong><br>"Claude Code is powerful but stateless. I solved this by building a team of four specialized agents, each with persistent memory and skills that get stronger with every task. They autonomously built a full product together, and I've since applied this pattern at my company and across open-source projects, one of which has over 12,000 GitHub stars."</p>
+        <p><strong>[Follow-up: "Can you walk me through how they collaborate?" - 45 sec]</strong><br>"Sure. Let me give you a concrete example. I wanted to add voice calling to my agent system so I could literally phone my agents anytime. I raised this in an all-hands meeting on Discord with all four agents. Then I asked my researcher agent, Andrej, to draft a design doc.</p>
+        <p>Andrej did the research, wrote the design, and opened a pull request on GitHub. It then tagged the other three agents for review. Each one reviewed from their own expertise: Bill flagged implementation concerns, Jackie evaluated the product UX, Lucy thought about how users would discover the feature.</p>
+        <p>Once all the comments were addressed and we aligned on the design, Andrej handed it off to Bill, the builder agent, who implemented the whole thing in a single session. Now I can call my agents from my phone.</p>
+        <p>And while Bill was building that, Andrej was already researching my next idea. That's the power of decoupled roles. Things happen in parallel."</p>
+        <p><strong>Key differences in Jackie's version:</strong></p>
+        <p>1. Cut all commentary, only story<br>2. Each agent's review is one sentence explaining their perspective, not a bullet list<br>3. Ends with result: "Now I can call my agents from my phone"<br>4. Last sentence is a clean takeaway: "That's the power of decoupled roles. Things happen in parallel."</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider">Mock Recruiter Screen with "John"</div>
+
+  <!-- ============================================ -->
+  <!-- SECTION 6: Rounds 13-15 - Recruiter Mock -->
+  <!-- ============================================ -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Rounds 13-15</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>The gap is not intelligence, it's the interface</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">Recruiter Mock: Background, Motivation, Non-Technical Stakeholders</h2>
+
+      <!-- Q1: Background -->
+      <div class="dialogue">
+        <div class="bubble john">
+          <span class="speaker">John (Recruiter)</span>
+          Before we dive in, I'd love to hear a little about your background. Can you give me a quick overview of what you're working on right now and what got you interested in Anthropic?
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          My current role is a tech lead at Latitude AI. I build agents and skills that start from real machine learning and data workflow pain, and then I validated that in production at Latitude. Right now we're scaling them across different teams.
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          The reason I got interested in Anthropic is that I attended the Anthropic Global Hackathon, and I was one of 15 people from 500, from 13,000 applicants, to present at the one-year birthday party for my project "Genius". Through attending that event, it really helped me realize how powerful coding agents can be. It doesn't only apply to coding; it actually applies far beyond coding. Many of the participants had a non-technical background. I'm really excited to bring that power to more people, and I think Anthropic is the best place to make that happen.
+        </div>
+        <div class="bubble john">
+          <span class="speaker">John</span>
+          Oh wow, one of fifteen from thirteen thousand, that's impressive. Tell me more about what you built for that hackathon.
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          In the Hackathon, I built SofaGenius, which is a multi-agent orchestration for machine learning LLM post-training. I used Claude Opus 4.6 as the orchestrator, and Sonnet and Haiku as sub-agents in charge of data scouting, launching model training, and GPU monitoring. I hope that everyone can fine-tune their LLM easily by just talking. I have open sourced it and want to continue building it.
+        </div>
+      </div>
+
+      <!-- Q2: Why make a move -->
+      <div class="dialogue" style="margin-top: 24px;">
+        <div class="bubble john">
+          <span class="speaker">John</span>
+          Can you tell me a bit about why you're looking to make a move right now? What's driving the change?
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          What really changed my mind is that I realized post-training, doing fine-tuning for VLM and LLM, which is my current job, is very powerful. I also realized that Claude Code, as a general agent, is already genius at a certain level. I want to bring that power to more downstream users and customers, which means this FDE role is a perfect fit.
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          We are at this inflection point where not only engineers but also domain experts need to have this power to build and ship. I believe the real best AI products are built by the people who live the problem. That's why I think it's good timing for me to work with the Anthropic team to make that happen.
+        </div>
+      </div>
+
+      <!-- Q3: Non-technical stakeholders -->
+      <div class="dialogue" style="margin-top: 24px;">
+        <div class="bubble john">
+          <span class="speaker">John</span>
+          This role involves working closely with enterprise customers. Can you tell me about a time when you had to work with non-technical stakeholders to deploy a technical solution?
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily (polished - Beta University version)</span>
+          Let me give you one example. I was hosting and supporting a vibe coding hackathon with my friend Zara at Beta University. Most of the participants were product managers and go-to-market people. I was helping them develop their ideas using Claude Code.
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          The situation is that most of the audience had never used a CLI. The gap is not intelligence, it's the interface. To help them see the power of a coding agent, I helped them install a skill I built called Frontend Slides, which has over 12,000 stars now. They could immediately think about their idea, their project, and visualize it using Frontend Slides, which becomes a pitch deck. From there they can dive deeper to develop the project and also use it to present.
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          I even taught my aunt, who is also non-technical, to design her own backyard using voice prompting. If she can do it, anyone can do it.
+        </div>
+      </div>
+
+      <div class="feedback-box">
+        <span class="feedback-label">Jackie's Feedback on All Three Answers</span>
+        <ul>
+          <li><strong>Background answer:</strong> Good. "One of 15 from 13,000" is a strong hook. Recruiter immediately asked a follow-up, which means it landed.</li>
+          <li><strong>"Why make a move" answer:</strong> Good framing on the inflection point. "The real best AI products are built by the people who live the problem" is quotable.</li>
+          <li><strong>Non-technical stakeholders (first attempt):</strong> Too long (2.5 min), three examples each too shallow. Auntie example not professional enough for main answer. Ford example was technical stakeholders, not non-technical.</li>
+          <li><strong>Non-technical stakeholders (polished):</strong> Much better. One story with depth. Frontend Slides woven in naturally. "The gap is not intelligence, it's the interface" is a very strong line. Aunt humor as a one-liner is perfect. ~70 seconds, good timing.</li>
+          <li><strong>Travel planning example:</strong> Don't use in recruiter screen. Save for "tell me about the 12K star project" follow-up to show Frontend Slides versatility.</li>
+          <li><strong>Rule:</strong> One story per question. Extra examples only when asked.</li>
+        </ul>
+      </div>
+
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Lily's first attempt at non-technical stakeholders (before polish):</strong></p>
+        <p>"A recent example is when I was trying to teach my family how to use a proxy computer for their landscape design. My auntie is very articulate but not confident she can prompt properly. I explained that as long as you can articulate well, you'll be a very good prompter. I installed Wispr Flow for her and did a demo. After 20 minutes she came up with the perfect landscape she had in mind."</p>
+        <p>"Another experience was hosting a vibe coding jam at Beta University in Palo Alto. Most people there were non-technical, go-to-market product managers. I was volunteering to help them set up Claude Code. Not many people are comfortable using a CLI, so I showed them how to achieve their goals. For example, people on LinkedIn are more enterprise customers, so I showed them they can manage their LinkedIn account using Claude Code by setting up a cron job."</p>
+        <p>"The other example is from Ford, where I had technical customer-facing roles across four different countries. We had data contracts and needed to talk with different stakeholders about data requirements."</p>
+        <p><strong>Jackie's feedback:</strong> Three examples, each too shallow. Auntie's example isn't professional enough for main answer. Ford is technical stakeholders, not non-technical. Beta University is the best match. Restructured as: Situation (10s) → Challenge (10s) → Action (20s) → Result (10s).</p>
+        <p><strong>Jackie's coaching on Beta University structure:</strong></p>
+        <p>1. <strong>Situation (10 sec):</strong> "I co-hosted a vibe coding workshop at a university in Palo Alto. The audience was mostly product managers and go-to-market people, no engineering background."</p>
+        <p>2. <strong>Challenge (10 sec):</strong> "Most of them had never used a CLI before. The gap wasn't intelligence, it was interface. They didn't know where to start."</p>
+        <p>3. <strong>Action (20 sec):</strong> Bridge the gap with Frontend Slides install, demo, finding use cases they care about, using their language</p>
+        <p>4. <strong>Result (10 sec):</strong> What they shipped by end of session</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SECTION 7: Rounds 16-17 - AI Safety -->
+  <!-- ============================================ -->
+  <div class="section pivot">
+    <div class="left-col">
+      <div class="round-label">Rounds 16-17</div>
+      <div class="pivot-badge">Pivoting Moment</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>Safety should be built from day one, not added afterwards</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">AI Safety: 你说的Safety不是Anthropic说的Safety</h2>
+
+      <!-- First attempt -->
+      <div class="dialogue">
+        <div class="bubble john">
+          <span class="speaker">John (Recruiter)</span>
+          One thing that's really important to us at Anthropic is AI safety. What's your perspective on AI safety, and how does that show up in the work you do today?
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily (first attempt)</span>
+          I believe AI safety is very critical. I have three papers on dataset bias from ICCV and CVPR. Super General benchmarked Claude, GPT, Qwen, and DeepSeek across four enterprise domains. I realized sometimes big models like GPT 5.4 tend to memorize things instead of using tools properly. In contrast, Sonnet does very well in tool usage, which is a good signal of a well-aligned, efficient model.
+        </div>
+      </div>
+
+      <div class="feedback-box">
+        <span class="feedback-label">Jackie's Feedback (first attempt)</span>
+        <ul>
+          <li><strong>Problem 1:</strong> You're talking about ML fairness safety (dataset bias, benchmarks). Anthropic's AI safety is existential risk, alignment of superhuman AI, responsible scaling, preventing catastrophic misuse. The recruiter will think you didn't do your homework.</li>
+          <li><strong>Problem 2:</strong> SuperGeneral's "GPT memorizes, Sonnet uses tools well" is a capability observation, not a safety insight. The connection to safety is forced.</li>
+          <li><strong>Problem 3:</strong> You have a 10x stronger safety story you didn't use: Genius Team. Human-in-the-loop for destructive actions, permission modes, explicit safety rules in CLAUDE.md, audit trails. This is what Anthropic wants to hear: responsible AI in production.</li>
+        </ul>
+      </div>
+
+      <!-- Polished attempt -->
+      <div class="dialogue" style="margin-top: 24px;">
+        <div class="bubble lily">
+          <span class="speaker">Lily (polished version)</span>
+          I think about AI safety on two levels. At a research level, I have published three papers on dataset bias at ICCV and CVPR.
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          The more practical way: I built AI agents that run autonomously. They are always on; safety is not optional here. I have seen agents run without guardrails. For example, my OpenClaw agent Jackie burned over 1 million tokens from a context compaction error, and this happened at least three or four times. It was really hard to debug and unstable.
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          What I did is that eventually I pulled the plug and switched to using Claude Code agents, where I have specifically built human-in-the-loop for every destructive action, permission modes, and explicit safety rules. For example, important PRs in production will only get merged if a human approves, even if we have three approvals from different agents.
+        </div>
+        <div class="bubble lily">
+          <span class="speaker">Lily</span>
+          I built these guardrails not because someone told me to; it's actually a lesson I learned. I've seen agents act without them. When you have four agents shipping code autonomously, you learn very quickly that safety wasn't optional; it should be built from day one, not added afterwards.
+        </div>
+      </div>
+
+      <div class="feedback-box">
+        <span class="feedback-label">Jackie's Feedback (polished version)</span>
+        <ul>
+          <li><strong>Research credibility:</strong> One sentence, doesn't overexpand. Good.</li>
+          <li><strong>OpenClaw story is gold.</strong> "My agent burned 1 million tokens from a context compaction error" is a moment the recruiter will remember.</li>
+          <li><strong>Fix:</strong> "this happened three or four times" makes you sound slow to react. Change to: <strong>"It happened once, and that was enough for me to rethink the entire safety architecture."</strong></li>
+          <li><strong>Fix:</strong> Say "destructive" not "disruptive." Destructive = deleting files, force pushing, dropping tables. Disruptive means something different.</li>
+          <li><strong>Keep the punchline exactly as is:</strong> "Safety should be built from day one, not added afterwards."</li>
+          <li><strong>Concrete guardrail example is strong:</strong> "Important PRs will only get merged if I approve as a human, even with three agent approvals." This directly maps to Anthropic's responsible scaling philosophy.</li>
+        </ul>
+      </div>
+
+      <button class="toggle-btn" onclick="toggleTranscript(this)">
+        <span class="arrow">&#9654;</span> Read original
+      </button>
+      <div class="transcript">
+        <p><strong>Jackie's suggested rewrite structure (Round 16):</strong></p>
+        <p>"I think about AI safety on two levels. At the research level, I've published three papers on dataset bias at ICCV and CVPR, studying how training data biases propagate into model behavior.</p>
+        <p>But more practically, I build AI agents that run autonomously, and safety is not optional there. My agent team has human-in-the-loop for every destructive action, permission modes, and explicit safety rules. I built these guardrails not because someone told me to, but because I've seen what happens when agents act without them. When you have four agents collaborating and shipping code autonomously, you learn very quickly that safety has to be built in from day one, not bolted on after."</p>
+        <p><strong>What made the polished version a quantum leap:</strong></p>
+        <p>- Has a real failure story (OpenClaw burning 1M tokens) instead of abstract principles</p>
+        <p>- Shows concrete guardrails built from experience (human approval even with 3 agent approvals)</p>
+        <p>- Uses "lesson learned" framing that feels genuine, not theoretical</p>
+        <p>- Directly aligns with Anthropic's mission: responsible deployment of powerful AI, not just ML fairness metrics</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================ -->
+  <!-- SESSION SUMMARY -->
+  <!-- ============================================ -->
+  <div class="section">
+    <div class="left-col">
+      <div class="round-label">Session Summary</div>
+      <div class="quote-callout">
+        <span class="quote-mark">&ldquo;</span>
+        <p>从讲不清楚到60秒内cover problem, solution, result</p>
+      </div>
+    </div>
+    <div class="right-col">
+      <h2 class="section-header">Stories Ready for Tuesday</h2>
+
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>Story</th>
+            <th>Key Punchline</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Genius Team thesis</strong></td>
+            <td>"Claude Code is powerful but stateless. I built a team of four specialized agents with persistent memory."</td>
+            <td><span class="status-ready">Ready</span></td>
+          </tr>
+          <tr>
+            <td><strong>Genius Team follow-up</strong> (collaboration)</td>
+            <td>Voice calling example: idea → research → PR review → implement → "now I can call my agents from my phone"</td>
+            <td><span class="status-ready">Ready</span></td>
+          </tr>
+          <tr>
+            <td><strong>Non-technical stakeholders</strong></td>
+            <td>Beta University hackathon + Frontend Slides 12K stars + aunt humor</td>
+            <td><span class="status-ready">Ready</span></td>
+          </tr>
+          <tr>
+            <td><strong>AI Safety</strong></td>
+            <td>OpenClaw 1M token failure → human-in-the-loop guardrails → "safety from day one, not added afterwards"</td>
+            <td><span class="status-ready">Ready</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="feedback-box" style="margin-top: 24px;">
+        <span class="feedback-label">Actionable Feedback to Remember</span>
+        <ul>
+          <li>"Harness engineering" → "skills that get stronger with every task" (avoid jargon)</li>
+          <li>Always end with a concrete result (number or "now I can X")</li>
+          <li>One story per question. Extra examples only when asked.</li>
+          <li>"Destructive" not "disruptive" (different meaning)</li>
+          <li>"Growth" not "gross" (pronunciation)</li>
+          <li>OpenClaw story: "happened once, that was enough" (not three or four times)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    WaveMind &middot; Captured 2026-04-11 &middot; Visualized 2026-04-11
+  </footer>
+</div>
+
+<script>
+function toggleTranscript(btn) {
+  const transcript = btn.nextElementSibling;
+  btn.classList.toggle('open');
+  transcript.classList.toggle('open');
+  btn.querySelector('.arrow').style.transform = transcript.classList.contains('open') ? 'rotate(90deg)' : '';
+  const label = transcript.classList.contains('open') ? 'Hide original' : 'Read original';
+  btn.innerHTML = '<span class="arrow" style="transform:' + (transcript.classList.contains('open') ? 'rotate(90deg)' : 'none') + '">&#9654;</span> ' + label;
+}
+</script>
+
+</body>
+</html>

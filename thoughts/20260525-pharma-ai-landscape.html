@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pharma AI Landscape</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#F9F8F6;color:#1A1918;font-family:'Inter',-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.container{max-width:920px;margin:0 auto;padding:0 24px}
+.back{display:inline-block;font-size:12px;color:#B0ACA7;text-decoration:none;margin-top:24px}
+.back:hover{color:#CBA16E}
+
+header{padding:48px 0 32px;border-bottom:1px solid #E8E6E3;margin-bottom:32px}
+.label{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#CBA16E;margin-bottom:20px}
+.label::before{content:'';width:8px;height:8px;background:#CBA16E;border-radius:50%}
+header h1{font-family:'Playfair Display',Georgia,serif;font-size:32px;font-weight:700;line-height:1.2;margin-bottom:8px}
+header .subtitle{font-family:'Playfair Display',Georgia,serif;font-size:16px;font-style:italic;color:#7A7874;margin-bottom:12px}
+.meta{font-size:13px;color:#7A7874}
+
+.section-label{font-size:11px;font-weight:600;color:#CBA16E;text-transform:uppercase;letter-spacing:1.5px;margin:48px 0 20px;padding-top:8px;border-top:1px solid #E8E6E3}
+
+.card{background:#FFFEFA;border:1px solid #E8E6E3;border-radius:10px;padding:24px 28px;margin-bottom:20px}
+.card h2{font-family:'Playfair Display',Georgia,serif;font-size:20px;font-weight:700;margin-bottom:12px}
+.card h3{font-family:'Playfair Display',Georgia,serif;font-size:16px;font-weight:700;margin-bottom:8px;color:#3D3B38}
+.card p{font-size:14px;line-height:1.7;color:#4A4845;margin-bottom:10px}
+.card p:last-child{margin-bottom:0}
+.card strong{color:#1A1918}
+.card a{color:#CBA16E;text-decoration:underline}
+
+.highlight{background:rgba(203,161,110,0.06);border-left:3px solid #CBA16E;padding:14px 18px;border-radius:0 8px 8px 0;margin:16px 0;font-size:13px;line-height:1.65;color:#3D3B38}
+
+.stat{display:inline-block;font-size:24px;font-weight:700;font-family:'Playfair Display',Georgia,serif;color:#CBA16E;margin-right:4px}
+
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}
+th{text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.5px;color:#B0ACA7;padding:8px 12px;border-bottom:2px solid #E8E6E3}
+td{padding:10px 12px;border-bottom:1px solid #F0EFED;color:#4A4845;vertical-align:top}
+td:first-child{font-weight:500;color:#1A1918}
+tr:last-child td{border-bottom:none}
+
+.tag{display:inline-block;font-size:10px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;padding:2px 8px;border-radius:3px;margin-right:4px}
+.tag.open-source{color:#4A7C59;background:rgba(74,124,89,0.1);border:1px solid rgba(74,124,89,0.2)}
+.tag.proprietary{color:#8B6914;background:rgba(139,105,20,0.1);border:1px solid rgba(139,105,20,0.2)}
+.tag.benchmark{color:#2D6A8F;background:rgba(45,106,143,0.1);border:1px solid rgba(45,106,143,0.2)}
+.tag.rl-env{color:#7B3F8D;background:rgba(123,63,141,0.1);border:1px solid rgba(123,63,141,0.2)}
+.tag.pain{color:#A0522D;background:rgba(160,82,45,0.08);border:1px solid rgba(160,82,45,0.2)}
+
+.pain-list{list-style:none;padding:0}
+.pain-list li{font-size:13px;line-height:1.6;color:#3D3B38;padding:10px 0 10px 18px;position:relative;border-bottom:1px solid #F0EFED}
+.pain-list li:last-child{border-bottom:none}
+.pain-list li::before{content:'';position:absolute;left:0;top:16px;width:8px;height:8px;background:#CBA16E;border-radius:50%}
+.pain-list .pain-title{font-weight:600;color:#1A1918}
+
+.question-list{list-style:none;padding:0;counter-reset:q}
+.question-list li{font-size:14px;line-height:1.65;color:#3D3B38;padding:12px 0 12px 36px;position:relative;border-bottom:1px solid #F0EFED}
+.question-list li:last-child{border-bottom:none}
+.question-list li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:12px;width:24px;height:24px;background:#CBA16E;color:#fff;font-size:11px;font-weight:700;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.question-list .context{font-size:12px;color:#7A7874;margin-top:4px;font-style:italic}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:650px){.grid-2{grid-template-columns:1fr}}
+
+.gap-card{background:#FFFEFA;border:1px solid #E8E6E3;border-radius:8px;padding:18px 20px}
+.gap-card h4{font-family:'Playfair Display',Georgia,serif;font-size:14px;font-weight:700;margin-bottom:6px}
+.gap-card p{font-size:12px;line-height:1.6;color:#7A7874}
+
+footer{padding:40px 0;border-top:1px solid #E8E6E3;margin-top:48px;text-align:center;font-size:12px;color:#B0ACA7}
+</style>
+</head>
+<body>
+<div class="container">
+<a href="index.html" class="back">&larr; Ideas</a>
+
+<header>
+<div class="label">Landscape Research</div>
+<h1>Pharma AI Landscape</h1>
+<div class="subtitle">Edison Scientific, LabBench2, and the pharma AI market</div>
+<div class="meta">May 25, 2026 &middot; Coffee chat prep for Deepansh Gandhi (Edison Scientific) &middot; Breadbelly, Dogpatch, 10 AM</div>
+</header>
+
+<!-- ============ EDISON SCIENTIFIC ============ -->
+<div class="section-label">Edison Scientific / FutureHouse</div>
+
+<div class="card">
+<h2>The Company</h2>
+<p><strong>Edison Scientific</strong> is the commercial spinout of <strong>FutureHouse</strong> (nonprofit, Eric Schmidt-backed). Spun out November 2025.</p>
+<p><strong>Founders:</strong> Sam Rodriques (PhD Physics, MIT, TIME100 AI 2025) and Andrew White (computational chemist, U of Rochester, built first large language agent for science).</p>
+<p><strong>Funding:</strong> $70M seed at $250M valuation. Led by Spark Capital, Triatomic Capital. Angels include Jeff Dean.</p>
+<p><strong>HQ:</strong> San Francisco. ~30 employees.</p>
+
+<div class="highlight">
+<strong>Deepansh Gandhi</strong> joined Edison Scientific a few months ago as a software engineer. He doesn't have public-facing publications. He'll know the codebase and infrastructure, not the biology. Tailor questions to engineering, not science.
+</div>
+</div>
+
+<div class="card">
+<h2>Products</h2>
+<table>
+<tr><th>Product</th><th>What It Does</th><th>Details</th></tr>
+<tr>
+<td><strong>Kosmos</strong></td>
+<td>Autonomous AI scientist</td>
+<td>Given a research objective + dataset, runs up to 12 hours. Reads ~1,500 papers, executes ~42,000 lines of code across 200+ agent rollouts. 79.4% statement accuracy verified by independent scientists. One run = ~6 months of human research. <a href="https://arxiv.org/abs/2511.02824">arXiv</a></td>
+</tr>
+<tr>
+<td><strong>PaperQA3</strong></td>
+<td>Deep research agent for science</td>
+<td>Multimodal RAG across 150M+ papers/patents. Uses NVIDIA Nemotron Parse. Evolved from open-source PaperQA2.</td>
+</tr>
+<tr>
+<td><strong>Edison Platform</strong></td>
+<td>Commercial platform</td>
+<td>platform.edisonscientific.com. Free and paid tiers.</td>
+</tr>
+</table>
+</div>
+
+<!-- ============ LABBENCH2 ============ -->
+<div class="section-label">LabBench2: The Benchmark</div>
+
+<div class="card">
+<h2>What It Is (and Isn't)</h2>
+<p><strong>LABBench2 is a static evaluation benchmark, not an RL environment.</strong> It evaluates agent outputs against ground truth. No training loop, no reward signal, no episode structure.</p>
+
+<p><strong>Scale:</strong> ~1,900 tasks across 13 task types and 5 categories. Significantly harder than v1 (model accuracy drops 26-46%).</p>
+
+<table>
+<tr><th>Category</th><th>Task Types</th><th>Format</th></tr>
+<tr><td>Literature retrieval</td><td>LitQA3, PatentQA, TrialQA, SourceQuality</td><td>Free-text answers requiring paper/patent retrieval</td></tr>
+<tr><td>Data access</td><td>DbQA2, SuppQA2</td><td>Navigate 43 specialized databases or supplementary PDFs</td></tr>
+<tr><td>Figure/table interpretation</td><td>FigQA2, TableQA2</td><td>Three modes: image-only, full PDF, retrieval-only</td></tr>
+<tr><td>Molecular biology</td><td>SeqQA2, CloningQA</td><td>Primer design, alignments, cloning protocols. In silico validation.</td></tr>
+<tr><td>Protocol troubleshooting</td><td>ProtocolQA2</td><td>Find the single critical error in a modified protocol</td></tr>
+</table>
+
+<div class="highlight">
+<strong>ProtocolQA2 is the most interesting task type for autoresearch.</strong> Modified protocols with introduced errors. The agent must identify what's wrong. This is the closest thing to "failure detection" in the benchmark. Nobody has tried iterative agent optimization on this task (vs. single-shot evaluation).
+</div>
+
+<p><strong>Open source:</strong> <span class="tag open-source">Open Source</span> GitHub <a href="https://github.com/EdisonScientific/labbench2">EdisonScientific/labbench2</a>. CC-BY-SA-4.0. Dataset on <a href="https://huggingface.co/datasets/EdisonScientific/labbench2">HuggingFace</a> (gated). Paper: <a href="https://arxiv.org/abs/2604.09554">arXiv:2604.09554</a>.</p>
+</div>
+
+<!-- ============ OPEN SOURCE ECOSYSTEM ============ -->
+<div class="section-label">FutureHouse Open Source Ecosystem</div>
+
+<div class="card">
+<h2>The Stack</h2>
+<p>All Apache 2.0. This is genuinely one of the strongest open-source science-AI ecosystems.</p>
+
+<table>
+<tr><th>Repo</th><th>Stars</th><th>What It Does</th><th>Type</th></tr>
+<tr><td><a href="https://github.com/Future-House/paper-qa">paper-qa</a></td><td>8,547</td><td>RAG for scientific documents with citations. Exceeds human performance.</td><td><span class="tag open-source">Tool</span></td></tr>
+<tr><td><a href="https://github.com/Future-House/robin">robin</a></td><td>403</td><td>Multi-agent system for automated scientific discovery</td><td><span class="tag open-source">Agent</span></td></tr>
+<tr><td><a href="https://github.com/Future-House/aviary">aviary</a></td><td>264</td><td>Language agent gym with reset()/step(), rewards, episodes. Bio environments.</td><td><span class="tag rl-env">RL Env</span></td></tr>
+<tr><td><a href="https://github.com/Future-House/ether0">ether0</a></td><td>164</td><td>Scientific reasoning model + reward functions for chemistry</td><td><span class="tag open-source">Model</span></td></tr>
+<tr><td><a href="https://github.com/Future-House/ldp">ldp</a></td><td>135</td><td>Language Decision Processes. POMDPs, behavior cloning, expert iteration.</td><td><span class="tag rl-env">RL Framework</span></td></tr>
+<tr><td><a href="https://github.com/Future-House/BixBench">BixBench</a></td><td>108</td><td>Benchmark for LLM agents on computational biology</td><td><span class="tag benchmark">Benchmark</span></td></tr>
+<tr><td><a href="https://github.com/Future-House/LAB-Bench">LAB-Bench</a></td><td>108</td><td>Original biology benchmark (v1, 2,400+ MCQs)</td><td><span class="tag benchmark">Benchmark</span></td></tr>
+<tr><td><a href="https://github.com/Future-House/finch">finch</a></td><td>63</td><td>Aviary-based data science agent on Jupyter notebooks</td><td><span class="tag open-source">Agent</span></td></tr>
+</table>
+
+<div class="highlight">
+<strong>Aviary + LDP is the RL infrastructure.</strong> LabBench2 is static eval. But Aviary wraps some LAB-Bench tasks (SeqQA, molecular cloning) as RL environments with proper gymnasium interfaces. LDP formalizes agent tasks as POMDPs and supports gradient-based optimization. These are the building blocks for training, not just evaluating.
+</div>
+</div>
+
+<!-- ============ PHARMA AI COMPANIES ============ -->
+<div class="section-label">Pharma AI Companies</div>
+
+<div class="card">
+<h2>AI Drug Discovery</h2>
+<table>
+<tr><th>Company</th><th>What They Do</th><th>Key Detail</th><th>Open?</th></tr>
+<tr><td><strong>Recursion</strong></td><td>End-to-end AI-native drug discovery</td><td>Acquired Exscientia for $688M. "Recursion OS" platform.</td><td><span class="tag open-source">Datasets</span></td></tr>
+<tr><td><strong>Insilico Medicine</strong></td><td>Target ID + generative molecule design</td><td>$2.75B Lilly partnership (Mar 2026). TargetBench for evaluation.</td><td><span class="tag benchmark">Benchmarks</span></td></tr>
+<tr><td><strong>Isomorphic Labs</strong></td><td>AlphaFold-lineage molecular design</td><td>$2.1B raised May 2026. 17 active programs.</td><td><span class="tag proprietary">Proprietary</span></td></tr>
+<tr><td><strong>Edison Scientific</strong></td><td>Autonomous AI scientist</td><td>$70M seed. Kosmos product.</td><td><span class="tag open-source">Full Stack</span></td></tr>
+<tr><td><strong>Generate Bio</strong></td><td>Generative AI protein therapeutics</td><td>Phase 3 severe asthma. Nvidia invested $10.4M.</td><td><span class="tag proprietary">Proprietary</span></td></tr>
+<tr><td><strong>Absci</strong></td><td>Generative AI antibody design</td><td>3 clinical programs. $143M+ cash.</td><td><span class="tag proprietary">Proprietary</span></td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>Lab Informatics and Automation</h2>
+<table>
+<tr><th>Company</th><th>What They Do</th><th>Key Detail</th></tr>
+<tr><td><strong>Benchling</strong></td><td>Leading R&D cloud (ELN + LIMS)</td><td>Python API client on PyPI. Open source instrument converters.</td></tr>
+<tr><td><strong>Dotmatics</strong></td><td>Acquired by Siemens for $5.1B</td><td>Launched <strong>Luma Agent</strong> (May 2026): agentic AI co-scientist on structured lab data. Most forward-looking product.</td></tr>
+<tr><td><strong>Veeva Systems</strong></td><td>Dominant pharma cloud (CRM + development)</td><td>AI Agents launched Dec 2025. Extending to all apps by end 2026.</td></tr>
+<tr><td><strong>Ginkgo Bioworks</strong></td><td>Cloud Lab (launched Mar 2026)</td><td>Submit protocols in natural language. 70+ instruments on robotic carts.</td></tr>
+<tr><td><strong>Schr&ouml;dinger</strong></td><td>Physics-based computational chemistry</td><td>FEP+ for binding affinity. Used by Bayer, Takeda, Merck.</td></tr>
+<tr><td><strong>Certara</strong></td><td>Biosimulation + regulatory science</td><td>2,600+ orgs, 20 global drug regulators.</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>Big Tech in Pharma</h2>
+<table>
+<tr><th>Player</th><th>Product</th><th>Detail</th></tr>
+<tr><td><strong>OpenAI</strong></td><td>GPT-Rosalind (April 2026)</td><td>First purpose-built life sciences reasoning model. Enterprise-only. Partners: Amgen, Moderna, Thermo Fisher. Scored 0.751 on BixBench.</td></tr>
+<tr><td><strong>Google DeepMind</strong></td><td>Co-Scientist (Nature, May 2026)</td><td>Multi-agent hypothesis generation. Validated in real labs (Stanford liver fibrosis, Imperial College AMR).</td></tr>
+<tr><td><strong>Alphabet</strong></td><td>Isomorphic Labs</td><td>$2.1B raised. AlphaFold lineage. 17 active programs.</td></tr>
+</table>
+</div>
+
+<!-- ============ ACADEMIC LANDSCAPE ============ -->
+<div class="section-label">Academic Landscape: Agents in Science</div>
+
+<div class="card">
+<h2>Closest to Autoresearch in Science</h2>
+<p>The autoresearch pattern (code generation + oracle evaluation + structured failure memory + iterative refinement) is being applied across scientific domains. These are the closest structural analogs:</p>
+
+<table>
+<tr><th>System</th><th>Domain</th><th>How It Works</th><th>Link</th></tr>
+<tr><td><strong>SEISMO</strong></td><td>Molecular optimization</td><td>LLM proposes molecules one at a time, conditioning each on the full optimization trajectory (all prior scores + XAI feedback). 2-3x higher AUC than prior methods within 50 oracle calls.</td><td><a href="https://arxiv.org/abs/2602.00663">arXiv</a></td></tr>
+<tr><td><strong>EvoScientist</strong></td><td>General scientific discovery</td><td>Three agents + two persistent memory modules: ideation memory (feasible + failed directions) and experimentation memory (effective strategies from code trajectories). Ranked #1 on DeepResearch Bench II.</td><td><a href="https://arxiv.org/abs/2603.08127">arXiv</a></td></tr>
+<tr><td><strong>AutoResearchClaw</strong></td><td>General research</td><td>Self-healing executor with Pivot/Refine decision loop. Cross-run evolution: past mistakes become future safeguards. Outperforms AI Scientist v2 by 54.7%.</td><td><a href="https://arxiv.org/abs/2605.20025">arXiv</a></td></tr>
+<tr><td><strong>QMatSuite</strong></td><td>Materials science</td><td>Agents record findings with full provenance, reflect to correct errors. Accumulated knowledge reduces reasoning overhead by 67%, improves accuracy from 47% to 3% deviation.</td><td><a href="https://arxiv.org/abs/2603.13191">arXiv</a></td></tr>
+<tr><td><strong>MARS</strong></td><td>Chemistry (physical lab)</td><td>19 LLM agents + 16 tools controlling robotic lab. Optimized perovskite nanocrystals in 10 iterations. Designed biomimetic composite in 3.5 hours.</td><td><a href="https://www.nature.com/articles/s41467-025-63209-4">Nature Comms</a></td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>Bio/Pharma Benchmarks</h2>
+<table>
+<tr><th>Benchmark</th><th>Domain</th><th>Scale</th><th>Link</th></tr>
+<tr><td><strong>LABBench2</strong></td><td>Biology research</td><td>~1,900 tasks, 13 types</td><td><a href="https://arxiv.org/abs/2604.09554">arXiv</a></td></tr>
+<tr><td><strong>BixBench</strong></td><td>Computational biology</td><td>53 scenarios, 296 questions</td><td><a href="https://arxiv.org/abs/2503.00096">arXiv</a></td></tr>
+<tr><td><strong>BioAgent Bench</strong></td><td>Bioinformatics pipelines</td><td>RNA-seq, variant calling, metagenomics</td><td><a href="https://arxiv.org/abs/2601.21800">arXiv</a></td></tr>
+<tr><td><strong>BioML-bench</strong></td><td>Biomedical ML (end-to-end)</td><td>4 domains: protein, single-cell, imaging, drug</td><td><a href="https://www.biorxiv.org/content/10.1101/2025.09.01.673319v2">bioRxiv</a></td></tr>
+<tr><td><strong>ScienceAgentBench</strong></td><td>Multi-discipline</td><td>102 tasks from 44 papers</td><td><a href="https://arxiv.org/abs/2410.05080">arXiv</a></td></tr>
+<tr><td><strong>TDC</strong></td><td>Drug discovery</td><td>66 datasets, 22 tasks, 29 leaderboards</td><td><a href="https://tdcommons.ai">tdcommons.ai</a></td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>RL Environments for Science</h2>
+<table>
+<tr><th>Environment</th><th>Domain</th><th>What It Does</th><th>Link</th></tr>
+<tr><td><strong>Aviary</strong></td><td>Biology, literature, protein</td><td>Language agent gym. reset()/step(). Bio tasks from LAB-Bench.</td><td><a href="https://github.com/Future-House/aviary">GitHub</a></td></tr>
+<tr><td><strong>MLGym</strong></td><td>ML research</td><td>OpenAI Gym-compatible. 13 open-ended tasks (CV, NLP, RL, game theory).</td><td><a href="https://arxiv.org/abs/2502.14499">arXiv</a></td></tr>
+<tr><td><strong>MORAL</strong></td><td>Lab robotics</td><td>Multimodal RL for autonomous labs. DQN + PPO agents.</td><td><a href="https://arxiv.org/abs/2504.03153">arXiv</a></td></tr>
+<tr><td><strong>ACEGEN</strong></td><td>Drug design</td><td>RL toolkit for generative drug design on TorchRL.</td><td><a href="https://github.com/acellera/acegen-open">GitHub</a></td></tr>
+</table>
+</div>
+
+<!-- ============ PHARMACY OPERATIONS ============ -->
+<div class="section-label">Pharmacy Operations: The Old Systems</div>
+
+<div class="card">
+<h2>What You Saw at Your Physical</h2>
+<p>The pharmacy industry runs on legacy systems. Here are the real pain points, ranked by severity.</p>
+
+<ul class="pain-list">
+<li>
+<span class="pain-title">Prior authorization is still fax-based.</span><br>
+9-step manual process with constant handoffs between provider, pharmacy, and PBM. Patients have died waiting. CoverMyMeds (McKesson) is the ePA standard (50K+ pharmacies) but adoption isn't universal. Banjo Health automates fax intake. Congress passed PBM reform Feb 2026.
+</li>
+<li>
+<span class="pain-title">Alert fatigue is a safety crisis.</span><br>
+<span class="stat">88%</span> of severe drug interaction alerts are overridden. Five major checkers (Micromedex, Lexicomp, Epocrates, Medscape, Drugs.com) agree on only 16-24% of interactions. Nobody has solved patient-specific, context-aware alerting.
+</li>
+<li>
+<span class="pain-title">Medication reconciliation is dangerously manual.</span><br>
+<span class="stat">67%</span> error rate on medication histories. 40% of hospital med errors come from admission/transfer/discharge handoffs. Still mostly a pharmacist interviewing patients and cross-referencing lists by hand.
+</li>
+<li>
+<span class="pain-title">Pharmacist burnout is breaking the system.</span><br>
+89% high burnout risk. 70% can't fill roles. CVS: 250 Rx/day per pharmacist, ~4 dispensing errors daily. <span class="stat">7,000-9,000</span> patients die annually from medication errors.
+</li>
+<li>
+<span class="pain-title">Systems don't talk to each other.</span><br>
+Pharmacy, EHR, PBM, POS, inventory, e-prescribing all disconnected. Even within the same vendor. Every integration is custom middleware. Pre-2015 legacy systems can't meet DSCSA serialization requirements (fines up to $500K).
+</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Pharmacy Software Landscape</h2>
+<table>
+<tr><th>Layer</th><th>Incumbents</th><th>AI Entrants</th></tr>
+<tr><td>Hospital pharmacy</td><td>Epic, Oracle Health (Cerner), McKesson EnterpriseRx</td><td>Sully.ai (AI pharmacist agent)</td></tr>
+<tr><td>Dispensing automation</td><td>Omnicell, BD Pyxis, ScriptPro</td><td>TJM Labs (AI automation)</td></tr>
+<tr><td>Retail pharmacy</td><td>CVS RxConnect, Walgreens Intercom Plus, QS/1, PrimeRx</td><td>Pharmesol (AI voice assistant)</td></tr>
+<tr><td>Prior authorization</td><td>CoverMyMeds (McKesson), Surescripts</td><td>Myndshft, Banjo Health</td></tr>
+<tr><td>E-prescribing</td><td>Surescripts, DrFirst (Rcopia)</td><td>-</td></tr>
+</table>
+<p style="margin-top:12px;font-size:13px;color:#7A7874">Market size: pharmacy management software ~$101B (2025), projected $236B by 2031 (15% CAGR)</p>
+</div>
+
+<!-- ============ THE GAP ============ -->
+<div class="section-label">The Gap: What Nobody Has Built</div>
+
+<div class="grid-2">
+<div class="gap-card">
+<h4>In Pharma R&D</h4>
+<p>Nobody has applied the autoresearch pattern (code gen + failure memory + oracle) to lab protocol optimization. The pieces exist separately: autoresearch for code loops (Karpathy), failure memory for agents (EvoScientist, QMatSuite), pharma tools (ChemCrow, Robin), RL environments (Aviary). Nobody connected them.</p>
+</div>
+<div class="gap-card">
+<h4>In Pharmacy Operations</h4>
+<p>Nobody has solved context-aware drug interaction alerting (88% override rate). Med reconciliation is still manual. Prior auth automation exists but isn't universal. Sully.ai and TJM Labs are early movers but the market ($101B) is wide open.</p>
+</div>
+<div class="gap-card">
+<h4>Two Different Markets</h4>
+<p><strong>Pharma R&D:</strong> Drug discovery, lab optimization. Needs domain expertise or a partner. Edison's Aviary is the best building block.<br><strong>Pharmacy ops:</strong> Massive pain, less glamorous, closer to real users. Agent-shaped problems.</p>
+</div>
+<div class="gap-card">
+<h4>The Autoresearch Angle</h4>
+<p>ProtocolQA2 in LabBench2 (find errors in modified protocols) is the most natural connection to autoresearch. If an agent could iteratively improve protocols using failure memory, that's a novel contribution. Ask Deepansh if anyone has tried this.</p>
+</div>
+</div>
+
+<!-- ============ COFFEE CHAT ============ -->
+<div class="section-label">Coffee Chat Questions</div>
+
+<div class="card">
+<h2>Questions for Deepansh (May 25, 10 AM, Breadbelly)</h2>
+<p style="font-style:italic;color:#7A7874;margin-bottom:16px">Opening: "I went for a physical recently and noticed how outdated the systems are in pharmacy. That got me curious about where AI is actually landing vs. where it's stuck."</p>
+
+<ul class="question-list">
+<li>
+What's your role at Edison? What part of the stack do you work on?
+<div class="context">He's a software engineer, joined a few months ago. Understand what he builds day-to-day.</div>
+</li>
+<li>
+LabBench2 is a static eval. Aviary wraps some tasks as RL environments. Are you using Aviary internally for training, or is it more of a research artifact?
+<div class="context">This tells you whether the RL infrastructure is real or aspirational.</div>
+</li>
+<li>
+The ProtocolQA2 task type (find errors in modified protocols) feels closest to iterative agent optimization. Has anyone tried that approach, or is it all single-shot evaluation?
+<div class="context">This is where autoresearch could contribute. If nobody's tried iterative optimization on protocol tasks, that's the gap.</div>
+</li>
+<li>
+What's the actual bottleneck for Edison's customers? Getting AI to work at all, or proving to regulators it works reliably?
+<div class="context">Separates "AI doesn't work yet" from "AI works but can't be deployed." Very different problems.</div>
+</li>
+<li>
+Everyone says the limiting reagent is high-quality experimental data at the bench. Is Edison trying to solve data generation or data utilization?
+<div class="context">Positions autoresearch differently depending on the answer. Data generation = need physical lab. Data utilization = can work computationally.</div>
+</li>
+<li>
+What's Kosmos like to work on from the engineering side? What are the hardest infrastructure problems?
+<div class="context">Software engineer question. 200+ agent rollouts, 12-hour runs, 1,500 papers per run. The infra challenges are real.</div>
+</li>
+<li>
+Would you want to team up for a hackathon on May 30 (Modal)? Your domain + evals, my agent architecture + failure memory.
+<div class="context">Only ask this if the conversation has gone well. The Billy GenE lesson: domain expertise wins hackathons.</div>
+</li>
+</ul>
+</div>
+
+<footer>
+Pharma AI Landscape Research &middot; May 25, 2026 &middot; Prepared by Jackie
+</footer>
+</div>
+</body>
+</html>

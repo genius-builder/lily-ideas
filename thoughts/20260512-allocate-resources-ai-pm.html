@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Allocate Resources for AI PM</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#F9F8F6;color:#1A1918;font-family:'Inter',-apple-system,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.container{max-width:900px;margin:0 auto;padding:0 24px}
+.back{display:inline-block;font-size:12px;color:#B0ACA7;text-decoration:none;margin-top:24px}
+.back:hover{color:#CBA16E}
+
+header{padding:48px 0 32px;border-bottom:1px solid #E8E6E3;margin-bottom:32px}
+.label{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#CBA16E;margin-bottom:20px}
+.label::before{content:'';width:8px;height:8px;background:#CBA16E;border-radius:50%}
+header h1{font-family:'Playfair Display',Georgia,serif;font-size:32px;font-weight:700;line-height:1.2;margin-bottom:8px}
+.meta{font-size:13px;color:#7A7874}
+
+.actionables{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:48px;padding:28px 32px;background:#FFFEFA;border:1px solid #E8E6E3;border-radius:10px}
+@media(max-width:600px){.actionables{grid-template-columns:1fr}}
+.actionables h2{font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:700;margin-bottom:12px;grid-column:1/-1}
+.why-matters{font-size:14px;line-height:1.7;color:#4A4845}
+.why-matters strong{color:#1A1918}
+.action-list{list-style:none;padding:0}
+.action-list li{font-size:13px;line-height:1.6;color:#3D3B38;padding:6px 0 6px 16px;position:relative;border-bottom:1px solid #F0EFED}
+.action-list li:last-child{border-bottom:none}
+.action-list li::before{content:'';position:absolute;left:0;top:13px;width:6px;height:6px;background:#CBA16E;border-radius:50%}
+
+.promises{margin-bottom:48px;padding:20px 24px;background:#FFFEFA;border:1px solid #E8E6E3;border-radius:10px}
+.promises h2{font-family:'Playfair Display',Georgia,serif;font-size:18px;font-weight:700;margin-bottom:14px}
+.promise-list{list-style:none;padding:0}
+.promise-list li{font-size:13px;line-height:1.5;color:#4A4845;padding:5px 0 5px 24px;position:relative;border-bottom:1px solid #F0EFED}
+.promise-list li:last-child{border-bottom:none}
+.promise-list li::before{content:'';position:absolute;left:2px;top:9px;width:12px;height:12px;border:1.5px solid #CBA16E;border-radius:3px}
+
+.timeline{position:relative;padding-left:0}
+.round{display:grid;grid-template-columns:240px 1fr;gap:32px;margin-bottom:36px;position:relative;padding-left:24px;border-left:2px solid #E8E6E3}
+@media(max-width:700px){.round{grid-template-columns:1fr;padding-left:16px}}
+.round.pivot{border-left-color:#CBA16E}
+.round::before{content:'';position:absolute;left:-5px;top:6px;width:8px;height:8px;background:#E8E6E3;border-radius:50%}
+.round.pivot::before{background:#CBA16E;width:10px;height:10px;left:-6px}
+.pivot-badge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#CBA16E;background:rgba(203,161,110,0.1);border:1px solid rgba(203,161,110,0.3);padding:2px 8px;border-radius:3px;margin-bottom:6px}
+.round-left .round-label{font-size:11px;font-weight:600;color:#B0ACA7;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+.round-left .quote{font-family:'Playfair Display',Georgia,serif;font-size:15px;font-weight:700;font-style:italic;color:#3D3B38;line-height:1.4;position:relative;padding-left:16px}
+.round-left .quote::before{content:'\201C';font-family:'Playfair Display',Georgia,serif;font-size:36px;color:rgba(203,161,110,0.35);position:absolute;left:-4px;top:-8px;line-height:1}
+@media(max-width:700px){.round-left .quote{display:none}}
+.round-right h3{font-family:'Playfair Display',Georgia,serif;font-size:16px;font-weight:700;margin-bottom:10px}
+.dialogue{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.bubble{max-width:88%;padding:10px 14px;border-radius:10px;font-size:13px;line-height:1.55}
+.bubble.lily{background:#fff;border:1px solid #E8E6E3;align-self:flex-start;border-radius:10px 10px 10px 2px}
+.bubble.bill{background:#2C2C2C;color:#F0EFED;align-self:flex-end;border-radius:10px 10px 2px 10px}
+.bubble strong{font-weight:600}
+.toggle{font-size:12px;color:#CBA16E;cursor:pointer;border:none;background:none;padding:4px 0;font-family:inherit}
+.toggle:hover{text-decoration:underline}
+.expanded{display:none;font-size:12px;color:#7A7874;line-height:1.6;padding:8px 12px;background:rgba(203,161,110,0.04);border-radius:6px;margin-top:4px}
+
+.section-label{font-size:11px;font-weight:600;color:#CBA16E;text-transform:uppercase;letter-spacing:1.5px;margin:40px 0 20px}
+
+.research-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:40px}
+@media(max-width:600px){.research-grid{grid-template-columns:1fr}}
+.research-card{background:#FFFEFA;border:1px solid #E8E6E3;border-radius:8px;padding:14px 16px}
+.research-card .name{font-weight:600;font-size:13px;margin-bottom:2px}
+.research-card .path{font-size:11px;color:#7A7874;line-height:1.5}
+.research-card .source{font-size:10px;color:#CBA16E;margin-top:6px}
+.research-card .source a{color:#CBA16E;text-decoration:underline}
+
+.resource-list{margin-bottom:40px}
+.resource-item{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid #F0EFED;font-size:13px}
+.resource-item:last-child{border-bottom:none}
+.resource-item .type{font-size:10px;font-weight:600;color:#CBA16E;text-transform:uppercase;letter-spacing:0.5px;min-width:55px;flex-shrink:0}
+.resource-item a{color:#CBA16E;text-decoration:underline}
+
+footer{padding:40px 0;border-top:1px solid #E8E6E3;margin-top:32px;text-align:center;font-size:12px;color:#B0ACA7}
+</style>
+</head>
+<body>
+<div class="container">
+<a href="../Warroom/north-star.html" class="back">&larr; North Star</a>
+
+<header>
+<div class="label">Living Memory</div>
+<h1>Allocate Resources for AI PM</h1>
+<div class="meta">May 12, 2026 &middot; 19 rounds &middot; Lily + Bill &middot; 2.5 hours</div>
+</header>
+
+<div class="actionables">
+<h2>What Came Out of This</h2>
+<div class="why-matters">
+<strong>The core realization:</strong> Research PM is a new species. These roles aren't looking for traditional PMs. They want people who can identify model capability gaps, prototype evaluations, and make product decisions about what to fix first. Lily's SuperGeneral project is the strongest proof point. The pitch is not "I built a benchmark" but "I made a product judgment about where frontier models fall short."
+</div>
+<ol class="action-list">
+<li>Talk to Shravani (Amazon Alexa PM). Dianne Na Penn went from Alexa AI PM to Anthropic Head of Product Research. Ask: "Anyone from Alexa went to Anthropic? Can you intro me?"</li>
+<li>Prepare Research PM pitch with SuperGeneral as core story. Re-listen to Cat Wu's Lenny's Podcast to calibrate what hiring managers actually look for.</li>
+<li>Get referrals to Sierra AI and Scale AI for PM interview practice. Both on the same trajectory toward Anthropic/OpenAI/DeepMind.</li>
+</ol>
+</div>
+
+<div class="promises">
+<h2>Promises (by importance)</h2>
+<div style="font-size:10px;font-weight:600;color:#CBA16E;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;margin-top:4px">Must-do</div>
+<ul class="promise-list">
+<li><strong>[0512-A]</strong> Ask Shravani about Alexa AI to Anthropic pipeline. She's the clearest line to Anthropic PM network (Dianne Na Penn came from Alexa)</li>
+<li><strong>[0512-B]</strong> Prepare Research PM pitch: product judgment, not benchmark engineering. Re-listen Cat Wu Lenny's Podcast. Core: "I identify model capability gaps, prioritize which to fix first"</li>
+<li><strong>[0512-C]</strong> Get referrals for Sierra AI (ask Zara) and Scale AI (ask Aniruddh) PM interviews. Practice on the same trajectory</li>
+</ul>
+<div style="font-size:10px;font-weight:600;color:#7A7874;text-transform:uppercase;letter-spacing:1px;margin:12px 0 6px">Should-do</div>
+<ul class="promise-list">
+<li>[0512-D] Chat with Anjali, Aniruddh, Zara: "Seen anyone without PM title land AI PM offers? How?"</li>
+<li>[0512-E] Follow up Anthropic recruiter John, keep momentum</li>
+</ul>
+<div style="font-size:10px;font-weight:600;color:#B0ACA7;text-transform:uppercase;letter-spacing:1px;margin:12px 0 6px">Nice-to-have</div>
+<ul class="promise-list">
+<li>[0512-F] 1-2 new lightweight evals (agent/coding domain), weekend-level</li>
+</ul>
+</div>
+
+<div class="section-label">Conversation Timeline</div>
+
+<div class="timeline">
+
+<div class="round pivot">
+<div class="round-left">
+<div class="round-label">Rounds 2-3</div>
+<span class="pivot-badge">Pivoting Moment</span>
+<div class="quote">I want referrals through PM friends, and I want to know their pain points</div>
+</div>
+<div class="round-right">
+<h3>Two Goals: Referrals + Validation</h3>
+<div class="dialogue">
+<div class="bubble lily">I need to meet someone with the Research PM title. Anjali, Shravani, Aniruddh, Zara are all friends who are PMs.</div>
+<div class="bubble lily">Two goals: (1) get referrals to someone doing AI PM/model PM, (2) validate whether PM is actually being replaced.</div>
+<div class="bubble bill">Goal 2 is the conversation opener that builds trust. Goal 1 (referral) comes after. Don't lead with the referral ask. The specific ask: "do you know anyone doing PM work on model training, evals, or agent development?"</div>
+</div>
+</div>
+</div>
+
+<div class="round pivot">
+<div class="round-left">
+<div class="round-label">Rounds 4-5</div>
+<span class="pivot-badge">Pivoting Moment</span>
+<div class="quote">价值和可行性是我想要得到解惑的两个核心点</div>
+</div>
+<div class="round-right">
+<h3>The Real Question: Value + Feasibility</h3>
+<div class="dialogue">
+<div class="bubble lily">其实我更想往Product方向走，但我不知道这个path应该怎么走。核心问题：目标有没有价值？以我的情况是否可行？</div>
+<div class="bubble bill">价值: 25个roles在头部公司存在，市场在为这种人创造位置。可行性: 难点不是能力，是credential。但center zone roles不按传统PM经验筛人。最值得问朋友的问题: "你见过没有PM title的人拿到这类offer吗？"</div>
+</div>
+</div>
+</div>
+
+<div class="round">
+<div class="round-left">
+<div class="round-label">Round 6-7</div>
+<div class="quote">这些JD根本没在找传统PM</div>
+</div>
+<div class="round-right">
+<h3>These Roles Are a New Species</h3>
+<div class="dialogue">
+<div class="bubble bill">这些人不是"没有PM title拿到PM offer"，而是这些roles本身就不是传统PM offer。它们是新物种，从engineer/researcher/PM各个方向都有人进来。</div>
+<div class="bubble lily">没错。那我怎么拿到面试？我不可能海投的。</div>
+<div class="bubble bill">三条路径: (1) 朋友网络的二度连接, (2) Anthropic面试经验和recruiter关系, (3) 作品说话, 公开展示agent产品。</div>
+</div>
+</div>
+</div>
+
+<div class="round pivot">
+<div class="round-left">
+<div class="round-label">Round 11</div>
+<span class="pivot-badge">Pivoting Moment</span>
+<div class="quote">Shravani is in the same pipeline as Anthropic's Head of Product</div>
+</div>
+<div class="round-right">
+<h3>The Shravani-Anthropic Connection</h3>
+<div class="dialogue">
+<div class="bubble lily">Dianne Na Penn used to be Amazon Alexa AI PM. My friend Shravani is also an Amazon Alexa PM!</div>
+<div class="bubble bill">Dianne的路径: Alexa AI PM -> Anthropic第一个technical PM -> Head of Product, Research。Shravani可能认识这个pipeline里的人。跟她聊的时候直接问: "Alexa AI团队有人去了Anthropic吗？能帮我介绍吗？"</div>
+</div>
+</div>
+</div>
+
+<div class="round">
+<div class="round-left">
+<div class="round-label">Round 13</div>
+<div class="quote">5 stories reframed for Research PM</div>
+</div>
+<div class="round-right">
+<h3>Resume Analysis: Engineer Stories Reframed as PM Stories</h3>
+<div class="dialogue">
+<div class="bubble bill">Your resume covers Research PM requirements, but it's written from an engineer angle. Five stories reframed:</div>
+<div class="bubble bill"><strong>SuperGeneral:</strong> "I designed evaluation framework across 4 enterprise domains." <strong>Alfa Skill:</strong> "I evaluated models and made architecture-level product decisions." <strong>SofaGenius:</strong> "Opus vs Sonnet vs Haiku cost/capability trade-offs." <strong>Ford Auto-Labeling:</strong> "$1M+ saved, model replacing manual process." <strong>AliCloud:</strong> "Customer needs drove research direction."</div>
+<div class="bubble bill">Missing narrative: (1) "Why PM, not engineer?" (2) Stakeholder alignment story, (3) Your opinion on where models go next.</div>
+</div>
+</div>
+</div>
+
+<div class="round pivot">
+<div class="round-left">
+<div class="round-label">Rounds 14-15</div>
+<span class="pivot-badge">Pivoting Moment</span>
+<div class="quote">PM own decision, not execution</div>
+</div>
+<div class="round-right">
+<h3>The Positioning Statement</h3>
+<div class="dialogue">
+<div class="bubble lily">SuperGeneral是最强story。我能用什么样的harness让模型更强？Boris Chenney说模型变强就会eat up harness。</div>
+<div class="bubble lily">但我的position不是去设计harness。作为PM，我own the decision，不需要own execution。</div>
+<div class="bubble bill">你说的对。更准确的pitch: "我能识别模型的capability gap，因为我做过SuperGeneral这样的cross-domain evaluation。作为PM，我的价值不是自己build harness，而是知道哪个gap对产品impact最大，然后prioritize team的effort去fill它。"</div>
+</div>
+</div>
+</div>
+
+<div class="round">
+<div class="round-left">
+<div class="round-label">Rounds 16-18</div>
+<div class="quote">Prototype eval, not production harness</div>
+</div>
+<div class="round-right">
+<h3>Don't Drift Back to Engineer</h3>
+<div class="dialogue">
+<div class="bubble lily">Prototype eval跟设计harness是一回事吗？</div>
+<div class="bubble bill">不是。Prototype eval = 20个test cases验证hypothesis, PM该做的事。设计harness = build test runner, scoring pipeline, CI integration, engineering work。类比: PM画wireframe vs engineer build design system。</div>
+<div class="bubble lily">我担心如果去build harness就drift成engineer了。SuperGeneral只是一个周末做的prototype。</div>
+<div class="bubble bill">对。你已经有engineer credential了。现在需要证明的是从engineer升维到product decision maker。花三个月build production harness，面试官看到的是"又一个engineer"。一个周末做SuperGeneral + articulate product judgment，看到的是"有technical depth的PM"。</div>
+</div>
+</div>
+</div>
+
+<div class="round">
+<div class="round-left">
+<div class="round-label">Round 19</div>
+<div class="quote">Sierra AI and Scale AI for practice</div>
+</div>
+<div class="round-right">
+<h3>Interview Practice: Same Trajectory Companies</h3>
+<div class="dialogue">
+<div class="bubble lily">我需要找一个能拿到面试的公司去练手。不能海投，要找人refer。Second tier公司，有自己的模型或coding agent。</div>
+<div class="bubble bill"><strong>Sierra AI</strong> (PM, Agent Development): Bret Taylor公司, enterprise agent platform. 面试跟Anthropic FDE高度overlap. 问Zara有没有connection。<strong>Scale AI</strong> (FDPM, Enterprise): 跟所有top tier合作, Cat Wu从Scale出来去Anthropic, proven path. 问Aniruddh。</div>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="section-label">Research: Breaking Into AI PM Without PM Title</div>
+
+<div class="research-grid">
+<div class="research-card">
+<div class="name">Cat Wu</div>
+<div class="path">Product Engineer (Scale AI) -> VC (Index Ventures) -> Head of Product, Claude Code (Anthropic)</div>
+<div class="source"><a href="https://www.youtube.com/watch?v=PplmzlgE0pg" target="_blank">Lenny's Podcast</a></div>
+</div>
+<div class="research-card">
+<div class="name">Dianne Na Penn</div>
+<div class="path">Bond Trader (JPMorgan) -> Stanford MBA -> Alexa AI PM (Amazon) -> Head of Product, Research (Anthropic)</div>
+<div class="source"><a href="https://www.linkedin.com/in/dianne-na-penn/" target="_blank">LinkedIn</a></div>
+</div>
+<div class="research-card">
+<div class="name">Aman Khan</div>
+<div class="path">Mechanical Engineering (UC Berkeley) -> Test Code (Cruise) -> drift to PM -> Head of Product (Arize AI)</div>
+<div class="source"><a href="https://www.youtube.com/watch?v=E_rNotqs--I" target="_blank">Lenny's Podcast</a></div>
+</div>
+<div class="research-card">
+<div class="name">Kevin Weil</div>
+<div class="path">Physics (Harvard/Stanford) -> SWE/DS -> Head of Product (Twitter, Instagram) -> CPO (OpenAI)</div>
+<div class="source"><a href="https://www.lennysnewsletter.com/p/kevin-weil-open-ai" target="_blank">Lenny's Newsletter</a></div>
+</div>
+</div>
+
+<div class="section-label">Key Resources</div>
+<div class="resource-list">
+<div class="resource-item"><span class="type">Podcast</span><a href="https://www.youtube.com/watch?v=PplmzlgE0kg" target="_blank">Cat Wu on Lenny's</a> &mdash; what Anthropic looks for in AI PM candidates</div>
+<div class="resource-item"><span class="type">Podcast</span><a href="https://www.youtube.com/watch?v=E_rNotqs--I" target="_blank">Aman Khan on Lenny's</a> &mdash; engineer to AI PM, the full path</div>
+<div class="resource-item"><span class="type">Blog</span><a href="https://www.news.aakashg.com/p/become-an-ai-pm-no-experience" target="_blank">Aakash Gupta</a> &mdash; 7-step roadmap, 20+ hiring manager interviews</div>
+<div class="resource-item"><span class="type">Blog</span><a href="https://blog.jaclynkonzelmann.com/p/whats-standing-out-in-my-ai-pm-hiring" target="_blank">Jaclyn Konzelmann</a> &mdash; Google L7 AI PM hiring manager perspective</div>
+<div class="resource-item"><span class="type">Blog</span><a href="https://claude.com/blog/product-management-on-the-ai-exponential" target="_blank">Anthropic Blog</a> &mdash; how Anthropic's PM role works</div>
+</div>
+
+<footer>
+WaveMind &middot; Captured May 12, 2026 &middot; 19 rounds &middot; Lily + Bill
+</footer>
+</div>
+
+<script>
+document.querySelectorAll('.toggle').forEach(function(btn){
+btn.addEventListener('click',function(){
+var el=this.nextElementSibling;
+if(el.style.display==='block'){el.style.display='none';this.textContent='Read original';}
+else{el.style.display='block';this.textContent='Hide';}
+});
+});
+</script>
+</body>
+</html>

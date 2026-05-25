@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thoughts · Lily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F3EFE4;
+  --bg-card: #FFFEFA;
+  --ink: #1C1915;
+  --ink-soft: #5A5244;
+  --ink-dim: #8B8374;
+  --rule: #DDD6C5;
+  --rule-strong: #C9C0AB;
+  --accent: #A35C47;
+  --accent-growth: #6B8E6E;
+  --accent-wellness: #B08254;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.09 0 0 0 0 0.07 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+a { color: inherit; }
+
+.wrap {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 56px 40px 120px;
+  position: relative;
+  z-index: 1;
+}
+@media (max-width: 700px) {
+  .wrap { padding: 32px 18px 80px; }
+}
+
+header.site {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 32px;
+  padding-bottom: 28px;
+  margin-bottom: 40px;
+  border-bottom: 1.5px solid var(--rule-strong);
+}
+header.site h1 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+header.site h1 em { font-style: italic; font-weight: 300; color: var(--ink-soft); }
+.tagline { margin-top: 10px; font-size: 0.95rem; color: var(--ink-soft); max-width: 560px; }
+.meta {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.68rem;
+  color: var(--ink-dim);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: right;
+  line-height: 2;
+}
+.meta a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.page-nav {
+  display: flex;
+  gap: 0;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--rule);
+}
+.page-nav a {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink-dim);
+  padding: 10px 18px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color 0.15s ease;
+}
+.page-nav a:hover { color: var(--ink); }
+.page-nav a.active {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+  font-weight: 600;
+}
+@media (max-width: 700px) {
+  header.site { grid-template-columns: 1fr; gap: 16px; margin-bottom: 28px; padding-bottom: 20px; }
+  .meta { text-align: left; line-height: 1.8; font-size: 0.64rem; }
+  .tagline { font-size: 0.88rem; }
+}
+
+h3.section-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--ink-dim);
+  margin: 48px 0 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+h3.section-title:first-child { margin-top: 0; }
+h3.section-title::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+@media (max-width: 900px) { .card-grid { grid-template-columns: 1fr; } }
+
+.card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 22px 26px 18px;
+  transition: box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+}
+.card:hover {
+  box-shadow: 0 12px 32px rgba(28,25,21,0.08);
+  transform: translateY(-3px);
+  border-color: var(--ink-dim);
+}
+.card-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 500;
+  font-size: 1.05rem;
+  letter-spacing: -0.005em;
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+.card-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--ink-dim);
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+
+.archive-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 24px;
+}
+.archive-item {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 10px 16px;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 4px;
+  transition: background 0.12s ease;
+}
+.archive-item:hover {
+  background: var(--bg-card);
+}
+.archive-date {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--ink-dim);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+  min-width: 100px;
+}
+.archive-title {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+.archive-item:hover .archive-title { color: var(--ink); }
+
+.top-carousel { position: relative; margin-bottom: 56px; padding: 0 52px 48px; border-bottom: 1px solid var(--rule); }
+.carousel-viewport { overflow: hidden; border-radius: 4px; }
+.carousel-track { display: flex; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); will-change: transform; }
+.top-slide { flex: 0 0 100%; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+.top-card {
+  display: flex; flex-direction: column; cursor: pointer; padding: 30px 32px 26px;
+  background: var(--bg-card); border: 1px solid var(--rule); border-top: 3px solid var(--accent);
+  border-radius: 6px; min-height: 380px;
+  transition: box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(40,35,28,0.025) 1px, transparent 1.5px),
+    radial-gradient(circle at 70% 80%, rgba(40,35,28,0.02) 1px, transparent 1.5px);
+  background-size: 24px 24px, 32px 32px;
+}
+.top-card:hover { box-shadow: 0 12px 32px rgba(28,25,21,0.08); transform: translateY(-3px); }
+.top-card-icon { width: 100%; height: 160px; display: flex; align-items: center; justify-content: center; color: var(--accent); margin: 14px 0 16px; flex-shrink: 0; }
+.top-card h2.top-title {
+  font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 1.45rem; line-height: 1.2;
+  letter-spacing: -0.01em; margin: 12px 0 0;
+  min-height: calc(1.45rem * 1.2 * 2);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.top-card .top-punchline {
+  font-family: 'Fraunces', Georgia, serif; font-weight: 300; font-style: italic; font-size: 1rem;
+  line-height: 1.45; color: var(--ink-soft); margin: 12px 0 0;
+  min-height: calc(1rem * 1.45 * 3);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.top-card .top-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; color: var(--ink-dim); letter-spacing: 0.06em; margin-top: auto; }
+.top-card .top-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; color: var(--ink-dim);
+  letter-spacing: 0.1em; text-transform: uppercase; display: flex; gap: 7px; align-items: center; flex-wrap: wrap; margin: 0;
+}
+.top-card .top-label .top-cat { color: var(--accent); font-weight: 600; }
+.top-card .top-label .top-stage { display: inline-flex; align-items: center; gap: 4px; color: var(--accent); }
+.top-card .top-label .top-stage svg.glyph { width: 11px; height: 11px; }
+.carousel-arrow {
+  position: absolute; top: 45%; transform: translateY(-50%); width: 44px; height: 44px;
+  border: 1px solid var(--rule-strong); background: var(--bg-card); border-radius: 50%; cursor: pointer;
+  font-size: 1.4rem; color: var(--ink-soft); display: flex; align-items: center; justify-content: center;
+  line-height: 1; padding-bottom: 3px; z-index: 5; font-family: inherit;
+  box-shadow: 0 2px 6px rgba(28,25,21,0.04);
+}
+.carousel-arrow:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.carousel-prev { left: 8px; }
+.carousel-next { right: 8px; }
+.carousel-dots { display: flex; gap: 8px; justify-content: center; margin-top: 24px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--ink-dim); background: transparent; cursor: pointer; padding: 0; transition: all 0.15s ease; }
+.dot:hover { background: var(--ink-dim); }
+.dot[data-active="true"] { background: var(--ink); border-color: var(--ink); transform: scale(1.15); }
+.carousel-dots.card-dots { display: none; }
+@media (max-width: 1000px) and (min-width: 701px) {
+  .top-slide { grid-template-columns: 1fr 1fr; }
+  .top-slide > .top-card:nth-child(3) { display: none; }
+}
+@media (max-width: 700px) {
+  .top-carousel { padding: 0 44px 32px; }
+  .carousel-viewport { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .carousel-viewport::-webkit-scrollbar { display: none; }
+  .carousel-track { transform: none !important; transition: none !important; }
+  .top-slide { display: contents; }
+  .top-slide > .top-card {
+    display: flex; flex: 0 0 calc(100vw - 104px); scroll-snap-align: start; scroll-snap-stop: always;
+    margin-right: 14px; padding: 24px 22px 22px; min-height: 340px;
+  }
+  .top-slide > .top-card:last-child { margin-right: 0; }
+  .top-card-icon { height: 140px; margin: 4px 0 16px; }
+  .carousel-arrow { width: 32px; height: 32px; font-size: 1.1rem; }
+  .carousel-prev { left: 4px; }
+  .carousel-next { right: 4px; }
+  .carousel-dots.slide-dots { display: none; }
+  .carousel-dots.card-dots { display: flex; margin-top: 18px; }
+}
+.loading-state {
+  text-align: center; padding: 40px 20px;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--ink-dim);
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.loading-state .loading-dots::after { content: ''; animation: loadDots 1.5s steps(4, end) infinite; }
+@keyframes loadDots {
+  0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="page-nav" aria-label="Corpus">
+  <a href="../index.html">Ideas</a>
+  <a href="index.html" class="active">Thoughts</a>
+</nav>
+
+<header class="site">
+  <div>
+    <h1>Thoughts <em>by Lily</em></h1>
+    <p class="tagline">Settled convictions, captured thoughts, and the visual archive.</p>
+  </div>
+  <div class="meta" id="headerMeta">
+    <div><a href="https://warroom-lyart.vercel.app/">&larr; war room</a></div>
+    <div><a href="../sites.html">&rarr; all sites</a></div>
+  </div>
+</header>
+
+<h3 class="section-title">Highlights</h3>
+<div id="carouselContainer">
+  <div class="loading-state"><span class="loading-dots">loading highlights</span></div>
+</div>
+
+<h3 class="section-title">Visualizations</h3>
+<div class="card-grid">
+  <a href="20260420-q2-plan.html" class="card">
+    <div class="card-title">Q2 Plan: Research Depth, Product Heart</div>
+    <div class="card-date">April 20, 2026 &middot; 26 rounds &middot; Career positioning, Sierra Ghostwriter, enterprise vs coding agents</div>
+  </a>
+  <a href="20260411-weekly-reflection.html" class="card">
+    <div class="card-title">From 'I Can't Focus' to Three Interview Stories in One Hour</div>
+    <div class="card-date">April 11, 2026 &middot; Weekly reflection, career narrative crystallization</div>
+  </a>
+  <a href="20260405-anthropic-fde-gameplan.html" class="card">
+    <div class="card-title">Anthropic FDE Game Plan</div>
+    <div class="card-date">April 5, 2026 &middot; 6-round interview strategy, stories, weakness answers</div>
+  </a>
+  <a href="20260404-building-immigration-angel.html" class="card">
+    <div class="card-title">Building Immigration Angel: From Form-Filling to Product</div>
+    <div class="card-date">April 4, 2026 &middot; 11 rounds &middot; Open source product idea, last-mile bundling, data flywheel</div>
+  </a>
+  <a href="20260402-april-new-start.html" class="card">
+    <div class="card-title">April New Start: Breaking the Job Search Loop</div>
+    <div class="card-date">April 2, 2026 &middot; 26 rounds &middot; Identity shift, pattern analysis, Modal as target</div>
+  </a>
+  <a href="20260330-glm-aesthetic-bench.html" class="card">
+    <div class="card-title">Testing GLM 5.1 vs Opus 4.6: What Makes a Good Thinking Partner</div>
+    <div class="card-date">March 30, 2026 &middot; Aesthetic benchmark</div>
+  </a>
+  <a href="20260329-rethinking-multiagent.html" class="card">
+    <div class="card-title">Re-thinking the Multi-Agent Work Stream</div>
+    <div class="card-date">March 29, 2026</div>
+  </a>
+  <a href="20260228-antislopbench-origin.html" class="card">
+    <div class="card-title">Build Your Own Tribe: Finding Conviction Through Elimination</div>
+    <div class="card-date">February 28, 2026 &middot; 9 rounds &middot; Lulu Cheng framework, be less wrong, distribution > position</div>
+  </a>
+</div>
+
+<h3 class="section-title">Reading &amp; Audiobook</h3>
+<div class="card-grid">
+  <a href="reading/audio_harris_your_harness_your_memory/peer-read-conversation.html" class="card">
+    <div class="card-title">Discourse: Your Harness, Your Memory</div>
+    <div class="card-date">April 13, 2026 &middot; Conversation / reactions to the Harris piece</div>
+  </a>
+  <a href="reading/audio_harris_your_harness_your_memory/your-harness-your-memory.html" class="card">
+    <div class="card-title">Your Harness, Your Memory &middot; Peer Read</div>
+    <div class="card-date">April 12, 2026 &middot; Harris piece + per-section audio</div>
+  </a>
+  <a href="reading/audio_the_mismanaged_agents/index.html" class="card">
+    <div class="card-title">The Mismanaged Agents &middot; Read Aloud</div>
+    <div class="card-date">April 10, 2026 &middot; Click-to-seek audio + synced paragraphs</div>
+  </a>
+</div>
+
+<h3 class="section-title">Capture Archive</h3>
+<div class="archive-list">
+  <a href="interview_preps/20260414-pre-interview-checkin.md" class="archive-item">
+    <span class="archive-date">Apr 14, 2026</span>
+    <span class="archive-title">Pre-Interview Check-in</span>
+  </a>
+  <a href="interview_preps/20260413-mock-recruiter-screen-john.md" class="archive-item">
+    <span class="archive-date">Apr 13, 2026</span>
+    <span class="archive-title">Mock Recruiter Screen with John</span>
+  </a>
+  <a href="interview_preps/20260413-mock-ai-safety.md" class="archive-item">
+    <span class="archive-date">Apr 13, 2026</span>
+    <span class="archive-title">Mock: AI Safety Answer</span>
+  </a>
+  <a href="artifacts/20260413-peer-read-your-harness-your-me.md" class="archive-item">
+    <span class="archive-date">Apr 13, 2026</span>
+    <span class="archive-title">Peer Read: Your Harness, Your Memory</span>
+  </a>
+  <a href="artifacts/20260412-peer-read-your-harness-your-memory.md" class="archive-item">
+    <span class="archive-date">Apr 12, 2026</span>
+    <span class="archive-title">Peer Read: Your Harness, Your Memory</span>
+  </a>
+  <a href="artifacts/20260412-morning-checkin.md" class="archive-item">
+    <span class="archive-date">Apr 12, 2026</span>
+    <span class="archive-title">Morning Check-in + Career Direction</span>
+  </a>
+  <a href="interview_preps/20260412-mock-hiring-manager.md" class="archive-item">
+    <span class="archive-date">Apr 12, 2026</span>
+    <span class="archive-title">Mock: Hiring Manager Deep Dive</span>
+  </a>
+  <a href="interview_preps/20260412-mock-why-anthropic.md" class="archive-item">
+    <span class="archive-date">Apr 12, 2026</span>
+    <span class="archive-title">Mock: Why Anthropic + Why Leaving</span>
+  </a>
+  <a href="interview_preps/20260412-mock-why-fde.md" class="archive-item">
+    <span class="archive-date">Apr 12, 2026</span>
+    <span class="archive-title">Mock: Why FDE</span>
+  </a>
+  <a href="interview_preps/20260412-mock-frontend-slides.md" class="archive-item">
+    <span class="archive-date">Apr 12, 2026</span>
+    <span class="archive-title">Mock: Frontend Slides Story</span>
+  </a>
+  <a href="interview_preps/20260412-mock-fde-weakness.md" class="archive-item">
+    <span class="archive-date">Apr 12, 2026</span>
+    <span class="archive-title">Mock: FDE Weakness Answer</span>
+  </a>
+  <a href="artifacts/20260411-weekly-reflection.md" class="archive-item">
+    <span class="archive-date">Apr 11, 2026</span>
+    <span class="archive-title">Weekly Reflection</span>
+  </a>
+  <a href="artifacts/20260409-cherry-blossom-photo-plan.md" class="archive-item">
+    <span class="archive-date">Apr 9, 2026</span>
+    <span class="archive-title">Cherry Blossom Photo Plan for Nikita &amp; Deepak</span>
+  </a>
+  <a href="artifacts/20260406-career-agent.md" class="archive-item">
+    <span class="archive-date">Apr 6, 2026</span>
+    <span class="archive-title">Need a Career Agent</span>
+  </a>
+  <a href="artifacts/20260405-mom-clawd-rebuild.md" class="archive-item">
+    <span class="archive-date">Apr 5, 2026</span>
+    <span class="archive-title">Mom Clawd Rebuild</span>
+  </a>
+  <a href="artifacts/20260405-frontend-slides-customer-requests.md" class="archive-item">
+    <span class="archive-date">Apr 5, 2026</span>
+    <span class="archive-title">Frontend Slides Customer Requests</span>
+  </a>
+  <a href="artifacts/20260405-david-and-family-bonding.md" class="archive-item">
+    <span class="archive-date">Apr 5, 2026</span>
+    <span class="archive-title">David and Family Bonding</span>
+  </a>
+  <a href="interview_preps/20260405-anthropic-fde-gameplan.md" class="archive-item">
+    <span class="archive-date">Apr 5, 2026</span>
+    <span class="archive-title">Anthropic FDE Game Plan</span>
+  </a>
+  <a href="artifacts/20260404-qingming-family-call.md" class="archive-item">
+    <span class="archive-date">Apr 4, 2026</span>
+    <span class="archive-title">&#28165;&#26126;&#33410;&#23478;&#20154;&#30005;&#35805;</span>
+  </a>
+  <a href="artifacts/20260404-momclawd-rebuild.md" class="archive-item">
+    <span class="archive-date">Apr 4, 2026</span>
+    <span class="archive-title">Mom Clawd Rebuild</span>
+  </a>
+  <a href="artifacts/20260404-design-fitcheck.md" class="archive-item">
+    <span class="archive-date">Apr 4, 2026</span>
+    <span class="archive-title">Design Mom Clawd</span>
+  </a>
+  <a href="artifacts/20260404-david-family-bonding.md" class="archive-item">
+    <span class="archive-date">Apr 4, 2026</span>
+    <span class="archive-title">David and Family Bonding</span>
+  </a>
+  <a href="artifacts/20260404-building-immigration-angel.md" class="archive-item">
+    <span class="archive-date">Apr 4, 2026</span>
+    <span class="archive-title">Building Immigration Angel</span>
+  </a>
+  <a href="artifacts/20260403-alfa-skill.md" class="archive-item">
+    <span class="archive-date">Apr 3, 2026</span>
+    <span class="archive-title">Alfa Skill</span>
+  </a>
+  <a href="artifacts/20260402-april-new-start.md" class="archive-item">
+    <span class="archive-date">Apr 2, 2026</span>
+    <span class="archive-title">April New Start: Breaking the Job Search Loop</span>
+  </a>
+  <a href="artifacts/20260401-action-items.md" class="archive-item">
+    <span class="archive-date">Apr 1, 2026</span>
+    <span class="archive-title">Action Items</span>
+  </a>
+  <a href="artifacts/20260330-work-diary.md" class="archive-item">
+    <span class="archive-date">Mar 30, 2026</span>
+    <span class="archive-title">Work Diary</span>
+  </a>
+  <a href="artifacts/20260330-work-diary-env-recovery--sesam.md" class="archive-item">
+    <span class="archive-date">Mar 30, 2026</span>
+    <span class="archive-title">Work Diary: Env Recovery + Sesame</span>
+  </a>
+  <a href="artifacts/20260330-sesame-vault-from-lost-env-fil.md" class="archive-item">
+    <span class="archive-date">Mar 30, 2026</span>
+    <span class="archive-title">Sesame Vault from Lost Env File</span>
+  </a>
+  <a href="artifacts/20260330-sesame-env-recovery.md" class="archive-item">
+    <span class="archive-date">Mar 30, 2026</span>
+    <span class="archive-title">Sesame Env Recovery</span>
+  </a>
+  <a href="artifacts/20260330-glm-aesthetic-bench.md" class="archive-item">
+    <span class="archive-date">Mar 30, 2026</span>
+    <span class="archive-title">Opus 4.6 vs GLM 5.1 Aesthetic Benchmark</span>
+  </a>
+  <a href="artifacts/20260329-rethinking-multiagent.md" class="archive-item">
+    <span class="archive-date">Mar 30, 2026</span>
+    <span class="archive-title">Re-thinking the Multi-Agent Work Stream</span>
+  </a>
+  <a href="artifacts/glm-benchmark.md" class="archive-item">
+    <span class="archive-date">Seeded</span>
+    <span class="archive-title">Opus 4.6 vs GLM 5.1 Aesthetic Benchmark</span>
+  </a>
+</div>
+
+</div>
+
+<script src="../js/idea-stages.js"></script>
+<script src="../js/lily-carousel.js"></script>
+<script src="../js/thoughts-corpus.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><title>Draw: Cherry Blossom</title></head>
+<body style="margin:0;display:flex;align-items:center;justify-content:center;min-height:100%;background:transparent;">
+<svg id="art" viewBox="0 0 300 300" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="https://unpkg.com/roughjs/bundled/rough.js"></script>
+<script>
+const INK = '#1a1a1a';
+const WHITE = '#f0ebe0';
+const OLIVE = '#7a8c6e';
+
+const svg = document.getElementById('art');
+const rc = rough.svg(svg);
+
+// === CHERRY BLOSSOM TREE — Circuit tree, both sides ===
+// Exact circuit tree style from POC, extended with left-side branches
+
+const nodeOpts = { stroke: OLIVE, strokeWidth: 2.5, fill: OLIVE, fillStyle: 'solid', roughness: 0.6 };
+const branchOpts = { stroke: OLIVE, strokeWidth: 2.5, roughness: 0.7, bowing: 0.4 };
+const trunkOpts = { stroke: INK, strokeWidth: 4, roughness: 0.6, bowing: 0.3 };
+const darkNodeOpts = { stroke: INK, strokeWidth: 2.5, fill: INK, fillStyle: 'solid', roughness: 0.6 };
+
+// Trunk (thick, dark)
+svg.appendChild(rc.path('M 150 260 Q 148 200 145 160 Q 142 130 145 110', trunkOpts));
+
+// Roots
+svg.appendChild(rc.path('M 150 260 Q 135 265 125 270', trunkOpts));
+svg.appendChild(rc.path('M 150 260 Q 165 268 175 272', trunkOpts));
+
+// === RIGHT SIDE (based on original circuit tree) ===
+
+// Main right branch
+svg.appendChild(rc.path('M 145 110 Q 175 95 205 80', branchOpts));
+svg.appendChild(rc.path('M 205 80 Q 225 70 248 55', branchOpts));
+svg.appendChild(rc.path('M 205 80 Q 230 90 255 95', branchOpts));
+
+// Upper branch
+svg.appendChild(rc.path('M 145 110 Q 160 80 175 55', branchOpts));
+svg.appendChild(rc.path('M 175 55 Q 180 40 190 30', branchOpts));
+svg.appendChild(rc.path('M 175 55 Q 195 50 215 45', branchOpts));
+
+// Lower right branch
+svg.appendChild(rc.path('M 143 140 Q 175 140 205 135', branchOpts));
+svg.appendChild(rc.path('M 205 135 Q 235 130 258 140', branchOpts));
+svg.appendChild(rc.path('M 205 135 Q 220 155 235 170', branchOpts));
+
+// Lower small branch
+svg.appendChild(rc.path('M 148 175 Q 178 180 198 190', branchOpts));
+
+// Right nodes at branch ends
+svg.appendChild(rc.circle(248, 55, 16, nodeOpts));
+svg.appendChild(rc.circle(255, 95, 14, nodeOpts));
+svg.appendChild(rc.circle(190, 30, 14, nodeOpts));
+svg.appendChild(rc.circle(215, 45, 12, nodeOpts));
+svg.appendChild(rc.circle(258, 140, 16, nodeOpts));
+svg.appendChild(rc.circle(235, 170, 14, nodeOpts));
+svg.appendChild(rc.circle(198, 190, 12, nodeOpts));
+
+// Right dark fork nodes
+svg.appendChild(rc.circle(145, 110, 12, darkNodeOpts));
+svg.appendChild(rc.circle(205, 80, 10, darkNodeOpts));
+svg.appendChild(rc.circle(205, 135, 10, darkNodeOpts));
+svg.appendChild(rc.circle(175, 55, 10, darkNodeOpts));
+
+// === LEFT SIDE (mirrored loosely, asymmetric) ===
+
+// Main left branch
+svg.appendChild(rc.path('M 145 110 Q 112 92 78 78', branchOpts));
+svg.appendChild(rc.path('M 78 78 Q 55 62 35 50', branchOpts));
+svg.appendChild(rc.path('M 78 78 Q 48 82 28 92', branchOpts));
+
+// Upper left branch
+svg.appendChild(rc.path('M 145 110 Q 128 78 115 52', branchOpts));
+svg.appendChild(rc.path('M 115 52 Q 105 35 95 25', branchOpts));
+
+// Lower left branch
+svg.appendChild(rc.path('M 143 148 Q 108 150 75 158', branchOpts));
+svg.appendChild(rc.path('M 75 158 Q 52 168 35 178', branchOpts));
+
+// Left nodes at branch ends
+svg.appendChild(rc.circle(35, 50, 15, nodeOpts));
+svg.appendChild(rc.circle(28, 92, 13, nodeOpts));
+svg.appendChild(rc.circle(95, 25, 14, nodeOpts));
+svg.appendChild(rc.circle(35, 178, 14, nodeOpts));
+
+// Left dark fork nodes
+svg.appendChild(rc.circle(78, 78, 10, darkNodeOpts));
+svg.appendChild(rc.circle(115, 52, 10, darkNodeOpts));
+svg.appendChild(rc.circle(75, 158, 10, darkNodeOpts));
+</script>
+</body>
+</html>
